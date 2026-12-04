@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture35Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. De la Estructura a la Acción
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Hemos construido formularios sólidos con HTML, pero hasta ahora, son
 				solo estructuras pasivas. En este módulo, les daremos vida. Aprenderemos
 				a capturar la información que el usuario introduce, procesarla y
@@ -15,10 +15,10 @@ const Lecture35Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. El Evento `submit` y `event.preventDefault()`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				El punto de partida para manejar un formulario es el evento{" "}
 				<code>submit</code>. Este evento se dispara en el elemento{" "}
 				<code>&lt;form&gt;</code> (no en el botón) cuando el usuario intenta
@@ -26,14 +26,14 @@ const Lecture35Es = () => (
 				<code>&lt;input type="submit"&gt;</code> o presionando Enter en un campo
 				de texto.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Como recordarán, el comportamiento por defecto de un formulario es
 				recargar la página. Para manejar el envío con JavaScript, nuestro primer
 				paso es siempre prevenir este comportamiento usando{" "}
 				<code>event.preventDefault()</code>.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const miFormulario = document.querySelector('#mi-formulario');
 
 miFormulario.addEventListener('submit', function(event) {
@@ -45,22 +45,22 @@ miFormulario.addEventListener('submit', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Capturando Datos: El Objeto `FormData`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Podríamos seleccionar cada campo del formulario individualmente y
 				obtener su valor, pero hay una forma mucho más eficiente y moderna: el
 				objeto <strong>`FormData`</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<code>FormData</code> es una API del navegador que nos permite construir
 				fácilmente un conjunto de pares clave/valor que representan los campos
 				de un formulario. La "clave" es el atributo <code>name</code> de cada
 				campo, y el "valor" es lo que el usuario ha introducido.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <form id="registro-form">
   <label for="nombre">Nombre:</label>
@@ -73,7 +73,7 @@ miFormulario.addEventListener('submit', function(event) {
 </form>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const form = document.querySelector('#registro-form');
 
 form.addEventListener('submit', function(event) {
@@ -94,15 +94,15 @@ form.addEventListener('submit', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Acceso a Campos Específicos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Aunque <code>FormData</code> es genial para recopilar todo, a veces
 				necesitamos acceder a campos específicos para validación u otras
 				lógicas.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>Campos de texto, email, etc. (`.value`)</strong>: La propiedad{" "}
 					<code>.value</code> nos da el contenido del campo.
@@ -119,7 +119,7 @@ form.addEventListener('submit', function(event) {
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const inputNombre = document.querySelector('#nombre');
 console.log(inputNombre.value); // Muestra lo que esté escrito en el campo
 
@@ -133,10 +133,10 @@ if (checkboxTerminos.checked) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Formulario de Registro Básico
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a construir un formulario de registro y a capturar todos sus datos
 				usando <code>FormData</code>.
 			</p>
@@ -147,7 +147,7 @@ if (checkboxTerminos.checked) {
 					No olvides el `label` para cada campo y los atributos `id` y `name`.
 				</strong>
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Nombre Completo (<code>type="text"</code>,{" "}
 					<code>name="nombreCompleto"</code>)
@@ -171,7 +171,7 @@ if (checkboxTerminos.checked) {
 				<li>Un botón de envío.</li>
 			</ul>
 			<p>2. En tu script de JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>Selecciona el formulario.</li>
 				<li>
 					Añade un listener para el evento <code>submit</code>.

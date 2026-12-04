@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture30Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. O DOM como um Jardim Vivo
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Aprendemos a encontrar plantas (selecionar elementos), ler as suas
 				etiquetas (obter atributos) e mudar a cor das suas flores (modificar
 				estilos e classes). Hoje, vamos tornar-nos verdadeiros jardineiros do
@@ -21,21 +21,21 @@ const Lecture30Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Criando Novos Elementos: `createElement`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				O primeiro passo é criar um novo elemento de raiz. Isto é feito com o
 				método <code>document.createElement('nomeDaTag')</code>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Este método cria um elemento HTML na memória do JavaScript, mas{" "}
 				<strong>ainda não é visível na página</strong>. É como construir um
 				móvel na sua oficina; ele existe, mas ainda não o colocou em nenhuma
 				divisão da casa.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Criamos um novo elemento <li>
 const novoItemLista = document.createElement('li');
 
@@ -49,20 +49,20 @@ console.log(novoItemLista); // Mostra o elemento <li> na consola
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Adicionando Elementos ao DOM
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Assim que o nosso elemento está criado e configurado, precisamos de o
 				inserir no DOM para que seja visível. Para isso, primeiro selecionamos
 				um elemento "pai" que já exista na página.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Métodos Modernos (Recomendados)
 			</h4>
-			<p className='mb-4'>Estes métodos são mais intuitivos e flexíveis.</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<p className="mb-4">Estes métodos são mais intuitivos e flexíveis.</p>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`pai.append(filho)`</strong>: Adiciona o novo elemento ao{" "}
 					<strong>final</strong> da lista de filhos do elemento pai.
@@ -73,14 +73,14 @@ console.log(novoItemLista); // Mostra o elemento <li> na consola
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <ul id="minha-lista">
   <li>Primeiro item</li>
 </ul>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const lista = document.querySelector('#minha-lista');
 
 // Criamos um novo <li>
@@ -94,10 +94,10 @@ itemInicio.textContent = "Primeiro item (adicionado com prepend)";
 lista.prepend(itemInicio);`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Método Clássico: `appendChild`
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Antes do <code>append</code> e <code>prepend</code>, a forma padrão era{" "}
 				<code>pai.appendChild(filho)</code>. Funciona de forma semelhante ao{" "}
 				<code>append</code>, adicionando o elemento ao final. Ainda o verá em
@@ -106,19 +106,19 @@ lista.prepend(itemInicio);`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Removendo Elementos do DOM
 			</h3>
-			<p className='mb-4'>Remover elementos é igualmente importante.</p>
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<p className="mb-4">Remover elementos é igualmente importante.</p>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Método Moderno (Recomendado): `remove`
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A forma mais fácil e direta. Simplesmente chama o método{" "}
 				<code>.remove()</code> no elemento que quer remover.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Supondo que queremos remover o elemento com id="item-a-remover"
 const itemParaRemover = document.querySelector('#item-a-remover');
 
@@ -128,16 +128,16 @@ if (itemParaRemover) {
 }`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Método Clássico: `removeChild`
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				O método mais antigo exigia obter o pai do elemento para poder remover o
 				filho: <code>pai.removeChild(filho)</code>. É mais verboso, mas
 				funcional.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Forma antiga
 const itemParaRemover = document.querySelector('#item-a-remover');
 if (itemParaRemover) {
@@ -148,17 +148,17 @@ if (itemParaRemover) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Lista de Tarefas Interativa
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Este é o projeto que une tudo o que aprendemos no Módulo 7. Criaremos
 				uma aplicação simples de lista de tarefas que nos permitirá adicionar
 				novos itens a uma lista.
 			</p>
 			<p>1. Crie um ficheiro HTML com a seguinte estrutura:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -180,10 +180,10 @@ if (itemParaRemover) {
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				2. No seu ficheiro <code>main.js</code>, siga estes passos:
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Selecionar Elementos:</strong> Selecione o input (
 					<code>#nova-tarefa-input</code>), o botão (<code>#adicionar-btn</code>
@@ -196,7 +196,7 @@ if (itemParaRemover) {
 				</li>
 				<li>
 					<strong>Dentro da função do clique:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Obtenha o valor atual do input e guarde-o numa variável. Por
 							exemplo: <code>const textoTarefa = input.value;</code>

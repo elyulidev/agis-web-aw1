@@ -1,19 +1,19 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture31Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Navegando pela Árvore Genealógica do DOM
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Já sabemos como selecionar qualquer elemento do DOM. Mas, por vezes, uma
 				vez que temos um elemento, precisamos de nos mover a partir dele para
 				encontrar os seus "familiares": o seu pai, os seus filhos ou os seus
 				irmãos. Este processo chama-se{" "}
 				<strong>percurso do DOM (DOM Traversing)</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				É uma técnica extremamente poderosa porque nos permite escrever código
 				mais flexível. Em vez de dependermos de IDs e classes específicas para
 				tudo, podemos encontrar elementos com base na sua relação com outros.
@@ -21,28 +21,28 @@ const Lecture31Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Movendo-se Para Cima: Pais e Ancestrais
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A forma mais comum de subir na árvore é para encontrar o contentor
 				direto de um elemento.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`.parentElement`</strong>: Devolve o elemento pai direto de um
 					nó. É a propriedade mais utilizada para subir no DOM.
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <div class="container">
   <p id="paragrafo-filho">Sou um parágrafo filho.</p>
 </div>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const paragrafo = document.querySelector('#paragrafo-filho');
 const container = paragrafo.parentElement;
 
@@ -51,14 +51,14 @@ console.log(container.className); // Mostra "container"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Movendo-se Para Baixo: Filhos e Descendentes
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A partir de um elemento pai, podemos aceder a todos os elementos que ele
 				contém.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`.children`</strong>: Devolve uma <code>HTMLCollection</code>{" "}
 					(uma lista semelhante a um array) com os{" "}
@@ -74,7 +74,7 @@ console.log(container.className); // Mostra "container"`}
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <ul id="lista-principal">
   <li class="item">Maçã</li>
@@ -83,7 +83,7 @@ console.log(container.className); // Mostra "container"`}
 </ul>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const lista = document.querySelector('#lista-principal');
 
 // Obter todos os filhos
@@ -104,14 +104,14 @@ console.log(ultimoItem.textContent); // Mostra "Banana (fruta)"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Movendo-se Lateralmente: Irmãos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Os elementos irmãos são aqueles que estão no mesmo nível hierárquico,
 				dentro do mesmo pai.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`.nextElementSibling`</strong>: Devolve o próximo elemento
 					irmão.
@@ -126,7 +126,7 @@ console.log(ultimoItem.textContent); // Mostra "Banana (fruta)"`}
 				nessa direção.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <ul>
   <li>Um</li>
@@ -135,7 +135,7 @@ console.log(ultimoItem.textContent); // Mostra "Banana (fruta)"`}
 </ul>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const elementoCentral = document.querySelector('#elemento-central');
 
 const irmaoSeguinte = elementoCentral.nextElementSibling;
@@ -147,16 +147,16 @@ console.log(irmaoAnterior.textContent); // Mostra "Um"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Desconstruindo um Cartão
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos usar o percurso do DOM para navegar pela estrutura de um cartão de
 				produto. Copie este HTML para um ficheiro e ligue-o a um novo script de
 				JS.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<div class="cartao-produto">
   <header class="cartao-header">
     <h2>Produto Incrível</h2>
@@ -170,8 +170,8 @@ console.log(irmaoAnterior.textContent); // Mostra "Um"`}
   </footer>
 </div>`}
 			/>
-			<p className='mt-4'>No seu ficheiro JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">No seu ficheiro JavaScript:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Selecione o botão com o id <code>botao-comprar</code> e guarde-o numa
 					variável.

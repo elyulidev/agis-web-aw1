@@ -9,11 +9,11 @@ import { I18nProvider } from "./contexts/I18n-provider.tsx";
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
 		<HashRouter>
-			<ThemeProvider defaultTheme='system' storageKey='vite-ui-theme'>
+			<ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
 				<I18nProvider>
 					<App />
 				</I18nProvider>
 			</ThemeProvider>
 		</HashRouter>
-	</StrictMode>
+	</StrictMode>,
 );

@@ -32,8 +32,8 @@ export default function CodeBlock({ codeString, language }: CodeBlockProps) {
 			: oneLight;
 
 	return (
-		<div className='relative my-6 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700'>
-			<div className='absolute top-2 right-2'>
+		<div className="relative my-6 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+			<div className="absolute top-2 right-2">
 				<button
 					onClick={copyToClipboard}
 					className={`p-2 rounded-md transition-colors ${
@@ -44,9 +44,9 @@ export default function CodeBlock({ codeString, language }: CodeBlockProps) {
 					aria-label={isCopied ? t("copied") : t("copyCode")}
 				>
 					{isCopied ? (
-						<CheckIcon className='h-5 w-5' />
+						<CheckIcon className="h-5 w-5" />
 					) : (
-						<CopyIcon className='h-5 w-5' />
+						<CopyIcon className="h-5 w-5" />
 					)}
 				</button>
 			</div>

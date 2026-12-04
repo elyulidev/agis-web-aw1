@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture46Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. De Funcional a Excepcional: Refactorización y UX
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				¡Hemos llegado a la última lección de nuestro proyecto! Nuestra
 				aplicación de lista de tareas es completamente funcional. Pero un buen
 				desarrollador no se detiene ahí. Ahora es el momento de{" "}
@@ -17,15 +17,15 @@ const Lecture46Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Refactorización: Organizando Nuestro Código
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A medida que nuestro script crece, mantenerlo organizado es crucial. Una
 				buena práctica es estructurar el código en secciones lógicas.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`document.addEventListener('DOMContentLoaded', () => {
   // === 1. SELECTORES DEL DOM ===
   const todoForm = document.querySelector('#todo-form');
@@ -60,38 +60,38 @@ const Lecture46Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Mejoras de Experiencia de Usuario (UX)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Son los pequeños detalles los que hacen que una aplicación se sienta
 				agradable de usar.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Mejora 1: Foco Automático en el Input
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Después de añadir una tarea, es conveniente que el cursor vuelva
 				automáticamente al campo de texto, listo para escribir la siguiente.
 				Esto se logra con el método <code>.focus()</code>.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Dentro del listener del 'submit' del formulario, después de limpiar el input
 todoInput.focus();`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Mejora 2: Contador de Tareas Pendientes
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a hacer que el contador del footer funcione. Modificaremos nuestra
 				función <code>renderizarTareas</code> para que, además de dibujar la
 				lista, actualice el contador.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Dentro de la función renderizarTareas()
 function renderizarTareas() {
   // ... (código existente para limpiar y dibujar la lista) ...
@@ -102,15 +102,15 @@ function renderizarTareas() {
 }`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Mejora 3: Mensaje de Lista Vacía
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Mostrar una lista vacía puede parecer un error. Es mejor mostrar un
 				mensaje amigable.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Dentro de la función renderizarTareas(), después de limpiar la lista
 function renderizarTareas() {
   todoList.innerHTML = '';
@@ -124,9 +124,9 @@ function renderizarTareas() {
   // ... (código existente para el forEach y el contador) ...
 }`}
 			/>
-			<p className='mt-4'>Y un poco de estilo para el mensaje:</p>
+			<p className="mt-4">Y un poco de estilo para el mensaje:</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* En styles.css */
 .mensaje-vacio {
     text-align: center;
@@ -137,10 +137,10 @@ function renderizarTareas() {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Revisión Final y Próximos Pasos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				¡Lo lograste! Has construido una aplicación web completa, desde la
 				planificación hasta los toques finales. Has integrado HTML, CSS y una
 				cantidad significativa de lógica de JavaScript, cubriendo los conceptos
@@ -150,7 +150,7 @@ function renderizarTareas() {
 				Este proyecto es una base excelente. Si quieres seguir practicando,
 				podrías intentar añadir nuevas funcionalidades como:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>Filtros para mostrar solo tareas activas o completadas.</li>
 				<li>La capacidad de editar una tarea existente.</li>
 				<li>Fechas de vencimiento para las tareas.</li>
@@ -159,14 +159,14 @@ function renderizarTareas() {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Puliendo la Aplicación
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Tu tarea final para este proyecto es aplicar las mejoras que hemos
 				discutido.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Refactoriza:</strong> Organiza tu archivo{" "}
 					<code>script.js</code> usando la estructura de secciones comentadas

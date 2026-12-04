@@ -16,9 +16,9 @@ export default function LecturePage() {
 
 	if (isNaN(lectureId)) {
 		return (
-			<div className='max-w-4xl mx-auto'>
-				<h1 className='text-3xl font-bold'>{t("lecture.invalidId.title")}</h1>
-				<p className='mt-4'>{t("lecture.invalidId.body")}</p>
+			<div className="max-w-4xl mx-auto">
+				<h1 className="text-3xl font-bold">{t("lecture.invalidId.title")}</h1>
+				<p className="mt-4">{t("lecture.invalidId.body")}</p>
 			</div>
 		);
 	}
@@ -27,9 +27,9 @@ export default function LecturePage() {
 
 	if (!result) {
 		return (
-			<div className='max-w-4xl mx-auto'>
-				<h1 className='text-3xl font-bold'>{t("lecture.notFound.title")}</h1>
-				<p className='mt-4'>{t("lecture.notFound.body", { lectureId })}</p>
+			<div className="max-w-4xl mx-auto">
+				<h1 className="text-3xl font-bold">{t("lecture.notFound.title")}</h1>
+				<p className="mt-4">{t("lecture.notFound.body", { lectureId })}</p>
 			</div>
 		);
 	}
@@ -39,12 +39,12 @@ export default function LecturePage() {
 
 	return (
 		<>
-			<article className='max-w-4xl mx-auto w-full prose prose-lg dark:prose-invert prose-blue'>
-				<div className='mb-8'>
-					<p className='text-blue-600 dark:text-blue-400 font-semibold'>
+			<article className="max-w-4xl mx-auto w-full prose prose-lg dark:prose-invert prose-blue">
+				<div className="mb-8">
+					<p className="text-blue-600 dark:text-blue-400 font-semibold">
 						{t("module")} {module.module}: {module.title[language]}
 					</p>
-					<h1 className='text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mt-2'>
+					<h1 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mt-2">
 						{lecture.title[language]}
 					</h1>
 				</div>
@@ -52,18 +52,18 @@ export default function LecturePage() {
 				{LectureComponent ? (
 					<LectureComponent />
 				) : (
-					<div className='p-8 text-center bg-gray-100 dark:bg-gray-800 rounded-lg'>
-						<h2 className='text-xl font-semibold'>
+					<div className="p-8 text-center bg-gray-100 dark:bg-gray-800 rounded-lg">
+						<h2 className="text-xl font-semibold">
 							{t("lecture.comingSoon.title")}
 						</h2>
-						<p className='mt-2 text-gray-600 dark:text-gray-400'>
+						<p className="mt-2 text-gray-600 dark:text-gray-400">
 							{t("lecture.comingSoon.body")}
 						</p>
 					</div>
 				)}
 			</article>
 			{LectureComponent && !isNaN(lectureId) && (
-				<div className='max-w-4xl mx-auto'>
+				<div className="max-w-4xl mx-auto">
 					<LectureFooter currentLectureId={lectureId} />
 				</div>
 			)}

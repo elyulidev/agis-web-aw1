@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture47Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Nuestro Siguiente Desafío: El Carrito de Compras
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				¡Bienvenido al Módulo 12! Con la experiencia de nuestro proyecto de
 				lista de tareas, estamos listos para un desafío mayor que es fundamental
 				en el mundo del e-commerce: construir un{" "}
@@ -21,14 +21,14 @@ const Lecture47Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Planificación y Requisitos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Una buena planificación es la clave. Definamos las funcionalidades de
 				nuestra aplicación:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Mostrar Productos:</strong> La tienda debe mostrar una lista
 					de productos disponibles para la compra.
@@ -65,19 +65,19 @@ const Lecture47Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Estructura de Datos: Nuestras "Fuentes de la Verdad"
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Necesitaremos dos arrays principales para gestionar el estado:
 			</p>
-			<ol className='list-decimal list-inside space-y-4 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`productos`:</strong> Un array de objetos que representa el
 					catálogo de la tienda. Lo definiremos directamente en nuestro script.
 					Cada objeto tendrá `id`, `nombre` y `precio`.
 					<CodeBlock
-						language='javascript'
+						language="javascript"
 						codeString={`const productos = [
   { id: 1, nombre: 'Laptop Gamer', precio: 1200 },
   { id: 2, nombre: 'Mouse Óptico', precio: 25 },
@@ -91,7 +91,7 @@ const Lecture47Es = () => (
 					los productos que el usuario añada. Cada objeto en este array será una
 					copia del producto, pero con una propiedad adicional: `cantidad`.
 					<CodeBlock
-						language='javascript'
+						language="javascript"
 						codeString={`// Ejemplo de cómo se vería el carrito con un producto
 let carrito = [
   { id: 2, nombre: 'Mouse Óptico', precio: 25, cantidad: 2 }
@@ -102,16 +102,16 @@ let carrito = [
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Estructura HTML y CSS Inicial
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Prepararemos el esqueleto de nuestra tienda. Necesitaremos un contenedor
 				para los productos y otro para el carrito.
 			</p>
-			<p className='font-semibold mb-2'>Código HTML Inicial (`index.html`):</p>
+			<p className="font-semibold mb-2">Código HTML Inicial (`index.html`):</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -142,11 +142,11 @@ let carrito = [
 </body>
 </html>`}
 			/>
-			<p className='mt-4 font-semibold mb-2'>
+			<p className="mt-4 font-semibold mb-2">
 				Código CSS Inicial (`styles.css`):
 			</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* Estilos generales */
 body { font-family: sans-serif; background-color: #f0f2f5; margin: 0; padding: 2rem; }
 .container { display: flex; gap: 2rem; max-width: 1200px; margin: auto; }
@@ -168,14 +168,14 @@ aside { flex: 1; background-color: #fff; padding: 1.5rem; border-radius: 8px; bo
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Montar la Tienda
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Tu primera tarea es preparar el entorno y mostrar los productos
 				iniciales.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Crea una nueva carpeta para el proyecto (ej. <code>tienda-js</code>)
 					con los archivos <code>index.html</code>, <code>styles.css</code>, y{" "}
@@ -186,7 +186,7 @@ aside { flex: 1; background-color: #fff; padding: 1.5rem; border-radius: 8px; bo
 				</li>
 				<li>
 					En <code>script.js</code>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>Define el array `productos` con los datos de ejemplo.</li>
 						<li>Define un array `carrito` vacío.</li>
 						<li>

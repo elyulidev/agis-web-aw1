@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture26Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Um Novo Paradigma: Programação Orientada a Objetos (POO)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Aprendemos sobre variáveis, tipos de dados, condicionais, laços e
 				funções. Agora, vamos organizar tudo isso de uma forma muito mais
 				estruturada e escalável. A{" "}
@@ -25,16 +25,16 @@ const Lecture26Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. O Mistério de `this`: Quem sou eu?
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A palavra-chave <code>this</code> refere-se ao{" "}
 				<strong>contexto de execução</strong>. O seu valor é determinado por
 				como a função é chamada, não por onde é definida.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				`this` no Contexto Global
 			</h4>
 			<p>
@@ -42,11 +42,11 @@ const Lecture26Pt = () => (
 				<code>window</code> nos navegadores).
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`console.log(this); // Mostra o objeto Window`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				`this` num Método de Objeto
 			</h4>
 			<p>
@@ -55,7 +55,7 @@ const Lecture26Pt = () => (
 				<strong>Este é o uso mais importante para a POO.</strong>
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const pessoa = {
   nome: "Maria",
   saudar: function() {
@@ -67,10 +67,10 @@ const Lecture26Pt = () => (
 pessoa.saudar(); // Mostra "Olá, o meu nome é Maria"`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				`this` em Arrow Functions: A Solução Léxica
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Ao contrário das funções normais, as funções de seta{" "}
 				<strong>
 					não têm o seu próprio contexto <code>this</code>
@@ -79,11 +79,11 @@ pessoa.saudar(); // Mostra "Olá, o meu nome é Maria"`}
 				se chama de escopo léxico). Isto resolve muitos problemas comuns.
 			</p>
 
-			<h5 className='text-lg font-semibold mt-4 mb-2'>
+			<h5 className="text-lg font-semibold mt-4 mb-2">
 				Exemplo num Objeto Literal:
 			</h5>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const equipa = {
   nome: "Guerreiros do Código",
   membros: ["Ana", "Luís", "Elena"],
@@ -102,7 +102,7 @@ pessoa.saudar(); // Mostra "Olá, o meu nome é Maria"`}
 equipa.apresentarMembros();`}
 			/>
 
-			<h5 className='text-lg font-semibold mt-4 mb-2'>
+			<h5 className="text-lg font-semibold mt-4 mb-2">
 				Exemplo numa Classe (com `setInterval`):
 			</h5>
 			<p>
@@ -110,7 +110,7 @@ equipa.apresentarMembros();`}
 				Uma arrow function resolve-o elegantemente.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`class Cronometro {
   constructor(nome) {
     this.nome = nome;
@@ -141,24 +141,24 @@ const meuCronometro = new Cronometro("Temporizador de estudo");
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Manipulando `this` Explicitamente: `call`, `apply` e `bind`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Às vezes, precisamos de controlar manualmente a que o <code>this</code>{" "}
 				se refere. O JavaScript oferece-nos três métodos para isso, que estão
 				disponíveis em todas as funções.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				`.call(thisArg, arg1, arg2, ...)`
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Invoca uma função imediatamente, especificando um valor para{" "}
 				<code>this</code> e passando os argumentos individualmente.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const apresentador = {
   nome: "Alex",
   saudar: function(evento) {
@@ -173,29 +173,29 @@ apresentador.saudar.call(outroApresentador, "WebConf 2024");
 // Mostra: "Olá, sou a Sofia e estou no evento WebConf 2024."`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				`.apply(thisArg, [argsArray])`
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				É idêntico ao <code>.call()</code>, mas os argumentos são passados como
 				um array.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Usando os mesmos objetos de antes
 apresentador.saudar.apply(outroApresentador, ["MusicFest Live"]);
 // Mostra: "Olá, sou a Sofia e estou no evento MusicFest Live."`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>`.bind(thisArg)`</h4>
-			<p className='mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">`.bind(thisArg)`</h4>
+			<p className="mb-4">
 				Não invoca a função imediatamente. Em vez disso, cria uma{" "}
 				<strong>nova função</strong> com o valor de <code>this</code> "fixo" ou
 				"vinculado" permanentemente. É extremamente útil para callbacks ou
 				eventos onde o contexto pode ser perdido.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const utilizador = {
   nome: "Daniel",
   handleClick: function() {
@@ -214,16 +214,16 @@ manipuladorCliqueVinculado(); // Mostra: "Daniel clicou!"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Classes em ES6: O Molde para Criar Objetos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Antes do ES6, criar "moldes" para objetos era mais complicado. Agora,
 				temos a palavra-chave <code>class</code>, que é "açúcar sintático" sobre
 				o sistema de protótipos do JavaScript, tornando a sintaxe muito mais
 				clara e familiar para quem vem de outras linguagens de POO.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Classe:</strong> Um molde ou modelo para criar objetos.
 				</li>
@@ -238,7 +238,7 @@ manipuladorCliqueVinculado(); // Mostra: "Daniel clicou!"`}
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`class Veiculo {
   // O construtor é executado quando fazemos 'new Veiculo()'
   constructor(marca, modelo) {
@@ -270,16 +270,16 @@ minhaMoto.acelerar(80);  // Mostra "Acelerando. Velocidade atual: 80 km/h"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				5. Herança: Criando Classes Especializadas
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A herança é um pilar da POO que nos permite criar uma nova classe
 				(classe filha ou subclasse) que herda propriedades e métodos de uma
 				classe existente (classe pai ou superclasse). Isto promove a
 				reutilização de código.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`extends`</strong>: A palavra-chave para indicar que uma
 					classe herda de outra.
@@ -292,7 +292,7 @@ minhaMoto.acelerar(80);  // Mostra "Acelerando. Velocidade atual: 80 km/h"`}
 			</ul>
 
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// A classe pai é Veiculo (definida acima)
 
 // CarroEletrico é uma classe filha que herda de Veiculo
@@ -324,17 +324,17 @@ meuTesla.mostrarAutonomia();`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				6. Tarefa: Modelando Produtos de uma Loja
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos aplicar tudo o que aprendemos para modelar a estrutura de produtos
 				numa loja online.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Criar a Classe Pai `Produto`</strong>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Defina uma classe chamada <code>Produto</code>.
 						</li>
@@ -352,7 +352,7 @@ meuTesla.mostrarAutonomia();`}
 				</li>
 				<li>
 					<strong>Criar a Subclasse `Livro`</strong>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Defina uma nova classe <code>Livro</code> que{" "}
 							<strong>herda</strong> de <code>Produto</code> usando{" "}
@@ -380,7 +380,7 @@ meuTesla.mostrarAutonomia();`}
 				</li>
 				<li>
 					<strong>Criar Instâncias e Testar</strong>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Crie uma instância de <code>Produto</code> (ex. um teclado).
 						</li>

@@ -6,12 +6,12 @@ export interface I18nProviderState {
 	setLanguage: (language: Language) => void;
 	t: (
 		key: TranslationKey,
-		replacements?: Record<string, string | number>
+		replacements?: Record<string, string | number>,
 	) => string;
 	lectureTitle: string;
 	setLectureTitle: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const I18nContext = createContext<I18nProviderState | undefined>(
-	undefined
+	undefined,
 );

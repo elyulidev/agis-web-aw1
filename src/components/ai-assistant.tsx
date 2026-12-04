@@ -71,12 +71,12 @@ const AIAssistant = () => {
 
 	if (!isAvailable) {
 		return (
-			<div className='fixed bottom-6 right-6'>
+			<div className="fixed bottom-6 right-6">
 				<button
-					title='AI Assistant is unavailable. API_KEY not configured.'
-					className='bg-gray-500 p-4 rounded-full shadow-lg cursor-not-allowed'
+					title="AI Assistant is unavailable. API_KEY not configured."
+					className="bg-gray-500 p-4 rounded-full shadow-lg cursor-not-allowed"
 				>
-					<BotMessageSquareIcon className='w-6 h-6 text-white' />
+					<BotMessageSquareIcon className="w-6 h-6 text-white" />
 				</button>
 			</div>
 		);
@@ -84,25 +84,25 @@ const AIAssistant = () => {
 
 	return (
 		<>
-			<div className='fixed bottom-6 right-6 z-50'>
+			<div className="fixed bottom-6 right-6 z-50">
 				<button
 					onClick={() => setIsOpen(!isOpen)}
-					className='bg-sky-500 hover:bg-sky-600 text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300'
-					aria-label='Toggle AI Assistant'
+					className="bg-sky-500 hover:bg-sky-600 text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300"
+					aria-label="Toggle AI Assistant"
 				>
-					<BotMessageSquareIcon className='w-6 h-6' />
+					<BotMessageSquareIcon className="w-6 h-6" />
 				</button>
 			</div>
 
 			{isOpen && (
-				<div className='fixed bottom-24 right-6 w-[340px] lg:w-96 h-[32rem] bg-slate-800/80 backdrop-blur-md border border-slate-700 rounded-xl shadow-2xl flex flex-col z-40 animate-fade-in-up'>
-					<div className='p-4 border-b border-slate-700'>
-						<h3 className='font-bold text-lg text-sky-400'>{t.title}</h3>
-						<p className='text-sm text-slate-400'>
+				<div className="fixed bottom-24 right-6 w-[340px] lg:w-96 h-[32rem] bg-slate-800/80 backdrop-blur-md border border-slate-700 rounded-xl shadow-2xl flex flex-col z-40 animate-fade-in-up">
+					<div className="p-4 border-b border-slate-700">
+						<h3 className="font-bold text-lg text-sky-400">{t.title}</h3>
+						<p className="text-sm text-slate-400">
 							{t.topic}: {lectureTitle || t.general}
 						</p>
 					</div>
-					<div className='flex-1 p-4 overflow-y-auto space-y-4'>
+					<div className="flex-1 p-4 overflow-y-auto space-y-4">
 						{messages.map((msg, index) => (
 							<div
 								key={index}
@@ -117,38 +117,38 @@ const AIAssistant = () => {
 											: "bg-slate-700 text-slate-200"
 									}`}
 								>
-									<p className='whitespace-pre-wrap'>{msg.text}</p>
+									<p className="whitespace-pre-wrap">{msg.text}</p>
 								</div>
 							</div>
 						))}
 						{isLoading && (
-							<div className='flex justify-start'>
-								<div className='bg-slate-700 text-slate-200 rounded-lg px-4 py-2'>
-									<div className='flex items-center space-x-2'>
-										<div className='w-2 h-2 bg-sky-400 rounded-full animate-pulse'></div>
-										<div className='w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.2s]'></div>
-										<div className='w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.4s]'></div>
+							<div className="flex justify-start">
+								<div className="bg-slate-700 text-slate-200 rounded-lg px-4 py-2">
+									<div className="flex items-center space-x-2">
+										<div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse"></div>
+										<div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.2s]"></div>
+										<div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse [animation-delay:0.4s]"></div>
 									</div>
 								</div>
 							</div>
 						)}
 						<div ref={messagesEndRef} />
 					</div>
-					<div className='p-4 border-t border-slate-700'>
-						<div className='flex space-x-2'>
+					<div className="p-4 border-t border-slate-700">
+						<div className="flex space-x-2">
 							<input
-								type='text'
+								type="text"
 								value={userInput}
 								onChange={(e) => setUserInput(e.target.value)}
 								onKeyUp={(e) => e.key === "Enter" && handleSendMessage()}
 								placeholder={t.placeholder}
-								className='flex-1 bg-slate-900 border border-slate-600 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-200'
+								className="flex-1 bg-slate-900 border border-slate-600 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-200"
 								disabled={isLoading}
 							/>
 							<button
 								onClick={handleSendMessage}
 								disabled={isLoading}
-								className='bg-sky-500 text-white px-4 py-2 rounded-full hover:bg-sky-600 disabled:bg-slate-600'
+								className="bg-sky-500 text-white px-4 py-2 rounded-full hover:bg-sky-600 disabled:bg-slate-600"
 							>
 								{t.send}
 							</button>

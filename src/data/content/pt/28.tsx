@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture28Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Modificando o Mundo Visível
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Na lição anterior, aprendemos a "encontrar" e "agarrar" elementos do
 				DOM. Agora, vamos dar o próximo passo lógico: alterar o que esses
 				elementos contêm. O JavaScript permite-nos modificar dinamicamente o
@@ -16,24 +16,24 @@ const Lecture28Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. `textContent`: A Forma Segura de Lidar com Texto
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A propriedade <code>textContent</code> permite-nos obter ou definir o
 				conteúdo de texto de um nó e de todos os seus descendentes. É como pedir
 				"dá-me todo o texto que está aí dentro, independentemente das tags
 				HTML".
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Quando define <code>textContent</code>, qualquer HTML que inclua será
 				tratado como texto literal. Não será interpretado como tags.
 			</p>
-			<div className='p-4 bg-blue-50 dark:bg-gray-800 border-l-4 border-blue-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-blue-800 dark:text-blue-300'>
+			<div className="p-4 bg-blue-50 dark:bg-gray-800 border-l-4 border-blue-500 rounded-r-lg my-4">
+				<p className="font-semibold text-blue-800 dark:text-blue-300">
 					A Melhor Opção para a Segurança:
 				</p>
-				<p className='text-blue-700 dark:text-gray-300'>
+				<p className="text-blue-700 dark:text-gray-300">
 					Usar <code>textContent</code> para inserir texto fornecido pelo
 					utilizador é a prática mais segura. Previne um tipo de ataque de
 					segurança chamado Cross-Site Scripting (XSS), onde um atacante poderia
@@ -41,12 +41,12 @@ const Lecture28Pt = () => (
 				</p>
 			</div>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML Original -->
 <h1 id="saudacao">Olá <strong>Mundo</strong></h1>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const saudacao = document.querySelector('#saudacao');
 
 // Obter o textContent
@@ -63,24 +63,24 @@ saudacao.textContent = "<i>Olá de novo</i>";
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. `innerHTML`: O Poder (e o Perigo) de Lidar com HTML
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A propriedade <code>innerHTML</code> é semelhante, mas com uma diferença
 				crucial: obtém ou define o conteúdo como uma string de{" "}
 				<strong>código HTML</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Quando define <code>innerHTML</code>, o navegador interpreta a string e
 				converte-a em elementos DOM reais. Isto dá-lhe o poder de criar e
 				modificar a estrutura HTML dinamicamente.
 			</p>
-			<div className='p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-yellow-800 dark:text-yellow-300'>
+			<div className="p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4">
+				<p className="font-semibold text-yellow-800 dark:text-yellow-300">
 					Aviso de Segurança!
 				</p>
-				<p className='text-yellow-700 dark:text-gray-300'>
+				<p className="text-yellow-700 dark:text-gray-300">
 					Nunca use <code>innerHTML</code> para inserir conteúdo que provenha de
 					uma fonte não confiável (como a entrada de um utilizador) sem o
 					"sanitizar" primeiro. Um utilizador mal-intencionado poderia escrever{" "}
@@ -90,14 +90,14 @@ saudacao.textContent = "<i>Olá de novo</i>";
 				</p>
 			</div>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML Original -->
 <div id="container">
   <p>Conteúdo inicial.</p>
 </div>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const container = document.querySelector('#container');
 
 // Obter o innerHTML
@@ -114,16 +114,16 @@ container.innerHTML += "<p>Outro parágrafo adicionado ao final.</p>";
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. `innerText`: Uma Alternativa Consciente do Estilo
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Existe uma terceira propriedade, <code>innerText</code>. É semelhante a{" "}
 				<code>textContent</code>, mas com uma diferença: <code>innerText</code>{" "}
 				leva em consideração o estilo CSS e não devolverá o texto de elementos
 				que estejam ocultos (por exemplo, com <code>display: none;</code>).
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Embora isto possa ser útil em alguns casos, o seu desempenho é pior do
 				que o de <code>textContent</code> porque o navegador precisa de calcular
 				o layout da página. Geralmente,{" "}
@@ -135,16 +135,16 @@ container.innerHTML += "<p>Outro parágrafo adicionado ao final.</p>";
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Perfil de Utilizador Dinâmico
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos criar um cartão de perfil e preencher o seu conteúdo usando
 				JavaScript, para simular o carregamento de dados de um utilizador.
 			</p>
 			<p>1. Crie um ficheiro HTML e cole a seguinte estrutura:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -160,22 +160,22 @@ container.innerHTML += "<p>Outro parágrafo adicionado ao final.</p>";
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				2. No seu ficheiro <code>main.js</code>, crie um objeto de JavaScript
 				com os seus dados:
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const utilizador = {
   nome: "Ana Garcia",
   email: "ana.garcia@email.com",
   biografia: "Programadora web com paixão por <strong>design UX/UI</strong>."
 };`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				3. Agora, use JavaScript para preencher o cartão de perfil:
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Selecione o <code>&lt;h1&gt;</code> com o id{" "}
 					<code>nome-utilizador</code> e defina o seu{" "}

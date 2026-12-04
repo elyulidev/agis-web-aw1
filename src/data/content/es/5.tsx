@@ -70,12 +70,12 @@ const Lecture5Es = () => (
 			<Subhead>Las piezas básicas: table, tr, th y td</Subhead>
 			<p className="mb-4">
 				Toda tabla nace de cuatro etiquetas. <Code>&lt;table&gt;</Code> es el
-				contenedor, <Code>&lt;tr&gt;</Code> es una fila (
-				<em>table row</em>), <Code>&lt;th&gt;</Code> es una celda de
-				encabezado (<em>table header</em>) y <Code>&lt;td&gt;</Code> es una
-				celda de datos (<em>table data</em>). Los encabezados llevan{" "}
-				<Code>scope="col"</Code> o <Code>scope="row"</Code> para decirle al
-				lector de pantalla a qué celdas describen.
+				contenedor, <Code>&lt;tr&gt;</Code> es una fila (<em>table row</em>),{" "}
+				<Code>&lt;th&gt;</Code> es una celda de encabezado (
+				<em>table header</em>) y <Code>&lt;td&gt;</Code> es una celda de datos (
+				<em>table data</em>). Los encabezados llevan <Code>scope="col"</Code> o{" "}
+				<Code>scope="row"</Code> para decirle al lector de pantalla a qué celdas
+				describen.
 			</p>
 			<div className="grid gap-4 sm:grid-cols-3">
 				<ConceptCard
@@ -120,12 +120,11 @@ const Lecture5Es = () => (
 
 			<Subhead>Estructura Semántica: thead, tbody y tfoot</Subhead>
 			<p className="mb-4">
-				Para tablas correctas agrupamos las filas con{" "}
-				<Code>&lt;thead&gt;</Code>, <Code>&lt;tbody&gt;</Code> y{" "}
-				<Code>&lt;tfoot&gt;</Code>: mejoran la organización y la
-				accesibilidad. En los ejemplos usamos{" "}
-				<Code>&lt;table border="1"&gt;</Code> solo para ver los bordes sin
-				CSS; en el Módulo 2 lo vas a reemplazar por estilo con CSS.
+				Para tablas correctas agrupamos las filas con <Code>&lt;thead&gt;</Code>
+				, <Code>&lt;tbody&gt;</Code> y <Code>&lt;tfoot&gt;</Code>: mejoran la
+				organización y la accesibilidad. En los ejemplos usamos{" "}
+				<Code>&lt;table border="1"&gt;</Code> solo para ver los bordes sin CSS;
+				en el Módulo 2 lo vas a reemplazar por estilo con CSS.
 			</p>
 			<div className="grid gap-4 sm:grid-cols-3">
 				<ConceptCard
@@ -414,8 +413,8 @@ const Lecture5Es = () => (
 			<Subhead>Las siete etiquetas estructurales</Subhead>
 			<p className="mb-4">
 				Estas son las que le dan esqueleto a la página. Memorizalas como un
-				mapa: <Code>&lt;header&gt;</Code> arriba, <Code>&lt;nav&gt;</Code>{" "}
-				para moverte, <Code>&lt;main&gt;</Code> con el contenido único,{" "}
+				mapa: <Code>&lt;header&gt;</Code> arriba, <Code>&lt;nav&gt;</Code> para
+				moverte, <Code>&lt;main&gt;</Code> con el contenido único,{" "}
 				<Code>&lt;section&gt;</Code> y <Code>&lt;article&gt;</Code> para
 				agruparlo, <Code>&lt;aside&gt;</Code> para lo secundario y{" "}
 				<Code>&lt;footer&gt;</Code> para cerrar.
@@ -442,16 +441,16 @@ const Lecture5Es = () => (
 					title="<main>"
 					iconClassName="bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
 				>
-					El contenido único de la página. Uno solo por página, sin repetir
-					en otras.
+					El contenido único de la página. Uno solo por página, sin repetir en
+					otras.
 				</ConceptCard>
 				<ConceptCard
 					icon={<LayoutTemplate className="h-5 w-5" aria-hidden />}
 					title="<section>"
 					iconClassName="bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
 				>
-					Bloque temático dentro de <Code>&lt;main&gt;</Code>: un capítulo
-					con su propio encabezado.
+					Bloque temático dentro de <Code>&lt;main&gt;</Code>: un capítulo con
+					su propio encabezado.
 				</ConceptCard>
 				<ConceptCard
 					icon={<LayoutTemplate className="h-5 w-5" aria-hidden />}
@@ -480,9 +479,9 @@ const Lecture5Es = () => (
 
 			<Subhead>¿Y &lt;div&gt; y &lt;span&gt;?</Subhead>
 			<Callout variant="warning" title="No son semánticas">
-				<Code>&lt;div&gt;</Code> (bloque) y <Code>&lt;span&gt;</Code> (en
-				línea) <strong>no describen nada</strong>. Usalas solo cuando ninguna
-				de las siete de arriba aplica.
+				<Code>&lt;div&gt;</Code> (bloque) y <Code>&lt;span&gt;</Code> (en línea){" "}
+				<strong>no describen nada</strong>. Usalas solo cuando ninguna de las
+				siete de arriba aplica.
 			</Callout>
 			<CodeBlock
 				language="html"

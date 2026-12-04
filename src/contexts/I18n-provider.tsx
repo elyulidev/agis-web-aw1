@@ -30,14 +30,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
 	const t = (
 		key: TranslationKey,
-		replacements?: Record<string, string | number>
+		replacements?: Record<string, string | number>,
 	): string => {
 		let translation = translations[language][key] || translations.es[key];
 		if (replacements) {
 			Object.keys(replacements).forEach((placeholder) => {
 				translation = translation.replace(
 					`{${placeholder}}`,
-					String(replacements[placeholder])
+					String(replacements[placeholder]),
 				);
 			});
 		}

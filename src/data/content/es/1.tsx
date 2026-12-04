@@ -92,9 +92,7 @@ const Lecture1Es = () => (
 		</section>
 
 		<section>
-			<SectionTitle index={2}>
-				¿Qué es HTML y su historia?
-			</SectionTitle>
+			<SectionTitle index={2}>¿Qué es HTML y su historia?</SectionTitle>
 			<div className="grid gap-6 md:grid-cols-[1fr_200px] md:items-start">
 				<div>
 					<p className="mb-4">

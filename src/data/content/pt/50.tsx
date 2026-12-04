@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture50Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Retoques Finais: Persistência e Finalização
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Bem-vindo à culminação do nosso projeto de carrinho de compras! A nossa
 				aplicação é completamente interativa, mas ainda lhe falta uma
 				característica chave: a persistência. Usaremos o `localStorage` para que
@@ -17,17 +17,17 @@ const Lecture50Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Implementando Persistência com `localStorage`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Tal como com a lista de tarefas, criaremos funções para guardar e
 				carregar o estado do nosso carrinho. A diferença é que agora devemos
 				chamar `guardarCarrinho()` após <strong>cada</strong> ação que modifique
 				o array `carrinho`.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`function guardarCarrinho() {
   localStorage.setItem('carrinhoDeCompras', JSON.stringify(carrinho));
 }
@@ -45,11 +45,11 @@ function carregarCarrinho() {
 // Substituímos as chamadas iniciais por uma única chamada a carregarCarrinho()
 document.addEventListener('DOMContentLoaded', carregarCarrinho);`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				Agora, devemos certificar-nos de chamar <code>guardarCarrinho()</code>{" "}
 				nos locais corretos:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>No final da função `adicionarAoCarrinho()`.</li>
 				<li>No final da função `atualizarQuantidade()`.</li>
 				<li>No final da função `removerDoCarrinho()`.</li>
@@ -57,16 +57,16 @@ document.addEventListener('DOMContentLoaded', carregarCarrinho);`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Funcionalidade de "Esvaziar Carrinho"
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Esta função simulará uma compra bem-sucedida. Esvaziaremos o array
 				`carrinho`, atualizaremos o `localStorage` e voltaremos a renderizar a
 				interface.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const btnEsvaziarCarrinho = document.querySelector('#btn-esvaziar-carrinho');
 
 btnEsvaziarCarrinho.addEventListener('click', () => {
@@ -87,15 +87,15 @@ btnEsvaziarCarrinho.addEventListener('click', () => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Melhoria Final: Mensagem de Carrinho Vazio
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Para melhorar a experiência do utilizador, exibiremos uma mensagem clara
 				quando o carrinho estiver vazio, em vez de o deixar em branco.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Dentro de renderizarCarrinho(), depois de limpar o contentor
 function renderizarCarrinho() {
   carrinhoItemsContainer.innerHTML = '';
@@ -110,9 +110,9 @@ function renderizarCarrinho() {
   // ... resto do código de renderização ...
 }`}
 			/>
-			<p className='mt-4'>E o estilo para a mensagem:</p>
+			<p className="mt-4">E o estilo para a mensagem:</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* Em styles.css */
 .carrinho-vazio {
   text-align: center;
@@ -122,17 +122,17 @@ function renderizarCarrinho() {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Completando o Projeto
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A sua tarefa final é implementar estas últimas funcionalidades para
 				completar o carrinho de compras.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Integre o `localStorage`:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Adicione as funções `guardarCarrinho()` e `carregarCarrinho()`.
 						</li>

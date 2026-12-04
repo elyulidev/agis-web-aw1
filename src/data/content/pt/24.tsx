@@ -1,18 +1,18 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture24Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Introdução à Próxima Geração de Funções
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Na lição anterior, estabelecemos as duas formas principais de criar
 				funções: declarações e expressões. Hoje, vamos explorar uma sintaxe mais
 				moderna e concisa introduzida no ES6: as{" "}
 				<strong>Arrow Functions (Funções de Seta)</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Além disso, vamos mergulhar num dos conceitos mais importantes e
 				poderosos do JavaScript: os <strong>Callbacks</strong>. Entender os
 				callbacks é fundamental, pois são a base da programação assíncrona, da
@@ -21,15 +21,15 @@ const Lecture24Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Arrow Functions (`=&gt;`): Sintaxe Concisa e Moderna
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				As funções de seta oferecem-nos uma forma mais curta de escrever
 				expressões de função. Comparemos a sintaxe:
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Expressão de função clássica
 const somar_classica = function(a, b) {
   return a + b;
@@ -41,10 +41,10 @@ const somar_seta = (a, b) => {
 };`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Regras de Sintaxe e Atalhos
 			</h4>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Retorno implícito:</strong> Se a função tiver apenas uma linha
 					e essa linha for um <code>return</code>, podemos omitir as chavetas{" "}
@@ -61,7 +61,7 @@ const somar_seta = (a, b) => {
 			</ul>
 
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Retorno implícito
 const somar = (a, b) => a + b;
 
@@ -75,7 +75,7 @@ console.log(somar(5, 3));       // Mostra 8
 console.log(quadrado(4));      // Mostra 16
 console.log(saudar());         // Mostra "Olá Mundo!"`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				Além de serem mais curtas, as funções de seta têm uma diferença
 				importante na forma como lidam com o contexto de <code>this</code>, algo
 				que exploraremos numa lição futura, mas que as torna extremamente úteis
@@ -84,20 +84,20 @@ console.log(saudar());         // Mostra "Olá Mundo!"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Callbacks: Funções como Argumentos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Lembremos que em JavaScript as funções são "cidadãos de primeira
 				classe". Isto significa que uma função pode ser passada como argumento
 				para outra função.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Um <strong>callback</strong> é precisamente isso: uma função que é
 				passada a outra função como argumento, para ser "chamada de volta"
 				(executada) mais tarde.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<strong>Analogia:</strong> Imagine que pede uma pizza ao domicílio. Dá
 				ao entregador o seu endereço (o "callback") e diz-lhe: "quando a pizza
 				estiver pronta, leve-a a este endereço". Não fica à espera na porta.
@@ -106,7 +106,7 @@ console.log(saudar());         // Mostra "Olá Mundo!"`}
 				essência da programação assíncrona, onde os callbacks são cruciais.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// 'saudar' é uma função normal
 function saudar(nome) {
   console.log(\`Olá, \${nome}\`);
@@ -124,29 +124,29 @@ processarEntrada(saudar); // Mostra "Olá, Ana"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Arrow Functions e Callbacks: Uma Combinação Poderosa
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A sintaxe concisa das funções de seta torna-as perfeitas para serem
 				usadas como callbacks, especialmente com os métodos de array que veremos
 				a seguir.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Métodos de Array Comuns
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Muitos dos métodos mais úteis para trabalhar com arrays em JavaScript
 				utilizam callbacks para definir a operação a realizar em cada elemento.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`.forEach()`:</strong> Executa uma função (callback) uma vez
 					por cada elemento do array. É um substituto moderno do laço{" "}
 					<code>for</code> para iterar sobre arrays.
 					<CodeBlock
-						language='javascript'
+						language="javascript"
 						codeString={`const nomes = ["Carlos", "Diana", "Eduardo"];
 
 nomes.forEach(nome => {
@@ -159,7 +159,7 @@ nomes.forEach(nome => {
 					resultados de chamar uma função (callback) para cada elemento do array
 					original. É ideal para transformar dados.
 					<CodeBlock
-						language='javascript'
+						language="javascript"
 						codeString={`const numeros = [1, 2, 3, 4];
 const dobros = numeros.map(numero => numero * 2);
 
@@ -171,7 +171,7 @@ console.log(dobros); // Mostra [2, 4, 6, 8]`}
 					todos os elementos que passam num teste (um callback que devolve{" "}
 					<code>true</code> ou <code>false</code>).
 					<CodeBlock
-						language='javascript'
+						language="javascript"
 						codeString={`const idades = [15, 22, 18, 30, 12];
 const maioresDeIdade = idades.filter(idade => idade >= 18);
 
@@ -182,15 +182,15 @@ console.log(maioresDeIdade); // Mostra [22, 18, 30]`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Processador de Dados de Alunos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos aplicar estes conceitos para manipular uma lista de alunos. Copie
 				o seguinte array para o início do seu ficheiro <code>main.js</code>:
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const alunos = [
   { nome: "Ana", nota: 90, curso: "Matemática" },
   { nome: "Luís", nota: 65, curso: "História" },
@@ -199,8 +199,8 @@ console.log(maioresDeIdade); // Mostra [22, 18, 30]`}
   { nome: "Carlos", nota: 50, curso: "Matemática" }
 ];`}
 			/>
-			<p className='mt-4'>Agora, realize as seguintes tarefas:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">Agora, realize as seguintes tarefas:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Filtrar Aprovados:</strong> Use o método `.filter()` com uma
 					arrow function para criar um novo array chamado{" "}

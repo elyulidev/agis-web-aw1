@@ -1,18 +1,18 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture37Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Hablando con el Mundo Exterior: ¿Qué es una API?
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Nuestros formularios ya capturan y validan datos, pero ¿qué hacemos con
 				ellos? Generalmente, queremos enviarlos a algún lugar: una base de
 				datos, un servicio de correo, etc. Aquí es donde entran las{" "}
 				<strong>APIs (Interfaces de Programación de Aplicaciones)</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<strong>Analogía:</strong> Piensa en una API como el camarero de un
 				restaurante. Tú (el cliente, o "frontend") no vas directamente a la
 				cocina (el servidor o "backend"). Le das tu pedido (una "petición") al
@@ -27,21 +27,21 @@ const Lecture37Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. `fetch`: El Mensajero de JavaScript
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				La <strong>API Fetch</strong> es la herramienta moderna integrada en los
 				navegadores para realizar peticiones de red (hablar con APIs). Es una
 				forma potente y flexible de enviar y recibir información de manera
 				asíncrona (sin recargar la página).
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Una petición <code>fetch</code> básica para enviar datos de un
 				formulario se ve así:
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`fetch(URL_DEL_SERVIDOR, {
   method: 'POST', // El método para enviar datos
   headers: {
@@ -57,7 +57,7 @@ const Lecture37Es = () => (
   console.error('Error:', error); // Manejamos cualquier error de red
 });`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				No te preocupes si <code>.then()</code> y <code>.catch()</code> parecen
 				extraños. Son parte de las "Promesas", que estudiaremos en detalle en el
 				módulo de programación asíncrona. Por ahora, piensa en ellos como:
@@ -67,23 +67,23 @@ const Lecture37Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Caso Práctico: Enviando un Formulario a Formspree
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Para practicar, no necesitamos nuestro propio servidor. Usaremos un
 				servicio gratuito llamado <strong>Formspree</strong>. Te proporciona un
 				"endpoint" (una URL) al que puedes enviar los datos de tu formulario, y
 				ellos se encargan de enviártelos por correo electrónico.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Ve a{" "}
 					<a
-						href='https://formspree.io/'
-						target='_blank'
-						rel='noopener noreferrer'
-						className='text-blue-500 hover:underline'
+						href="https://formspree.io/"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="text-blue-500 hover:underline"
 					>
 						Formspree.io
 					</a>{" "}
@@ -96,7 +96,7 @@ const Lecture37Es = () => (
 				<li>¡Esa URL es nuestra API!</li>
 			</ol>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML para un formulario de contacto -->
 <form id="contact-form">
   <label for="email">Tu Email:</label>
@@ -108,7 +108,7 @@ const Lecture37Es = () => (
 </form>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const form = document.getElementById('contact-form');
 const status = document.getElementById('status');
 
@@ -136,7 +136,7 @@ form.addEventListener("submit", async function(event) {
   }
 });`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				En este ejemplo, usamos `async/await`, que es otra forma de manejar la
 				asincronía y que también veremos más adelante. Es un poco más legible
 				que `.then()`. Lo importante es el concepto: capturamos el `submit`,
@@ -145,13 +145,13 @@ form.addEventListener("submit", async function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Conecta tu Formulario de Contacto
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Es hora de hacer que tu formulario de contacto funcione de verdad.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Si aún no lo has hecho, ve a <strong>Formspree</strong>, regístrate y
 					crea un nuevo endpoint para tu formulario.
@@ -162,7 +162,7 @@ form.addEventListener("submit", async function(event) {
 				<li>
 					Implementa el script de JavaScript que vimos en el ejemplo. Asegúrate
 					de:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Seleccionar el formulario y un elemento para mostrar el estado.
 						</li>

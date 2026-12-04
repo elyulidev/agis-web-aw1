@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture42Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Uniendo Todo: La Petición Real
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				¡Felicidades por llegar a la última lección de este módulo! Hemos
 				aprendido sobre callbacks, promesas y `async/await`. Ahora, vamos a
 				aplicar todo este conocimiento en el caso de uso más común para la
@@ -20,24 +20,24 @@ const Lecture42Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Desmitificando la API `fetch`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				La función global <code>fetch()</code> inicia el proceso de obtener un
 				recurso de la red. Su gran ventaja es que está basada en promesas, lo
 				que la hace perfecta para usar con <code>.then()</code> o{" "}
 				<code>async/await</code>.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				El Proceso de Dos Pasos
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Una petición `fetch` siempre involucra <strong>dos promesas</strong>.
 				Esto a menudo confunde a los principiantes.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					La llamada a <code>fetch(url)</code> devuelve inmediatamente una
 					promesa. Esta primera promesa se resuelve en un objeto{" "}
@@ -61,17 +61,17 @@ const Lecture42Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. `fetch` con `async/await` (Método Recomendado)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				La sintaxis `async/await` hace que el proceso de dos pasos sea
 				increíblemente claro. Para nuestros ejemplos, usaremos la API gratuita{" "}
 				<strong>JSONPlaceholder</strong>, que proporciona datos falsos para
 				pruebas.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// URL de la API para obtener un usuario específico
 const url = 'https://jsonplaceholder.typicode.com/users/1';
 
@@ -103,16 +103,16 @@ obtenerUsuario();`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Tarjeta de Perfil de Usuario desde una API
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a construir una pequeña aplicación que obtiene datos de un usuario
 				de una API y los muestra en una tarjeta de perfil.
 			</p>
 			<p>1. Crea un archivo HTML con la siguiente estructura:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="es">
 <head><title>Perfil de API</title></head>
@@ -128,8 +128,8 @@ obtenerUsuario();`}
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>2. En tu archivo JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">2. En tu archivo JavaScript:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Crea una función <code>async</code> llamada{" "}
 					<code>mostrarDatosUsuario</code>.
@@ -143,7 +143,7 @@ obtenerUsuario();`}
 				</li>
 				<li>
 					<strong>En el bloque `try`</strong>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Haz una petición <code>fetch</code> a la URL{" "}
 							<code>https://jsonplaceholder.typicode.com/users/1</code>.
@@ -167,7 +167,7 @@ obtenerUsuario();`}
 				</li>
 				<li>
 					<strong>En el bloque `catch`</strong>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Cambia el texto del mensaje de carga a un mensaje de error, por
 							ejemplo: "Error al cargar los datos.".

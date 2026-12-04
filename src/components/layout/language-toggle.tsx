@@ -26,18 +26,18 @@ export default function LanguageToggle() {
 	};
 
 	return (
-		<div className='relative' ref={menuRef}>
+		<div className="relative" ref={menuRef}>
 			<button
 				onClick={() => setIsMenuOpen(!isMenuOpen)}
-				className='flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors border border-gray-200 dark:border-gray-700'
+				className="flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors border border-gray-200 dark:border-gray-700"
 				aria-label={t("toggleLanguage")}
 			>
-				<GlobeIcon className='h-5 w-5' />
+				<GlobeIcon className="h-5 w-5" />
 			</button>
 
 			{isMenuOpen && (
-				<div className='absolute right-0 mt-2 w-32 rounded-md shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none z-20'>
-					<div className='py-1'>
+				<div className="absolute right-0 mt-2 w-32 rounded-md shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
+					<div className="py-1">
 						<button
 							onClick={() => handleLanguageChange("es")}
 							className={`w-full text-left flex items-center px-4 py-2 text-sm ${

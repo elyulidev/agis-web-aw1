@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture36Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. La Primera Línea de Defensa: Validación en el Cliente
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				La validación de formularios consiste en asegurarse de que los datos
 				introducidos por el usuario son correctos y completos antes de
 				procesarlos. La validación del lado del cliente (en el navegador) es
@@ -14,11 +14,11 @@ const Lecture36Es = () => (
 				usuario, mejorando enormemente la experiencia y evitando envíos
 				innecesarios al servidor.
 			</p>
-			<div className='p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-yellow-800 dark:text-yellow-300'>
+			<div className="p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4">
+				<p className="font-semibold text-yellow-800 dark:text-yellow-300">
 					¡Importante!
 				</p>
-				<p className='text-yellow-700 dark:text-gray-300'>
+				<p className="text-yellow-700 dark:text-gray-300">
 					La validación en el cliente es una ayuda para la UX,{" "}
 					<strong>no una medida de seguridad</strong>. Un usuario
 					malintencionado siempre puede saltársela. La validación{" "}
@@ -28,15 +28,15 @@ const Lecture36Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Validación con Atributos de HTML5
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				HTML5 nos proporciona una serie de atributos que podemos añadir a
 				nuestros campos de formulario para que el navegador realice validaciones
 				básicas automáticamente, sin necesidad de JavaScript.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`required`</strong>: El campo no puede estar vacío.
 				</li>
@@ -59,7 +59,7 @@ const Lecture36Es = () => (
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<form>
   <label for="username">Nombre de usuario (mín. 5 caracteres):</label>
   <input type="text" id="username" name="username" required minlength="5">
@@ -73,16 +73,16 @@ const Lecture36Es = () => (
   <button type="submit">Enviar</button>
 </form>`}
 			/>
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Feedback Visual con Pseudo-clases CSS
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Podemos usar las pseudo-clases <code>:valid</code> y{" "}
 				<code>:invalid</code> en nuestro CSS para dar feedback visual inmediato
 				al usuario.
 			</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`input:invalid {
   border-color: red;
 }
@@ -94,10 +94,10 @@ input:valid {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Validación con JavaScript: Lógica Personalizada
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Para reglas más complejas (como "la contraseña debe contener un número"
 				o "las dos contraseñas deben coincidir"), necesitamos JavaScript. La
 				estrategia es la misma: interceptamos el evento <code>submit</code> y,
@@ -105,7 +105,7 @@ input:valid {
 				reglas.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<form id="registro">
   <label for="pass1">Contraseña:</label>
   <input type="password" id="pass1" name="pass1" required>
@@ -118,7 +118,7 @@ input:valid {
 </form>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const form = document.querySelector('#registro');
 const pass1 = document.querySelector('#pass1');
 const pass2 = document.querySelector('#pass2');
@@ -149,17 +149,17 @@ form.addEventListener('submit', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Mejorando el Formulario de Registro
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a tomar el formulario de registro de la lección anterior y a
 				añadirle varias capas de validación.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Validación HTML5:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Haz que los campos de nombre, email y contraseña sean obligatorios
 							(<code>required</code>).
@@ -172,7 +172,7 @@ form.addEventListener('submit', function(event) {
 				</li>
 				<li>
 					<strong>Feedback CSS:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>Crea un archivo CSS y enlázalo a tu HTML.</li>
 						<li>
 							Añade reglas para <code>input:invalid</code> para que tengan un
@@ -183,7 +183,7 @@ form.addEventListener('submit', function(event) {
 				</li>
 				<li>
 					<strong>Validación con JavaScript:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Añade un segundo campo de contraseña para "Confirmar Contraseña".
 						</li>

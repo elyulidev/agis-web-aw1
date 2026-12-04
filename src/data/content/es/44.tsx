@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture44Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. La Fuente de la Verdad: El Estado de la Aplicación
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				En el desarrollo de aplicaciones interactivas, es fundamental tener una
 				única "fuente de la verdad" para nuestros datos. En lugar de leer y
 				escribir directamente en el DOM, usaremos una variable de JavaScript (un
@@ -17,7 +17,7 @@ const Lecture44Es = () => (
 				Definiremos un array que contendrá objetos. Cada objeto representará una
 				tarea y tendrá tres propiedades:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`id`</strong>: Un identificador único para cada tarea.
 					Usaremos <code>Date.now()</code> para generar uno simple.
@@ -31,24 +31,24 @@ const Lecture44Es = () => (
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// En script.js, dentro del listener de DOMContentLoaded
 let tareas = [];`}
 			/>
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. La Función Mágica: `renderizarTareas()`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Crearemos una función central llamada <code>renderizarTareas</code>. Su
 				única responsabilidad será tomar el array <code>tareas</code> y
 				"dibujar" la lista correspondiente en el HTML. La llamaremos cada vez
 				que nuestros datos cambien.
 			</p>
-			<p className='font-semibold'>Lógica de la función:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="font-semibold">Lógica de la función:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Limpiar la lista:</strong> Antes de añadir los nuevos ítems,
 					vaciamos el contenido actual de la `ul` con{" "}
@@ -81,7 +81,7 @@ let tareas = [];`}
 				</li>
 			</ol>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// (Esta función va dentro del listener de DOMContentLoaded)
 function renderizarTareas() {
   todoList.innerHTML = ''; // Limpiamos la lista
@@ -109,11 +109,11 @@ function renderizarTareas() {
   });
 }`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				Necesitaremos añadir un poco de CSS para la clase `.completada`:
 			</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* En styles.css */
 li.completada span {
     text-decoration: line-through;
@@ -123,15 +123,15 @@ li.completada span {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Implementando la Lógica para Añadir Tareas
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Ahora, modificaremos el listener del formulario que creamos en la
 				lección anterior.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`todoForm.addEventListener('submit', function(event) {
   event.preventDefault();
 
@@ -161,13 +161,13 @@ li.completada span {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: ¡Hazlo Funcionar!
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Es tu turno de implementar la lógica principal de la aplicación.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>Declara tu array `tareas` vacío.</li>
 				<li>
 					Copia y pega el CSS para la clase `.completada` en tu archivo

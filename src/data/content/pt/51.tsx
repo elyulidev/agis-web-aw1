@@ -1,18 +1,18 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture51Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Parabéns, chegou ao fim!
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Este é o final da nossa jornada estruturada, mas o começo da sua
 				carreira como programador web. Percorreu um longo caminho: desde
 				escrever a sua primeira tag HTML até construir aplicações interativas e
 				persistentes com JavaScript. É uma conquista imensa!
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Uma das coisas mais importantes que deve saber é que o JavaScript é uma
 				linguagem viva. É padronizada por uma organização chamada ECMA através
 				de uma especificação chamada <strong>ECMAScript</strong>. Todos os anos,
@@ -28,13 +28,13 @@ const Lecture51Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Uma Olhadela às Características Chave do ES6+
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Muitas das "boas práticas" que usámos baseiam-se no ES6.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`let` e `const`</strong>: Já sabe por que são superiores ao
 					`var` graças ao escopo de bloco.
@@ -53,15 +53,15 @@ const Lecture51Pt = () => (
 			</ul>
 			<p>Agora, vejamos algumas ferramentas novas e poderosas:</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Desestruturação (Destructuring)
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Uma sintaxe que permite "desempacotar" valores de arrays ou objetos em
 				variáveis distintas.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const utilizador = { nome: 'Carlos', idade: 30 };
 // Antes:
 // const nome = utilizador.nome;
@@ -79,14 +79,14 @@ const [primeiro, segundo] = numeros;
 console.log(primeiro); // 10`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Operadores Spread e Rest (`...`)
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				O mesmo operador de três pontos tem dois usos opostos, dependendo do
 				contexto.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Spread (Espalhar):</strong> Expande os elementos de um array
 					ou objeto. É perfeito para fazer cópias ou combinar.
@@ -97,7 +97,7 @@ console.log(primeiro); // 10`}
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Spread
 const arr1 = [1, 2, 3];
 const arr2 = [...arr1, 4, 5]; // [1, 2, 3, 4, 5]
@@ -109,13 +109,13 @@ function somar(...numeros) {
 console.log(somar(1, 2, 3, 4)); // 10`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>Parâmetros Padrão</h4>
-			<p className='mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">Parâmetros Padrão</h4>
+			<p className="mb-4">
 				Podemos atribuir valores padrão aos parâmetros de uma função, que serão
 				usados se não for fornecido um argumento.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`function saudar(nome = 'Convidado') {
   console.log(\`Olá, \${nome}\`);
 }
@@ -125,18 +125,18 @@ saudar();      // Olá, Convidado`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. O Ecossistema Moderno: O Que Vem a Seguir?
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Construiu uma base sólida de JavaScript "vanilla" (puro). Agora, está
 				pronto para explorar o ecossistema que se constrói sobre esta base.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Frameworks e Bibliotecas Frontend
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Ferramentas como <strong>React</strong>, <strong>Angular</strong> e{" "}
 				<strong>Vue</strong> são o padrão da indústria para construir interfaces
 				de utilizador complexas. Elas não substituem o JavaScript; utilizam-no
@@ -146,18 +146,18 @@ saudar();      // Olá, Convidado`}
 				excelente próximo passo na sua aprendizagem.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				JavaScript no Backend: Node.js
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				O JavaScript não vive apenas no navegador. <strong>Node.js</strong> é um
 				ambiente de execução que lhe permite correr JavaScript num servidor. Com
 				o Node.js, pode construir APIs, gerir bases de dados e criar aplicações
 				web completas usando uma única linguagem.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>Supersets: TypeScript</h4>
-			<p className='mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">Supersets: TypeScript</h4>
+			<p className="mb-4">
 				À medida que os projetos crescem, manter o código torna-se um desafio. O{" "}
 				<strong>TypeScript</strong> é um "superset" do JavaScript (criado pela
 				Microsoft) que adiciona um sistema de tipos estáticos. Isto permite-lhe
@@ -166,15 +166,15 @@ saudar();      // Olá, Convidado`}
 				autocompletar e a manutenibilidade do código.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Módulos de ES6 (`import`/`export`)
 			</h4>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Em aplicações reais, não escrevemos todo o nosso código num único
 				ficheiro. Dividimo-lo em ficheiros mais pequenos e manejáveis chamados{" "}
 				<strong>módulos</strong>. O ES6 introduziu uma sintaxe padrão para isto:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Usa <code>export</code> para tornar uma função, variável ou classe de
 					um ficheiro disponível para outros.
@@ -185,7 +185,7 @@ saudar();      // Olá, Convidado`}
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Em helpers.js
 export const somar = (a, b) => a + b;
 
@@ -196,14 +196,14 @@ console.log(somar(5, 5)); // 10`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa Final: Consolidação e Exploração
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A sua última tarefa é dupla: aplicar alguns dos novos conceitos e
 				começar a olhar para o futuro.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					{/* FIX: Escaped curly braces in the <code> tag to prevent JSX parsing errors. The code string was being interpreted as a JavaScript object. */}
 					<strong>Refatore com Desestruturação:</strong> Volte ao seu projeto do
@@ -226,10 +226,10 @@ console.log(somar(5, 5)); // 10`}
 					<strong>Investigue sobre React:</strong> Dedique 15-20 minutos a
 					investigar o que é o React. Leia a página inicial de{" "}
 					<a
-						href='https://react.dev'
-						target='_blank'
-						rel='noopener noreferrer'
-						className='text-blue-500 hover:underline'
+						href="https://react.dev"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="text-blue-500 hover:underline"
 					>
 						react.dev
 					</a>
@@ -238,7 +238,7 @@ console.log(somar(5, 5)); // 10`}
 					serve.
 				</li>
 			</ol>
-			<p className='mt-6 font-bold text-lg text-center'>
+			<p className="mt-6 font-bold text-lg text-center">
 				Obrigado pela sua dedicação neste curso e muito sucesso na sua incrível
 				jornada como programador web!
 			</p>

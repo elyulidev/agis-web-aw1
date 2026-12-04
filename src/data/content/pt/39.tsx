@@ -1,17 +1,17 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture39Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Síncrono vs. Assíncrono: O Fluxo do Tempo no Código
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Até agora, todo o nosso código foi <strong>síncrono</strong>. Isto
 				significa que as tarefas são executadas uma após a outra, por ordem. Se
 				uma tarefa demora muito, bloqueia tudo o que vem a seguir.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<strong>Analogia síncrona:</strong> Uma fila num banco com um único
 				caixa. Não pode ser atendido até que todas as pessoas à sua frente
 				tenham terminado.
@@ -23,7 +23,7 @@ const Lecture39Pt = () => (
 				Quando a tarefa longa termina, o nosso programa é notificado e pode
 				reagir.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<strong>Analogia assíncrona:</strong> Pedir comida num restaurante com
 				um pager. Faz o seu pedido (inicia a tarefa), dão-lhe um pager (um
 				"callback") e pode sentar-se e conversar. Quando a comida está pronta, o
@@ -33,21 +33,21 @@ const Lecture39Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Temporizadores: `setTimeout` e `setInterval`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				As funções de temporização são a forma mais simples de experimentar a
 				assincronia em JavaScript.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>`setTimeout`</h4>
-			<p className='mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">`setTimeout`</h4>
+			<p className="mb-4">
 				Executa uma função (callback) <strong>uma vez</strong> depois de ter
 				decorrido um número específico de milissegundos.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// setTimeout(funcaoCallback, atrasoEmMilissegundos);
 
 console.log("Início do script");
@@ -64,13 +64,13 @@ console.log("Fim do script");
 // 3. (Após 2 segundos) "Passaram 2 segundos!"`}
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>`setInterval`</h4>
-			<p className='mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">`setInterval`</h4>
+			<p className="mb-4">
 				Executa uma função (callback) <strong>repetidamente</strong>, com um
 				intervalo fixo de milissegundos entre cada chamada.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`let contador = 0;
 
 const intervaloId = setInterval(() => {
@@ -86,16 +86,16 @@ const intervaloId = setInterval(() => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Cancelando Temporizadores: `clearTimeout` e `clearInterval`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Tanto <code>setTimeout</code> como <code>setInterval</code> devolvem um
 				ID numérico único. Podemos guardar este ID numa variável e usá-lo para
 				cancelar o temporizador antes de ser executado (ou para parar um
 				intervalo).
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`clearTimeout(idDoTimeout)`</strong>: Cancela um `setTimeout`
 					agendado.
@@ -108,17 +108,17 @@ const intervaloId = setInterval(() => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. O Problema: "Callback Hell" (O Inferno dos Callbacks)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Os callbacks são poderosos, mas o que acontece se tivermos várias
 				operações assíncronas que dependem uma da outra? Acabamos por aninhar
 				callbacks dentro de callbacks, criando uma estrutura difícil de ler e
 				manter, conhecida como a "Pirâmide da Perdição" ou "Callback Hell".
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`setTimeout(() => {
   console.log("Primeira tarefa concluída.");
   setTimeout(() => {
@@ -130,17 +130,17 @@ const intervaloId = setInterval(() => {
   }, 1000);
 }, 1000);`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				Este é o problema que as Promises (que veremos na próxima lição) vêm
 				resolver.
 			</p>
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Temporizador de Contagem Decrescente
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos criar um temporizador que faz uma contagem decrescente na página.
 			</p>
 			<p>
@@ -148,7 +148,7 @@ const intervaloId = setInterval(() => {
 				contagem.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="pt">
 <head><title>Contagem Decrescente</title></head>
@@ -158,8 +158,8 @@ const intervaloId = setInterval(() => {
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>2. No seu ficheiro JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">2. No seu ficheiro JavaScript:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Selecione o <code>&lt;h1&gt;</code> do contador.
 				</li>
@@ -172,7 +172,7 @@ const intervaloId = setInterval(() => {
 				</li>
 				<li>
 					Dentro da função do intervalo:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Decremente a variável <code>tempoRestante</code> em 1.
 						</li>

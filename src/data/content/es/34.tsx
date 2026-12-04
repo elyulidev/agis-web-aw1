@@ -1,19 +1,19 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture34Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. El Problema de los Múltiples Listeners
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Imagina una lista con 100 ítems. Si queremos que cada ítem reaccione a
 				un clic, el enfoque ingenuo sería añadir un{" "}
 				<code>addEventListener</code> a cada uno de los 100{" "}
 				<code>&lt;li&gt;</code>.
 			</p>
-			<p className='mb-4'>Esto presenta dos grandes problemas:</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<p className="mb-4">Esto presenta dos grandes problemas:</p>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Rendimiento:</strong> Añadir cientos o miles de escuchadores
 					de eventos puede consumir memoria y hacer que la página se sienta más
@@ -32,10 +32,10 @@ const Lecture34Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. El Mecanismo: Burbujeo de Eventos (Event Bubbling)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Para entender la delegación, primero debemos entender cómo viajan los
 				eventos por el DOM. Cuando un evento ocurre en un elemento (por ejemplo,
 				un clic en un <code>&lt;button&gt;</code>), el evento no se detiene ahí.
@@ -44,9 +44,9 @@ const Lecture34Es = () => (
 				llegar al <code>&lt;html&gt;</code> y finalmente al objeto{" "}
 				<code>document</code>.
 			</p>
-			<div className='my-6 p-4 border rounded-lg bg-gray-50 dark:bg-gray-800/50 text-center'>
-				<h4 className='font-semibold mb-2'>Flujo del Burbujeo</h4>
-				<pre className='font-mono text-sm leading-relaxed text-left p-4 bg-white dark:bg-gray-900 rounded-md'>
+			<div className="my-6 p-4 border rounded-lg bg-gray-50 dark:bg-gray-800/50 text-center">
+				<h4 className="font-semibold mb-2">Flujo del Burbujeo</h4>
+				<pre className="font-mono text-sm leading-relaxed text-left p-4 bg-white dark:bg-gray-900 rounded-md">
 					{`
    document
       ↑
@@ -69,13 +69,13 @@ const Lecture34Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. La Solución: Delegación de Eventos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				El patrón de delegación de eventos consiste en lo siguiente:
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					En lugar de añadir un escuchador a cada elemento hijo, añadimos{" "}
 					<strong>un solo escuchador</strong> a su contenedor padre (por
@@ -92,9 +92,9 @@ const Lecture34Es = () => (
 					nos interesa.
 				</li>
 			</ol>
-			<p className='mb-4'>Veamos cómo se aplica a nuestra lista de ítems.</p>
+			<p className="mb-4">Veamos cómo se aplica a nuestra lista de ítems.</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <ul id="lista-padre">
   <li class="item">Ítem 1</li>
@@ -103,7 +103,7 @@ const Lecture34Es = () => (
 </ul>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const listaPadre = document.querySelector('#lista-padre');
 
 listaPadre.addEventListener('click', function(event) {
@@ -116,7 +116,7 @@ listaPadre.addEventListener('click', function(event) {
   }
 });`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				El método <code>.matches('selectorCSS')</code> es perfecto para esto.
 				Devuelve <code>true</code> si el elemento coincide con el selector, y{" "}
 				<code>false</code> si no.
@@ -124,10 +124,10 @@ listaPadre.addEventListener('click', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Beneficios de la Delegación de Eventos
 			</h3>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Eficiencia:</strong> Usamos un solo escuchador de eventos en
 					lugar de potencialmente cientos. Esto ahorra memoria y mejora el
@@ -148,10 +148,10 @@ listaPadre.addEventListener('click', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Lista de Tareas con Eliminación Delegada
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a mejorar la lista de tareas que hicimos en la lección 30. La
 				funcionalidad de añadir tareas sigue igual, pero ahora implementaremos
 				la eliminación de ítems usando el patrón de delegación de eventos.
@@ -163,7 +163,7 @@ listaPadre.addEventListener('click', function(event) {
 				dentro del <code>&lt;li&gt;</code>.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Dentro de la función para agregar tarea...
 const nuevoLi = document.createElement('li');
 nuevoLi.textContent = textoTarea + ' '; // Añadimos un espacio
@@ -175,12 +175,12 @@ botonEliminar.classList.add('btn-eliminar'); // Muy importante para la delegaci�
 nuevoLi.append(botonEliminar);
 lista.append(nuevoLi);`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				3. Ahora, la parte clave. Añade <strong>un solo</strong> escuchador de
 				eventos de clic a la lista <code>&lt;ul&gt;</code> (
 				<code>#lista-tareas</code>).
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Dentro de la función callback, comprueba si el elemento clickeado (
 					<code>event.target</code>) tiene la clase <code>.btn-eliminar</code>.

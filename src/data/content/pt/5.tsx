@@ -119,11 +119,11 @@ const Lecture5Pt = () => (
 
 			<Subhead>Estrutura Semântica: thead, tbody e tfoot</Subhead>
 			<p className="mb-4">
-				Para tabelas corretas agrupamos as linhas com{" "}
-				<Code>&lt;thead&gt;</Code>, <Code>&lt;tbody&gt;</Code> e{" "}
-				<Code>&lt;tfoot&gt;</Code>: melhoram a organização e a acessibilidade.
-				Nos exemplos usamos <Code>&lt;table border="1"&gt;</Code> só para ver
-				as bordas sem CSS; no Módulo 2 vais substituí-lo por estilo com CSS.
+				Para tabelas corretas agrupamos as linhas com <Code>&lt;thead&gt;</Code>
+				, <Code>&lt;tbody&gt;</Code> e <Code>&lt;tfoot&gt;</Code>: melhoram a
+				organização e a acessibilidade. Nos exemplos usamos{" "}
+				<Code>&lt;table border="1"&gt;</Code> só para ver as bordas sem CSS; no
+				Módulo 2 vais substituí-lo por estilo com CSS.
 			</p>
 			<div className="grid gap-4 sm:grid-cols-3">
 				<ConceptCard
@@ -423,16 +423,15 @@ const Lecture5Pt = () => (
 					title="<header>"
 					iconClassName="bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
 				>
-					Cabeçalho de página ou seção: logotipo, <Code>&lt;h1&gt;</Code> e
-					às vezes o <Code>&lt;nav&gt;</Code>.
+					Cabeçalho de página ou seção: logotipo, <Code>&lt;h1&gt;</Code> e às
+					vezes o <Code>&lt;nav&gt;</Code>.
 				</ConceptCard>
 				<ConceptCard
 					icon={<Menu className="h-5 w-5" aria-hidden />}
 					title="<nav>"
 					iconClassName="bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
 				>
-					Só navegação principal: o menu do site, não qualquer lista de
-					links.
+					Só navegação principal: o menu do site, não qualquer lista de links.
 				</ConceptCard>
 				<ConceptCard
 					icon={<LayoutTemplate className="h-5 w-5" aria-hidden />}
@@ -446,8 +445,8 @@ const Lecture5Pt = () => (
 					title="<section>"
 					iconClassName="bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
 				>
-					Bloco temático dentro de <Code>&lt;main&gt;</Code>: um capítulo com
-					o seu próprio cabeçalho.
+					Bloco temático dentro de <Code>&lt;main&gt;</Code>: um capítulo com o
+					seu próprio cabeçalho.
 				</ConceptCard>
 				<ConceptCard
 					icon={<LayoutTemplate className="h-5 w-5" aria-hidden />}

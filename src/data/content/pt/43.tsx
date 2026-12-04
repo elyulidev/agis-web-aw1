@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture43Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Da Teoria à Prática: O Nosso Primeiro Projeto
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Parabéns por chegar ao Módulo 11! Este é o momento que todos
 				esperávamos. Vamos deixar de lado os exercícios isolados e aplicar tudo
 				o que aprendemos de HTML, CSS e JavaScript para construir uma aplicação
@@ -21,15 +21,15 @@ const Lecture43Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Definição de Requisitos: O que Deve Fazer a Nossa App?
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Antes de escrever uma única linha de código, um bom programador planeia.
 				Vamos definir as funcionalidades (ou "features") que a nossa aplicação
 				terá:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Adicionar Tarefas:</strong> O utilizador deve poder escrever
 					uma nova tarefa num campo de texto e adicioná-la a uma lista.
@@ -56,14 +56,14 @@ const Lecture43Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Planeamento da Estrutura HTML
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Com base nos requisitos, podemos desenhar a estrutura HTML. Precisaremos
 				de:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Um <code>&lt;header&gt;</code> para o título da aplicação.
 				</li>
@@ -89,9 +89,9 @@ const Lecture43Pt = () => (
 					adicional, como o número de tarefas pendentes.
 				</li>
 			</ul>
-			<p className='font-semibold mb-2'>Código HTML Inicial (`index.html`):</p>
+			<p className="font-semibold mb-2">Código HTML Inicial (`index.html`):</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -125,17 +125,17 @@ const Lecture43Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Estilos Básicos para a Aparência
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Embora este não seja um curso de CSS avançado, uma boa aparência ajuda.
 				Aqui ficam alguns estilos básicos para que a aplicação pareça limpa e
 				moderna.
 			</p>
-			<p className='font-semibold mb-2'>Código CSS Inicial (`styles.css`):</p>
+			<p className="font-semibold mb-2">Código CSS Inicial (`styles.css`):</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* (Pode copiar e colar estes estilos) */
 body {
     font-family: sans-serif;
@@ -201,14 +201,14 @@ h1 {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Montando o Cenário
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A sua missão para esta lição é preparar todo o ambiente do nosso
 				projeto.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Crie uma nova pasta para o projeto, por exemplo,{" "}
 					<code>app-lista-tarefas</code>.
@@ -223,7 +223,7 @@ h1 {
 				</li>
 				<li>
 					No seu ficheiro <code>script.js</code>, escreva o código inicial:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Adicione um ouvinte para o evento `DOMContentLoaded` para garantir
 							que o DOM está pronto.

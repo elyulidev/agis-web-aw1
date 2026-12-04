@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture38Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Recordando Datos entre Visitas
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Hasta ahora, cada vez que recargamos la página, toda la información de
 				nuestro JavaScript se pierde. Las variables se reinician. Pero, ¿y si
 				quisiéramos recordar las preferencias de un usuario, el contenido de su
@@ -20,21 +20,21 @@ const Lecture38Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. JSON: El Idioma Universal de los Datos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<strong>JSON (JavaScript Object Notation)</strong> es un formato de
 				texto ligero para el intercambio de datos. Aunque se deriva de la
 				sintaxis de objetos de JavaScript, es un estándar independiente del
 				lenguaje. Es la forma más común en que las APIs devuelven información.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Se ve casi idéntico a un objeto de JavaScript, pero con una regla clave:{" "}
 				<strong>las claves también deben estar entre comillas dobles</strong>.
 			</p>
 			<CodeBlock
-				language='json'
+				language="json"
 				codeString={`{
   "nombre": "Juan Pérez",
   "edad": 30,
@@ -42,11 +42,11 @@ const Lecture38Es = () => (
   "cursos": ["HTML", "CSS", "JavaScript"]
 }`}
 			/>
-			<h4 className='text-xl font-semibold mt-6 mb-2'>Conversión: JS ↔ JSON</h4>
-			<p className='mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">Conversión: JS ↔ JSON</h4>
+			<p className="mb-4">
 				JavaScript nos da dos métodos esenciales para trabajar con JSON:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`JSON.stringify(objetoJS)`</strong>: Convierte un objeto o
 					valor de JavaScript en una <strong>cadena de texto JSON</strong>. Esto
@@ -60,7 +60,7 @@ const Lecture38Es = () => (
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const usuario = { nombre: "Elena", id: 123 };
 
 // Convertir a cadena JSON
@@ -74,28 +74,28 @@ console.log(usuarioObjeto.nombre); // Muestra "Elena"`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Almacenamiento Persistente: `localStorage`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				El objeto <code>localStorage</code> es una API del navegador que nos
 				permite guardar datos de manera persistente (incluso si se cierra el
 				navegador) para un dominio específico. Los datos no tienen fecha de
 				caducidad.
 			</p>
-			<div className='p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-yellow-800 dark:text-yellow-300'>
+			<div className="p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4">
+				<p className="font-semibold text-yellow-800 dark:text-yellow-300">
 					¡Importante!
 				</p>
-				<p className='text-yellow-700 dark:text-gray-300'>
+				<p className="text-yellow-700 dark:text-gray-300">
 					<code>localStorage</code> solo puede almacenar{" "}
 					<strong>cadenas de texto</strong>. Por eso es crucial usar{" "}
 					<code>JSON.stringify()</code> antes de guardar objetos y{" "}
 					<code>JSON.parse()</code> después de leerlos.
 				</p>
 			</div>
-			<h4 className='text-xl font-semibold mt-6 mb-2'>Métodos Principales</h4>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">Métodos Principales</h4>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`localStorage.setItem('clave', 'valor')`</strong>: Guarda un
 					par clave-valor.
@@ -115,7 +115,7 @@ console.log(usuarioObjeto.nombre); // Muestra "Elena"`}
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const preferencias = { tema: "oscuro", notificaciones: true };
 
 // Guardar en localStorage
@@ -135,17 +135,17 @@ if (prefsGuardadas) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Guardando las Preferencias del Usuario
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a crear un pequeño formulario de configuración que guarde las
 				preferencias del usuario en <code>localStorage</code> y las cargue cada
 				vez que se visita la página.
 			</p>
 			<p>1. Crea un archivo HTML con un formulario de configuración:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="es">
 <head><title>Configuración</title></head>
@@ -167,13 +167,13 @@ if (prefsGuardadas) {
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				2. En tu archivo JavaScript, divide la lógica en dos partes:
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Guardar al Enviar:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Añade un listener al evento <code>submit</code> del formulario.
 						</li>
@@ -199,7 +199,7 @@ if (prefsGuardadas) {
 				</li>
 				<li>
 					<strong>Cargar al Iniciar:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Fuera del listener (al principio del script), intenta obtener el
 							ítem <code>'configUsuario'</code> de <code>localStorage</code>.

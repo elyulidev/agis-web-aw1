@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture33Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Un Universo de Interacciones
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Ya dominamos el evento <code>click</code>, pero la interacción del
 				usuario va mucho más allá. JavaScript puede escuchar una amplia gama de
 				eventos para crear experiencias ricas y responsivas. Hoy exploraremos
@@ -15,14 +15,14 @@ const Lecture33Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Eventos de Ratón (Mouse Events)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Estos eventos se disparan por acciones realizadas con el puntero del
 				ratón.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`click`</strong>: Se dispara cuando se presiona y suelta el
 					botón principal del ratón sobre un elemento.
@@ -48,7 +48,7 @@ const Lecture33Es = () => (
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const caja = document.querySelector('#miCaja');
 
 caja.addEventListener('mouseenter', () => {
@@ -62,14 +62,14 @@ caja.addEventListener('mouseleave', () => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Eventos de Teclado (Keyboard Events)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Fundamentales para capturar la entrada del usuario, crear atajos de
 				teclado o validar formularios en tiempo real.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`keydown`</strong>: Se dispara cuando una tecla es presionada.
 				</li>
@@ -81,13 +81,13 @@ caja.addEventListener('mouseleave', () => {
 					para teclas que producen un carácter. Es mejor usar `keydown`.
 				</li>
 			</ul>
-			<p className='mb-4'>
+			<p className="mb-4">
 				El objeto <code>event</code> en estos casos tiene una propiedad muy
 				útil: <strong>`event.key`</strong>, que nos da un string con el valor de
 				la tecla presionada (ej. "a", "Enter", "Escape").
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     console.log("Se ha presionado la tecla Escape.");
@@ -98,14 +98,14 @@ caja.addEventListener('mouseleave', () => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Eventos de Formulario (Form Events)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Esenciales para crear formularios interactivos y con buena experiencia
 				de usuario.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`submit`</strong>: Se dispara en el elemento{" "}
 					<code>&lt;form&gt;</code> cuando se intenta enviar (ya sea con un
@@ -131,14 +131,14 @@ caja.addEventListener('mouseleave', () => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				5. Eventos de la Ventana y el Documento
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Estos eventos se aplican al documento completo o a la ventana del
 				navegador.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`DOMContentLoaded`</strong>: ¡El más importante! Se dispara en
 					el objeto <code>document</code> cuando el documento HTML ha sido
@@ -146,11 +146,11 @@ caja.addEventListener('mouseleave', () => {
 					de estilo, imágenes y sub-frames.
 				</li>
 			</ul>
-			<div className='p-4 bg-blue-50 dark:bg-gray-800 border-l-4 border-blue-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-blue-800 dark:text-blue-300'>
+			<div className="p-4 bg-blue-50 dark:bg-gray-800 border-l-4 border-blue-500 rounded-r-lg my-4">
+				<p className="font-semibold text-blue-800 dark:text-blue-300">
 					Práctica recomendada:
 				</p>
-				<p className='text-blue-700 dark:text-gray-300'>
+				<p className="text-blue-700 dark:text-gray-300">
 					Envuelve todo tu código JavaScript que manipula el DOM dentro de un
 					listener para `DOMContentLoaded`. Esto garantiza que tu código no
 					intentará seleccionar un elemento que aún no existe en la página,
@@ -158,7 +158,7 @@ caja.addEventListener('mouseleave', () => {
 				</p>
 			</div>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`document.addEventListener('DOMContentLoaded', function() {
   // Todo tu código JS que interactúa con el DOM va aquí.
   const boton = document.querySelector('#miBoton');
@@ -172,17 +172,17 @@ caja.addEventListener('mouseleave', () => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Contador de Caracteres
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos a construir una pequeña utilidad que muestre al usuario cuántos
 				caracteres ha escrito en un <code>&lt;textarea&gt;</code>,
 				actualizándose en tiempo real.
 			</p>
 			<p>1. Crea un archivo HTML con la siguiente estructura:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="es">
 <head><title>Contador</title></head>
@@ -194,8 +194,8 @@ caja.addEventListener('mouseleave', () => {
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>2. En tu archivo JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">2. En tu archivo JavaScript:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Envuelve todo tu código en un listener para el evento{" "}
 					<code>DOMContentLoaded</code>.
@@ -214,7 +214,7 @@ caja.addEventListener('mouseleave', () => {
 				</li>
 				<li>
 					Dentro de la función callback del evento `input`:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Obtén la longitud del valor actual del textarea (
 							<code>textarea.value.length</code>).

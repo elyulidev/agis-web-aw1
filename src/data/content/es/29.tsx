@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture29Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Más Allá del Contenido: Atributos, Clases y Estilos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Ya sabemos cómo seleccionar elementos y cambiar su contenido. Ahora,
 				aprenderemos a manipular las "etiquetas" y "propiedades" de esos
 				elementos. Esto incluye cambiar atributos como el <code>href</code> de
@@ -16,15 +16,15 @@ const Lecture29Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Manipulación de Atributos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Los atributos HTML (como <code>href</code>, <code>src</code>,{" "}
 				<code>id</code>, <code>disabled</code>, etc.) son totalmente accesibles
 				desde JavaScript.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>`getAttribute('nombreDelAtributo')`</strong>: Obtiene el valor
 					actual de un atributo.
@@ -46,14 +46,14 @@ const Lecture29Es = () => (
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML de ejemplo -->
 <a id="mi-enlace" href="/inicio">Ir a Inicio</a>
 <img id="mi-imagen" src="/logo.png" alt="Logo">
 <button id="mi-boton">Haz Clic</button>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const enlace = document.querySelector('#mi-enlace');
 const imagen = document.querySelector('#mi-imagen');
 const boton = document.querySelector('#mi-boton');
@@ -73,20 +73,20 @@ boton.setAttribute('disabled', 'true'); // Deshabilita el botón
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. La Forma Correcta de Estilizar: `classList`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Manipular los estilos de un elemento cambiando sus clases CSS es la{" "}
 				<strong>práctica más recomendada</strong>. Mantiene la separación de
 				responsabilidades: el estilo vive en el archivo CSS, y JavaScript solo
 				se encarga de decidir qué clases se aplican.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Cada elemento del DOM tiene una propiedad <code>classList</code>, que es
 				un objeto con métodos muy útiles para manejar las clases.
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`.add('nombreClase')`</strong>: Añade una nueva clase.
 				</li>
@@ -103,12 +103,12 @@ boton.setAttribute('disabled', 'true'); // Deshabilita el botón
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <p id="mensaje">Este es un mensaje.</p>`}
 			/>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* CSS */
 .activo {
   background-color: #2563eb; /* Azul */
@@ -118,7 +118,7 @@ boton.setAttribute('disabled', 'true'); // Deshabilita el botón
 }`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const mensaje = document.querySelector('#mensaje');
 
 // Añadir una clase
@@ -136,20 +136,20 @@ console.log(mensaje.classList.contains('activo')); // Muestra true
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Estilos en Línea (Inline Styles) con la Propiedad `style`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				También podemos modificar directamente los estilos en línea de un
 				elemento a través de la propiedad <code>style</code>. Esto es útil para
 				cambios muy específicos y dinámicos que serían difíciles de manejar con
 				clases.
 			</p>
-			<div className='p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-yellow-800 dark:text-yellow-300'>
+			<div className="p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4">
+				<p className="font-semibold text-yellow-800 dark:text-yellow-300">
 					¡Recuerda el camelCase!
 				</p>
-				<p className='text-yellow-700 dark:text-gray-300'>
+				<p className="text-yellow-700 dark:text-gray-300">
 					Las propiedades CSS que tienen un guion (kebab-case), como{" "}
 					<code>background-color</code> o <code>font-size</code>, se escriben en
 					JavaScript usando camelCase: <code>backgroundColor</code> y{" "}
@@ -157,7 +157,7 @@ console.log(mensaje.classList.contains('activo')); // Muestra true
 				</p>
 			</div>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const titulo = document.querySelector('#titulo');
 
 // Establecer estilos en línea
@@ -170,17 +170,17 @@ titulo.style.borderRadius = '5px';`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Interruptor de Luz (Modo Oscuro)
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Este es un ejercicio clásico y muy práctico. Crearemos un botón que
 				active y desactive un "modo oscuro" en la página, manipulando clases
 				CSS.
 			</p>
 			<p>1. Crea un archivo HTML con un botón y algo de contenido:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -199,11 +199,11 @@ titulo.style.borderRadius = '5px';`}
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				2. Crea un archivo <code>styles.css</code> y añade estos estilos:
 			</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`body {
   padding: 2rem;
   transition: background-color 0.3s, color 0.3s;
@@ -215,10 +215,10 @@ body.modo-oscuro {
   color: #e2e8f0;
 }`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				3. Ahora, la magia en <code>main.js</code>:
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Selecciona el botón con el id <code>interruptor</code> y guárdalo en
 					una variable.
@@ -239,7 +239,7 @@ body.modo-oscuro {
 				</li>
 			</ol>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const interruptor = document.querySelector('#interruptor');
 const body = document.body;
 
@@ -248,7 +248,7 @@ interruptor.addEventListener('click', function() {
   body.classList.toggle('modo-oscuro');
 });`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				Abre el HTML en tu navegador. ¡Ahora deberías poder cambiar entre el
 				modo claro y oscuro con un solo clic!
 			</p>

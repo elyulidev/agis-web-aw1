@@ -1,10 +1,10 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture35Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>1. Da Estrutura à Ação</h3>
-			<p className='mb-4'>
+			<h3 className="text-2xl font-semibold mb-3">1. Da Estrutura à Ação</h3>
+			<p className="mb-4">
 				Construímos formulários sólidos com HTML, mas até agora, são apenas
 				estruturas passivas. Neste módulo, vamos dar-lhes vida. Aprenderemos a
 				capturar a informação que o utilizador introduz, a processá-la e a
@@ -13,24 +13,24 @@ const Lecture35Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. O Evento `submit` e `event.preventDefault()`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				O ponto de partida para manipular um formulário é o evento{" "}
 				<code>submit</code>. Este evento é disparado no elemento{" "}
 				<code>&lt;form&gt;</code> (não no botão) quando o utilizador tenta
 				enviá-lo, seja clicando num <code>&lt;input type="submit"&gt;</code> ou
 				pressionando Enter num campo de texto.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Como devem recordar, o comportamento padrão de um formulário é
 				recarregar a página. Para manipular o envio com JavaScript, o nosso
 				primeiro passo é sempre prevenir este comportamento usando{" "}
 				<code>event.preventDefault()</code>.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const meuFormulario = document.querySelector('#meu-formulario');
 
 meuFormulario.addEventListener('submit', function(event) {
@@ -42,22 +42,22 @@ meuFormulario.addEventListener('submit', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Capturando Dados: O Objeto `FormData`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Poderíamos selecionar cada campo do formulário individualmente e obter o
 				seu valor, mas há uma forma muito mais eficiente e moderna: o objeto{" "}
 				<strong>`FormData`</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				<code>FormData</code> é uma API do navegador que nos permite construir
 				facilmente um conjunto de pares chave/valor que representam os campos de
 				um formulário. A "chave" é o atributo <code>name</code> de cada campo, e
 				o "valor" é o que o utilizador introduziu.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <form id="registo-form">
   <label for="nome">Nome:</label>
@@ -70,7 +70,7 @@ meuFormulario.addEventListener('submit', function(event) {
 </form>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const form = document.querySelector('#registo-form');
 
 form.addEventListener('submit', function(event) {
@@ -91,15 +91,15 @@ form.addEventListener('submit', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Acesso a Campos Específicos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Embora <code>FormData</code> seja ótimo para recolher tudo, por vezes
 				precisamos de aceder a campos específicos para validação ou outras
 				lógicas.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-4 pl-4 mb-4">
 				<li>
 					<strong>Campos de texto, email, etc. (`.value`)</strong>: A
 					propriedade <code>.value</code> dá-nos o conteúdo do campo.
@@ -116,7 +116,7 @@ form.addEventListener('submit', function(event) {
 				</li>
 			</ul>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const inputNome = document.querySelector('#nome');
 console.log(inputNome.value); // Mostra o que estiver escrito no campo
 
@@ -130,10 +130,10 @@ if (checkboxTermos.checked) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Formulário de Registo Básico
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos construir um formulário de registo e capturar todos os seus dados
 				usando <code>FormData</code>.
 			</p>
@@ -145,7 +145,7 @@ if (checkboxTermos.checked) {
 					`name`.
 				</strong>
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Nome Completo (<code>type="text"</code>,{" "}
 					<code>name="nomeCompleto"</code>)
@@ -169,7 +169,7 @@ if (checkboxTermos.checked) {
 				<li>Um botão de submissão.</li>
 			</ul>
 			<p>2. No seu script de JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>Selecione o formulário.</li>
 				<li>
 					Adicione um ouvinte para o evento <code>submit</code>.

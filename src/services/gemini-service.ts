@@ -6,7 +6,7 @@ if (!API_KEY) {
 	// A real application would have better error handling or fail gracefully.
 	// For this example, we'll log a warning. The UI will show a disabled state.
 	console.warn(
-		"API_KEY environment variable not set. AI Assistant will be disabled."
+		"API_KEY environment variable not set. AI Assistant will be disabled.",
 	);
 }
 

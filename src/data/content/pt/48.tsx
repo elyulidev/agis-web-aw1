@@ -1,19 +1,19 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture48Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Ativando a Loja: Adicionar ao Carrinho
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Com a nossa loja montada, é hora de implementar a funcionalidade
 				principal: permitir que os utilizadores adicionem produtos ao carrinho.
 				Usaremos a delegação de eventos no contentor de produtos para gerir os
 				cliques de forma eficiente.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Em script.js, depois de selecionar os elementos
 const produtosContainer = document.querySelector('#produtos-container');
 
@@ -27,15 +27,15 @@ produtosContainer.addEventListener('click', (event) => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Lógica de `adicionarAoCarrinho()`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Esta função será o cérebro da operação. Receberá o ID de um produto e
 				decidirá se deve adicionar um novo item ao carrinho ou simplesmente
 				incrementar a quantidade de um existente.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Convertemos o ID (que vem como string do atributo `data-id`) para um
 					número.
@@ -60,7 +60,7 @@ produtosContainer.addEventListener('click', (event) => {
 				</li>
 			</ol>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`function adicionarAoCarrinho(id) {
   const idNum = parseInt(id);
 
@@ -89,14 +89,14 @@ produtosContainer.addEventListener('click', (event) => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Visualizando o Carrinho: `renderizarCarrinho()`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Esta função é a contraparte de `renderizarProdutos`. O seu trabalho é
 				pegar no estado atual do array `carrinho` e desenhá-lo no DOM.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>Limpamos o conteúdo anterior do contentor do carrinho.</li>
 				<li>
 					Percorremos o array `carrinho`. Para cada item, criamos o HTML
@@ -112,7 +112,7 @@ produtosContainer.addEventListener('click', (event) => {
 				</li>
 			</ol>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const carrinhoItemsContainer = document.querySelector('#carrinho-items');
 const carrinhoTotalSpan = document.querySelector('#carrinho-total');
 
@@ -138,14 +138,14 @@ function renderizarCarrinho() {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Ligando os Pontos
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				O seu objetivo é implementar a lógica para que o carrinho de compras
 				ganhe vida.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Adicione o `addEventListener` ao contentor de produtos para delegar os
 					eventos de clique.

@@ -1,18 +1,18 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture32Pt = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Ouvindo o Utilizador: A Essência da Interatividade
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Chegamos ao cerne da criação de páginas web dinâmicas. A interatividade
 				baseia-se num conceito simples:{" "}
 				<strong>esperar que algo aconteça e depois reagir</strong>. Esses "algos
 				que acontecem" chamam-se <strong>eventos</strong>.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Um evento pode ser qualquer coisa: um clique do utilizador num botão, o
 				pressionar de uma tecla, o movimento do rato, ou até mesmo o fim do
 				carregamento da página. O JavaScript permite-nos "ouvir" estes eventos e
@@ -21,20 +21,20 @@ const Lecture32Pt = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. `addEventListener`: O Ouvido do JavaScript
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				A forma moderna e padrão de lidar com eventos é com o método{" "}
 				<code>.addEventListener()</code>. É um método que podemos chamar em
 				qualquer elemento do DOM. A sua sintaxe básica é:
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`elemento.addEventListener('tipoDeEvento', funcaoCallback);`}
 			/>
-			<p className='mt-4'>Analisemos as suas partes:</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">Analisemos as suas partes:</p>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`elemento`</strong>: O nó do DOM que selecionamos previamente,
 					no qual queremos ouvir o evento.
@@ -50,12 +50,12 @@ const Lecture32Pt = () => (
 				</li>
 			</ul>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <button id="meuBotao">Clica Aqui</button>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// JS
 const botao = document.querySelector('#meuBotao');
 
@@ -71,30 +71,30 @@ botao.addEventListener('click', aoClicar);`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. O Objeto `event`: Informação sobre o Ocorrido
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Quando um evento ocorre e a nossa função callback é chamada, o
 				JavaScript passa-nos automaticamente um argumento muito especial: o
 				objeto <strong>`event`</strong>. Este objeto contém uma grande
 				quantidade de informação sobre o evento que acabou de ocorrer.
 			</p>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Para aceder a ele, simplesmente o definimos como o primeiro parâmetro da
 				nossa função callback.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`botao.addEventListener('click', function(event) {
   // 'event' contém toda a informação sobre o clique
   console.log(event);
 });`}
 			/>
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
+			<h4 className="text-xl font-semibold mt-6 mb-2">
 				Propriedades Úteis do Objeto `event`
 			</h4>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>`event.target`</strong>: A mais importante! É o elemento
 					específico que originou o evento. Por exemplo, se tiver um ouvinte num{" "}
@@ -121,14 +121,14 @@ botao.addEventListener('click', aoClicar);`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Controlando o Comportamento: `event.preventDefault()`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Alguns elementos HTML têm um comportamento padrão quando interagimos com
 				eles. Por exemplo:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4">
 				<li>
 					Clicar num link (<code>&lt;a&gt;</code>) leva-o para uma nova página.
 				</li>
@@ -136,14 +136,14 @@ botao.addEventListener('click', aoClicar);`}
 					Submeter um formulário (<code>&lt;form&gt;</code>) recarrega a página.
 				</li>
 			</ul>
-			<p className='mt-4 mb-4'>
+			<p className="mt-4 mb-4">
 				Muitas vezes, queremos intercetar estes eventos com JavaScript e
 				prevenir esse comportamento padrão para o gerirmos nós mesmos (por
 				exemplo, validar um formulário antes de o submeter). Para isso, usamos o
 				método <strong>`event.preventDefault()`</strong>.
 			</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!-- HTML -->
 <form id="meuFormulario">
   <input type="text" placeholder="Escreve algo...">
@@ -151,7 +151,7 @@ botao.addEventListener('click', aoClicar);`}
 </form>`}
 			/>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const formulario = document.querySelector('#meuFormulario');
 
 formulario.addEventListener('submit', function(event) {
@@ -165,16 +165,16 @@ formulario.addEventListener('submit', function(event) {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarefa: Saudação Personalizada
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Vamos criar um pequeno programa que saúda o utilizador pelo nome quando
 				ele clica num botão.
 			</p>
 			<p>1. Crie um ficheiro HTML com a seguinte estrutura:</p>
 			<CodeBlock
-				language='html'
+				language="html"
 				codeString={`<!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -187,8 +187,8 @@ formulario.addEventListener('submit', function(event) {
 </body>
 </html>`}
 			/>
-			<p className='mt-4'>2. No seu ficheiro JavaScript:</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<p className="mt-4">2. No seu ficheiro JavaScript:</p>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					Selecione o campo de texto (<code>#nome-input</code>), o botão (
 					<code>#saudar-btn</code>) e o <code>&lt;h1&gt;</code> (
@@ -200,7 +200,7 @@ formulario.addEventListener('submit', function(event) {
 				</li>
 				<li>
 					Dentro da função callback do evento:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>
 							Obtenha o valor atual do campo de texto e guarde-o numa variável.
 						</li>

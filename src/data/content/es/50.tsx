@@ -1,12 +1,12 @@
 import CodeBlock from "@/components/ui/code-block";
 
 const Lecture50Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				1. Últimos Retoques: Persistencia y Finalización
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				¡Bienvenido a la culminación de nuestro proyecto de carrito de compras!
 				Nuestra aplicación es completamente interactiva, pero aún le falta una
 				característica clave: la persistencia. Usaremos `localStorage` para que
@@ -16,17 +16,17 @@ const Lecture50Es = () => (
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				2. Implementando Persistencia con `localStorage`
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Al igual que con la lista de tareas, crearemos funciones para guardar y
 				cargar el estado de nuestro carrito. La diferencia es que ahora debemos
 				llamar a `guardarCarrito()` después de <strong>cada</strong> acción que
 				modifique el array `carrito`.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`function guardarCarrito() {
   localStorage.setItem('carritoDeCompras', JSON.stringify(carrito));
 }
@@ -44,11 +44,11 @@ function cargarCarrito() {
 // Reemplazamos las llamadas iniciales con una sola llamada a cargarCarrito()
 document.addEventListener('DOMContentLoaded', cargarCarrito);`}
 			/>
-			<p className='mt-4'>
+			<p className="mt-4">
 				Ahora, debemos asegurarnos de llamar a <code>guardarCarrito()</code> en
 				los lugares correctos:
 			</p>
-			<ul className='list-disc list-inside space-y-2 pl-4 mb-4'>
+			<ul className="list-disc list-inside space-y-2 pl-4 mb-4">
 				<li>Al final de la función `añadirAlCarrito()`.</li>
 				<li>Al final de la función `actualizarCantidad()`.</li>
 				<li>Al final de la función `eliminarDelCarrito()`.</li>
@@ -56,15 +56,15 @@ document.addEventListener('DOMContentLoaded', cargarCarrito);`}
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				3. Funcionalidad de "Vaciar Carrito"
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Esta función simulará una compra exitosa. Vaciaremos el array `carrito`,
 				actualizaremos `localStorage` y volveremos a renderizar la interfaz.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`const btnVaciarCarrito = document.querySelector('#btn-vaciar-carrito');
 
 btnVaciarCarrito.addEventListener('click', () => {
@@ -85,15 +85,15 @@ btnVaciarCarrito.addEventListener('click', () => {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				4. Mejora Final: Mensaje de Carrito Vacío
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Para mejorar la experiencia del usuario, mostraremos un mensaje claro
 				cuando el carrito esté vacío en lugar de dejarlo en blanco.
 			</p>
 			<CodeBlock
-				language='javascript'
+				language="javascript"
 				codeString={`// Dentro de renderizarCarrito(), después de limpiar el contenedor
 function renderizarCarrito() {
   carritoItemsContainer.innerHTML = '';
@@ -108,9 +108,9 @@ function renderizarCarrito() {
   // ... resto del código de renderizado ...
 }`}
 			/>
-			<p className='mt-4'>Y el estilo para el mensaje:</p>
+			<p className="mt-4">Y el estilo para el mensaje:</p>
 			<CodeBlock
-				language='css'
+				language="css"
 				codeString={`/* En styles.css */
 .carrito-vacio {
   text-align: center;
@@ -120,17 +120,17 @@ function renderizarCarrito() {
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
+			<h3 className="text-2xl font-semibold mb-3">
 				📝 Tarea: Completando el Proyecto
 			</h3>
-			<p className='mb-4'>
+			<p className="mb-4">
 				Tu tarea final es implementar estas últimas funcionalidades para
 				completar el carrito de compras.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
+			<ol className="list-decimal list-inside space-y-2 pl-4 mb-4">
 				<li>
 					<strong>Integra `localStorage`:</strong>
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
+					<ul className="list-disc list-inside space-y-1 pl-6 my-2">
 						<li>Añade las funciones `guardarCarrito()` y `cargarCarrito()`.</li>
 						<li>
 							Reemplaza tus llamadas iniciales a `renderizar...` con un
