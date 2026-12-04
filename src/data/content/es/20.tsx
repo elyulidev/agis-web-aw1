@@ -1,271 +1,610 @@
-import CodeBlock from "@/components/ui/code-block";
+import { Ban, CircleDashed, Hash, ToggleLeft, Type } from "lucide-react";
+import {
+	Callout,
+	ConceptCard,
+	SectionTitle,
+	Step,
+} from "@/components/lecture/lecture-blocks";
+import CodeTabs from "@/components/ui/code-tabs";
+
+const Code = ({ children }: { children: React.ReactNode }) => (
+	<code className="rounded-md bg-gray-200 px-1.5 py-1 font-mono text-sm text-pink-600 dark:bg-gray-700 dark:text-pink-400">
+		{children}
+	</code>
+);
+
+const Subhead = ({ children }: { children: React.ReactNode }) => (
+	<p className="mt-8 mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+		<span className="h-2 w-2 rounded-full bg-blue-500" aria-hidden />
+		<span>{children}</span>
+	</p>
+);
+
+const Preview = ({
+	label,
+	children,
+}: {
+	label: string;
+	children: React.ReactNode;
+}) => (
+	<div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-5 dark:border-gray-600 dark:bg-gray-800/40">
+		<p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+			{label}
+		</p>
+		<div className="text-gray-800 dark:text-gray-200">{children}</div>
+	</div>
+);
+
+const BASE_CSS = `* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background-color: #ffffff;
+}`;
+
+const buildDoc = ({
+	html = "",
+	css = "",
+	js = "",
+}: {
+	html?: string;
+	css?: string;
+	js?: string;
+}) => `<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <style>${BASE_CSS}${css}</style>
+</head>
+<body>${html}
+<script>${js}</script>
+</body>
+</html>`;
+
+const LivePreview = ({
+	label,
+	height = 150,
+	html,
+	css,
+	js,
+	doc,
+}: {
+	label: string;
+	height?: number;
+	html?: string;
+	css?: string;
+	js?: string;
+	doc?: string;
+}) => (
+	<div className="mb-4">
+		<Preview label={label}>
+			<iframe
+				title={label}
+				sandbox="allow-scripts"
+				className="w-full rounded-lg border border-gray-200 dark:border-gray-700"
+				style={{ height }}
+				srcDoc={doc ?? buildDoc({ html, css, js })}
+			/>
+		</Preview>
+	</div>
+);
+
+const demoFichaHtml = `<div class="ficha">
+  <p class="titulo">Ficha generada por JavaScript</p>
+  <p>Nombre: <strong id="v-nombre"></strong></p>
+  <p>Edad: <strong id="v-edad"></strong></p>
+  <p>¿Estudiante?: <strong id="v-estudiante"></strong></p>
+</div>`;
+
+const demoFichaCss = `.ficha {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px;
+  max-width: 260px;
+}
+.ficha p { margin: 0 0 6px; font-size: 0.875rem; }
+.ficha .titulo {
+  margin-bottom: 10px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}`;
+
+const demoFichaJs = `const nombre = "Ana";
+const edad = 30;
+const esEstudiante = false;
+
+document.querySelector("#v-nombre").textContent = nombre;
+document.querySelector("#v-edad").textContent = edad;
+document.querySelector("#v-estudiante").textContent = esEstudiante;`;
+
+const demoReasignacionHtml = `<div class="fila">
+  <div class="panel">
+    <button id="btn-let" type="button">Reasignar con let</button>
+    <pre id="log-let">puntuacion = 100</pre>
+  </div>
+  <div class="panel">
+    <button id="btn-const" type="button">Reasignar una const</button>
+    <pre id="log-const">respuesta = "sí"</pre>
+  </div>
+</div>`;
+
+const demoReasignacionCss = `.fila { display: flex; flex-wrap: wrap; gap: 12px; }
+.panel {
+  flex: 1 1 150px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+pre {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  color: #1f2937;
+}
+pre.error { color: #b91c1c; }`;
+
+const demoReasignacionJs = `let puntuacion = 100;
+const respuesta = "sí";
+
+document.querySelector("#btn-let").addEventListener("click", () => {
+  puntuacion += 50;
+  document.querySelector("#log-let").textContent = "puntuacion = " + puntuacion;
+});
+
+document.querySelector("#btn-const").addEventListener("click", () => {
+  try {
+    respuesta = "no"; // una const no se puede reasignar
+  } catch (error) {
+    const log = document.querySelector("#log-const");
+    log.textContent = "Error capturado: " + error.name;
+    log.classList.add("error");
+  }
+});`;
+
+const demoTiposHtml = `<table class="tabla">
+  <thead>
+    <tr><th>Valor</th><th>typeof</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>42</td><td id="t-numero"></td></tr>
+    <tr><td>"texto"</td><td id="t-string"></td></tr>
+    <tr><td>true</td><td id="t-boolean"></td></tr>
+    <tr><td>undefined</td><td id="t-undefined"></td></tr>
+    <tr><td>null</td><td id="t-null"></td></tr>
+  </tbody>
+</table>`;
+
+const demoTiposCss = `.tabla { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.tabla th, .tabla td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 6px 8px;
+  text-align: left;
+}
+.tabla th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+.tabla td:last-child { font-family: ui-monospace, monospace; color: #7c3aed; }`;
+
+const demoTiposJs = `document.querySelector("#t-numero").textContent = typeof 42;
+document.querySelector("#t-string").textContent = typeof "texto";
+document.querySelector("#t-boolean").textContent = typeof true;
+document.querySelector("#t-undefined").textContent = typeof undefined;
+document.querySelector("#t-null").textContent = typeof null;`;
+
+const demoOperadoresHtml = `<div class="controles">
+  <label>a <input id="a" type="number" value="10" /></label>
+  <label>b <input id="b" type="number" value="5" /></label>
+</div>
+<table class="tabla">
+  <tbody>
+    <tr><td>a + b</td><td id="r-suma"></td></tr>
+    <tr><td>a - b</td><td id="r-resta"></td></tr>
+    <tr><td>a * b</td><td id="r-mult"></td></tr>
+    <tr><td>a / b</td><td id="r-div"></td></tr>
+    <tr><td>a % b</td><td id="r-mod"></td></tr>
+    <tr><td>a ** b</td><td id="r-pot"></td></tr>
+  </tbody>
+</table>`;
+
+const demoOperadoresCss = `.controles { display: flex; gap: 12px; margin-bottom: 10px; font-size: 0.85rem; }
+.controles input {
+  width: 64px;
+  margin-left: 4px;
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #1f2937;
+  background-color: #ffffff;
+}
+.tabla { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.tabla td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 5px 8px;
+  font-family: ui-monospace, monospace;
+}
+.tabla td:last-child { text-align: right; color: #2563eb; }`;
+
+const demoOperadoresJs = `const a = document.querySelector("#a");
+const b = document.querySelector("#b");
+
+const actualizar = () => {
+  const x = Number(a.value);
+  const y = Number(b.value);
+  document.querySelector("#r-suma").textContent = x + y;
+  document.querySelector("#r-resta").textContent = x - y;
+  document.querySelector("#r-mult").textContent = x * y;
+  document.querySelector("#r-div").textContent = x / y;
+  document.querySelector("#r-mod").textContent = x % y;
+  document.querySelector("#r-pot").textContent = x ** y;
+};
+
+a.addEventListener("input", actualizar);
+b.addEventListener("input", actualizar);
+actualizar();`;
 
 const Lecture20Es = () => (
-	<div className='space-y-8'>
+	<div className="space-y-8">
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
-				1. Almacenando Información: ¿Qué son las Variables?
-			</h3>
-			<p className='mb-4'>
+			<SectionTitle index={1}>
+				Almacenando Información: ¿Qué son las Variables?
+			</SectionTitle>
+			<p className="mb-4">
 				Imagina que estás cocinando. Necesitas recipientes para guardar tus
-				ingredientes: un bol para la harina, una taza para el azúcar, etc. En
-				programación, esos recipientes se llaman <strong>variables</strong>. Una
-				variable es un contenedor con nombre donde podemos almacenar datos para
-				usarlos y manipularlos más tarde en nuestro programa.
+				ingredientes: un bol para la harina, una taza para el azúcar. En
+				programación, esos recipientes se llaman <strong>variables</strong>: un
+				contenedor con nombre donde guardamos un dato para usarlo y modificarlo
+				más tarde en el programa.
 			</p>
+
+			<Subhead>Una variable, un dato guardado</Subhead>
+			<p className="mb-4">
+				El código declara tres variables y las escribe en la página. Nada está
+				escrito a mano en el HTML: todo sale de las variables.
+			</p>
+			<LivePreview
+				label="Vista previa · la ficha se llena desde JavaScript"
+				height={150}
+				html={demoFichaHtml}
+				css={demoFichaCss}
+				js={demoFichaJs}
+			/>
+			<CodeTabs
+				html={demoFichaHtml}
+				css={demoFichaCss}
+				js={demoFichaJs}
+				defaultTab="js"
+			/>
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
-				2. Declarando Variables: `let`, `const` y el porqué de no usar `var`
-			</h3>
-			<p className='mb-4'>
-				En JavaScript moderno, tenemos dos formas principales de declarar
-				variables: <code>let</code> y <code>const</code>.
+			<SectionTitle index={2}>
+				Declarando Variables: <Code>let</Code>, <Code>const</Code> y el porqué
+				de no usar <Code>var</Code>
+			</SectionTitle>
+			<p className="mb-4">
+				En JavaScript moderno hay dos formas principales de declarar variables:{" "}
+				<Code>let</Code> y <Code>const</Code>.
 			</p>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>`let`</h4>
-			<p className='mb-4'>
-				Se usa para declarar variables cuyo valor puede cambiar (reasignar) a lo
-				largo del programa.
+			<Subhead>
+				<Code>let</Code>: el valor puede cambiar
+			</Subhead>
+			<p className="mb-4">
+				Se usa para variables cuyo valor se va a reasignar a lo largo del
+				programa.
 			</p>
-			<CodeBlock
-				language='javascript'
-				codeString={`let puntuacion = 100;
+			<CodeTabs
+				js={`let puntuacion = 100;
 console.log(puntuacion); // Muestra 100
 
-puntuacion = 150; // El valor puede ser actualizado
+puntuacion = 150; // El valor se puede actualizar
 console.log(puntuacion); // Muestra 150`}
+				defaultTab="js"
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>`const`</h4>
-			<p className='mb-4'>
-				Se usa para declarar "constantes", es decir, variables cuyo valor no
-				cambiará una vez asignado. Si intentas reasignar una `const`, JavaScript
-				te dará un error.
+			<Subhead>
+				<Code>const</Code>: el valor no se reasigna
+			</Subhead>
+			<p className="mb-4">
+				Se usa para valores que no cambian una vez asignados. Si intentas
+				reasignar una <Code>const</Code>, JavaScript lanza un error en el
+				momento en que esa línea se ejecuta.
 			</p>
-			<div className='p-4 bg-blue-50 dark:bg-gray-800 border-l-4 border-blue-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-blue-800 dark:text-blue-300'>
-					Práctica recomendada:
-				</p>
-				<p className='text-blue-700 dark:text-gray-300'>
-					Usa <code>const</code> por defecto. Solo cambia a <code>let</code> si
-					sabes que necesitarás reasignar la variable. Esto hace tu código más
-					seguro y predecible.
-				</p>
-			</div>
-			<CodeBlock
-				language='javascript'
-				codeString={`const nombre = "Ana";
+			<CodeTabs
+				js={`const nombre = "Ana";
 console.log(nombre); // Muestra "Ana"
 
-// Esto generará un error: TypeError: Assignment to constant variable.
-// nombre = "Carlos";`}
+// Si descomentas la línea siguiente, el navegador lanza un error:
+// nombre = "Carlos"; // TypeError: Assignment to constant variable.`}
+				defaultTab="js"
+			/>
+			<Callout variant="tip" title="Práctica recomendada">
+				Usa <Code>const</Code> por defecto. Solo cambia a <Code>let</Code> si
+				sabes que vas a reasignar la variable. Tu código queda más seguro y más
+				fácil de leer.
+			</Callout>
+
+			<Subhead>Velo en vivo: let se reasigna, const no</Subhead>
+			<p className="mb-4">
+				Cada botón intenta reasignar su variable. El segundo intento falla, y el
+				error lo capturamos con <Code>try</Code>/<Code>catch</Code> para poder
+				mostrarlo en pantalla.
+			</p>
+			<LivePreview
+				label="Vista previa · reasignar con let y con const"
+				height={170}
+				html={demoReasignacionHtml}
+				css={demoReasignacionCss}
+				js={demoReasignacionJs}
+			/>
+			<CodeTabs
+				html={demoReasignacionHtml}
+				css={demoReasignacionCss}
+				js={demoReasignacionJs}
+				defaultTab="js"
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>¿Y qué hay de `var`?</h4>
-			<p className='mb-4'>
-				<code>var</code> era la forma original de declarar variables en
-				JavaScript. Sin embargo, tiene un comportamiento confuso con algo
-				llamado "scope" (alcance), lo que puede llevar a errores difíciles de
-				encontrar.{" "}
-				<strong>
-					En el desarrollo moderno, se considera una práctica obsoleta y se
-					recomienda evitar su uso por completo en favor de `let` y `const`.
-				</strong>
+			<Subhead>¿Y qué hay de var?</Subhead>
+			<p className="mb-4">
+				<Code>var</Code> era la forma original de declarar variables. Tiene un
+				comportamiento confuso de alcance (<em>scope</em>) que provoca errores
+				difíciles de encontrar: se puede usar antes de declararla y no respeta
+				los bloques.
 			</p>
+			<Callout variant="warning" title="Obsoleta para código nuevo">
+				En desarrollo moderno, <Code>var</Code> se considera una práctica
+				obsoleta. Usa <Code>let</Code> y <Code>const</Code> en su lugar.
+			</Callout>
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
-				3. Tipos de Datos Primitivos
-			</h3>
-			<p className='mb-4'>
-				JavaScript tiene varios tipos de datos fundamentales que podemos
-				almacenar en nuestras variables.
+			<SectionTitle index={3}>Tipos de Datos Primitivos</SectionTitle>
+			<p className="mb-4">
+				JavaScript tiene varios tipos de datos fundamentales que podemos guardar
+				en variables. Cada uno se comporta distinto.
 			</p>
-			<ul className='list-disc list-inside space-y-4 pl-4 mb-4'>
-				<li>
-					<strong>String (Cadena de texto):</strong> Para texto. Se escribe
-					entre comillas simples (<code>' '</code>), dobles (<code>" "</code>) o
-					backticks (<code>` `</code>). Los backticks permiten incrustar
-					variables fácilmente, lo que se conoce como plantillas literales.
-					<CodeBlock
-						language='javascript'
-						codeString={`const saludo = "Hola";
-const persona = 'Mundo';
-const saludoCompleto = \`\${saludo}, \${persona}!\`; // "Hola, Mundo!"`}
-					/>
-				</li>
-				<li>
-					<strong>Number (Número):</strong> Para cualquier tipo de número, ya
-					sean enteros o con decimales.
-					<CodeBlock
-						language='javascript'
-						codeString={`const edad = 30;
-const precio = 19.99;`}
-					/>
-				</li>
-				<li>
-					<strong>Boolean (Booleano):</strong> Solo puede tener dos valores:{" "}
-					<code>true</code> (verdadero) o <code>false</code> (falso). Es la base
-					de la lógica y la toma de decisiones.
-					<CodeBlock
-						language='javascript'
-						codeString={`const esMayorDeEdad = true;
-const tieneDescuento = false;`}
-					/>
-				</li>
-				<li>
-					<strong>undefined:</strong> Una variable que ha sido declarada pero a
-					la que aún no se le ha asignado un valor.
-					<CodeBlock
-						language='javascript'
-						codeString={`let proximoPaso;
-console.log(proximoPaso); // Muestra undefined`}
-					/>
-				</li>
-				<li>
-					<strong>null:</strong> Representa la ausencia intencional de cualquier
-					valor. Es un valor que asignamos nosotros para indicar que "no hay
-					nada".
-					<CodeBlock
-						language='javascript'
-						codeString={`let ganador = null; // Aún no hay ganador`}
-					/>
-				</li>
-			</ul>
-			<p className='mb-4'>
-				Podemos comprobar el tipo de una variable usando el operador{" "}
-				<code>typeof</code>.
-			</p>
-			<CodeBlock
-				language='javascript'
-				codeString={`const nombre = "Juan";
-console.log(typeof nombre); // Muestra "string"
+			<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<ConceptCard
+					icon={<Type className="h-5 w-5" aria-hidden />}
+					title="String (texto)"
+					iconClassName="bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+				>
+					Texto entre comillas simples, dobles o backticks. Con backticks puedes
+					incrustar variables (<Code>{"${nombre}"}</Code>).
+				</ConceptCard>
+				<ConceptCard
+					icon={<Hash className="h-5 w-5" aria-hidden />}
+					title="Number (número)"
+					iconClassName="bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+				>
+					Cualquier número, entero o con decimales. No se escribe entre
+					comillas.
+				</ConceptCard>
+				<ConceptCard
+					icon={<ToggleLeft className="h-5 w-5" aria-hidden />}
+					title="Boolean (booleano)"
+					iconClassName="bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+				>
+					Solo <Code>true</Code> o <Code>false</Code>. Es la base de toda
+					decisión en el código.
+				</ConceptCard>
+				<ConceptCard
+					icon={<CircleDashed className="h-5 w-5" aria-hidden />}
+					title="undefined"
+					iconClassName="bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+				>
+					La variable existe pero todavía no tiene valor asignado.
+				</ConceptCard>
+				<ConceptCard
+					icon={<Ban className="h-5 w-5" aria-hidden />}
+					title="null"
+					iconClassName="bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300"
+				>
+					Ausencia intencional de valor: nosotros decidimos que "no hay nada".
+				</ConceptCard>
+			</div>
+
+			<Subhead>Cada tipo, en código</Subhead>
+			<CodeTabs
+				js={`// String y plantillas literales (template literals)
+const saludo = "Hola";
+const persona = "Mundo";
+const saludoCompleto = \`\${saludo}, \${persona}!\`; // "Hola, Mundo!"
+console.log("saludoCompleto", saludoCompleto);
+
+// Number: enteros y decimales
+const edad = 30;
+const precio = 19.99;
+console.log("edad, precio", edad, precio);
+
+// Boolean: solo true o false
+const esMayorDeEdad = true;
+const tieneDescuento = false;
+console.log(esMayorDeEdad, tieneDescuento);
+
+// undefined: declarada sin valor
+let proximoPaso;
+console.log(proximoPaso); // undefined
+
+// null: ausencia intencional de valor
+const ganador = null; // Todavía no hay ganador
+console.log(ganador);`}
+				defaultTab="js"
+			/>
+
+			<Subhead>
+				<Code>typeof</Code>: preguntarle a JavaScript qué tipo es
+			</Subhead>
+			<CodeTabs
+				js={`const nombre = "Juan";
+console.log(typeof nombre); // "string"
 
 const edad = 25;
-console.log(typeof edad); // Muestra "number"`}
+console.log(typeof edad); // "number"
+
+console.log(typeof undefined); // "undefined"
+console.log(typeof null); // "object" (rareza histórica, ver abajo)`}
+				defaultTab="js"
 			/>
+			<p className="mb-4">
+				Y aquí lo ves funcionando, con los valores reales calculados en la
+				página:
+			</p>
+			<LivePreview
+				label="Vista previa · typeof aplicado a cinco valores"
+				height={210}
+				html={demoTiposHtml}
+				css={demoTiposCss}
+				js={demoTiposJs}
+			/>
+			<CodeTabs
+				html={demoTiposHtml}
+				css={demoTiposCss}
+				js={demoTiposJs}
+				defaultTab="js"
+			/>
+			<Callout variant="info" title="La trampa clásica: typeof null">
+				<Code>typeof null</Code> devuelve <Code>"object"</Code>, no{" "}
+				<Code>"null"</Code>. Es un bug histórico de JavaScript que nunca se
+				corrigió para no romper la web. Para saber si un valor es{" "}
+				<Code>null</Code>, compáralo directamente: <Code>valor === null</Code>.
+			</Callout>
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
-				4. Operadores: Realizando Acciones
-			</h3>
-			<p className='mb-4'>
-				Los operadores son símbolos que realizan operaciones sobre nuestras
-				variables y valores.
+			<SectionTitle index={4}>Operadores: Realizando Acciones</SectionTitle>
+			<p className="mb-4">
+				Los operadores son símbolos que operan sobre valores y variables. El
+				resultado, en general, es un valor nuevo.
 			</p>
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
-				Operadores Aritméticos
-			</h4>
-			<p>Para hacer matemáticas.</p>
-			<CodeBlock
-				language='javascript'
-				codeString={`const a = 10;
+
+			<Subhead>Operadores aritméticos</Subhead>
+			<p className="mb-4">Para hacer matemáticas.</p>
+			<CodeTabs
+				js={`const a = 10;
 const b = 5;
 
 console.log(a + b); // Suma: 15
 console.log(a - b); // Resta: 5
 console.log(a * b); // Multiplicación: 50
 console.log(a / b); // División: 2
-console.log(a % b); // Módulo (resto de la división): 0
+console.log(a % b); // Módulo (resto): 0
 console.log(a ** b); // Exponenciación: 100000`}
+				defaultTab="js"
 			/>
 
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
-				Operadores de Asignación
-			</h4>
-			<p>Para asignar valores a las variables.</p>
-			<CodeBlock
-				language='javascript'
-				codeString={`let x = 10;
-x += 5; // Equivalente a x = x + 5. Ahora x es 15.
-x -= 3; // Equivalente a x = x - 3. Ahora x es 12.
-x *= 2; // Equivalente a x = x * 2. Ahora x es 24.`}
-			/>
-
-			<h4 className='text-xl font-semibold mt-6 mb-2'>
-				Operadores de Comparación
-			</h4>
-			<p>
-				Para comparar valores. El resultado siempre es un booleano (
-				<code>true</code> o <code>false</code>).
+			<Subhead>Operadores de asignación</Subhead>
+			<p className="mb-4">
+				Asignan un valor a una variable, y los combinados hacen la operación y
+				la asignación en un solo paso.
 			</p>
-			<div className='p-4 bg-yellow-50 dark:bg-gray-800 border-l-4 border-yellow-500 rounded-r-lg my-4'>
-				<p className='font-semibold text-yellow-800 dark:text-yellow-300'>
-					¡Importante!
-				</p>
-				<p className='text-yellow-700 dark:text-gray-300'>
-					Usa siempre <code>===</code> (igualdad estricta) en lugar de{" "}
-					<code>==</code> (igualdad laxa). <code>===</code> comprueba tanto el
-					valor como el tipo, lo que evita errores inesperados. Lo mismo aplica
-					para <code>!==</code> (desigualdad estricta).
-				</p>
-			</div>
-			<CodeBlock
-				language='javascript'
-				codeString={`const num = 5;
+			<CodeTabs
+				js={`let x = 10;
+x += 5; // x = x + 5  → 15
+x -= 3; // x = x - 3  → 12
+x *= 2; // x = x * 2  → 24
+console.log(x); // 24`}
+				defaultTab="js"
+			/>
+
+			<Subhead>Operadores de comparación</Subhead>
+			<p className="mb-4">
+				Comparan dos valores y siempre devuelven un booleano (<Code>true</Code>{" "}
+				o <Code>false</Code>).
+			</p>
+			<Callout variant="warning" title="Usa === y !== siempre">
+				<Code>==</Code> compara solo el valor y convierte tipos por su cuenta,
+				lo que produce resultados inesperados. <Code>===</Code> compara valor{" "}
+				<strong>y</strong> tipo. Lo mismo con <Code>!=</Code> frente a{" "}
+				<Code>!==</Code>.
+			</Callout>
+			<CodeTabs
+				js={`const num = 5;
 const str = "5";
 
-console.log(num == str);  // true (compara solo el valor) -> ¡Evitar!
-console.log(num === str); // false (compara valor Y tipo) -> ¡Usar siempre!
+console.log(num == str);  // true  → compara solo el valor. ¡Evitar!
+console.log(num === str); // false → compara valor Y tipo. ¡Usar siempre!
 
-console.log(num > 3);   // true
-console.log(num <= 5);  // true
+console.log(num > 3);    // true
+console.log(num <= 5);   // true
 console.log(num !== 10); // true`}
+				defaultTab="js"
+			/>
+
+			<Subhead>La calculadora, en vivo</Subhead>
+			<p className="mb-4">
+				Cambia los dos números y mira cómo se recalculan los seis resultados con
+				esos mismos operadores:
+			</p>
+			<LivePreview
+				label="Vista previa · operadores aritméticos con dos valores"
+				height={250}
+				html={demoOperadoresHtml}
+				css={demoOperadoresCss}
+				js={demoOperadoresJs}
+			/>
+			<CodeTabs
+				html={demoOperadoresHtml}
+				css={demoOperadoresCss}
+				js={demoOperadoresJs}
+				defaultTab="js"
 			/>
 		</section>
 
 		<section>
-			<h3 className='text-2xl font-semibold mb-3'>
-				📝 Tarea: Mini Perfil de Usuario
-			</h3>
-			<p className='mb-4'>
-				Vamos a crear un pequeño script que defina variables para un perfil de
-				usuario y las muestre en la consola.
+			<SectionTitle index={5}>Tarea: Mini Perfil de Usuario</SectionTitle>
+			<p className="mb-4">
+				Vas a crear un script que defina las variables de un perfil y las
+				muestre en la consola, combinando variables, tipos y operadores.
 			</p>
-			<ol className='list-decimal list-inside space-y-2 pl-4 mb-4'>
-				<li>
-					En tu archivo <code>main.js</code> (o crea uno nuevo si lo prefieres),
-					borra el contenido anterior.
-				</li>
-				<li>
-					Declara las siguientes variables usando <code>const</code>:
-					<ul className='list-disc list-inside space-y-1 pl-6 my-2'>
-						<li>
-							<code>nombreUsuario</code> con tu nombre (string).
-						</li>
-						<li>
-							<code>añoNacimiento</code> con tu año de nacimiento (number).
-						</li>
-						<li>
-							<code>esEstudiante</code> con un valor booleano que indique si
-							eres estudiante o no.
-						</li>
-					</ul>
-				</li>
-				<li>
-					Declara una variable con <code>let</code> llamada{" "}
-					<code>edadActual</code>.
-				</li>
-				<li>
-					Calcula tu edad actual restando <code>añoNacimiento</code> del año
-					actual (puedes usar 2024 como número fijo) y asigna el resultado a{" "}
-					<code>edadActual</code>.
-				</li>
-				<li>
-					Usa <code>console.log()</code> y plantillas literales (backticks ``)
-					para imprimir un mensaje de bienvenida en la consola que incluya todas
-					las variables. Por ejemplo: "Bienvenido [nombreUsuario], tienes
-					[edadActual] años y tu estado de estudiante es [esEstudiante]".
-				</li>
-				<li>
-					Usa <code>console.log()</code> y el operador <code>typeof</code> para
-					mostrar el tipo de dato de cada una de las variables que creaste.
-				</li>
+			<ol className="flex flex-col gap-3">
+				<Step number={1} title="Partí de tu main.js">
+					Abre <Code>main.js</Code> (o crea uno nuevo) y borra el contenido
+					anterior.
+				</Step>
+				<Step number={2} title="Declara tres const">
+					<Code>nombreUsuario</Code> con tu nombre (string),{" "}
+					<Code>añoNacimiento</Code> con tu año de nacimiento (number) y{" "}
+					<Code>esEstudiante</Code> con un booleano.
+				</Step>
+				<Step number={3} title="Declara un let">
+					Una variable <Code>edadActual</Code> con <Code>let</Code>, porque su
+					valor lo vas a calcular.
+				</Step>
+				<Step number={4} title="Calcula la edad">
+					Resta <Code>añoNacimiento</Code> del año actual (puedes fijar 2024) y
+					guarda el resultado en <Code>edadActual</Code>.
+				</Step>
+				<Step number={5} title="Imprime el perfil con una plantilla literal">
+					Usa <Code>console.log()</Code> y backticks para un mensaje como:
+					&quot;Bienvenido [nombreUsuario], tienes [edadActual] años y tu estado
+					de estudiante es [esEstudiante]&quot;.
+				</Step>
+				<Step number={6} title="Imprime los tipos">
+					Usa <Code>typeof</Code> dentro de otro <Code>console.log()</Code> para
+					mostrar el tipo de cada variable que creaste.
+				</Step>
 			</ol>
+			<Callout variant="tip" title="Si el mensaje sale con ${...} literal">
+				Revisa que el string esté delimitado por backticks, no por comillas
+				dobles. Solo las plantillas literales interpolan variables.
+			</Callout>
 		</section>
 	</div>
 );
