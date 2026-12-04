@@ -15,7 +15,7 @@ Objetivo: llevar las conferencias 23–26 y el laboratorio del módulo 6 al est�
 ## Tasks
 
 - T1 (S1–S7) Conferencia 23 ES+PT: 6 secciones, 3 ConceptCard, 9 Step, 3 demos en vivo, 1 tabla comparativa declaración/expresión, 5 Callout, tarea de la calculadora. Route: inline. Estado: verificado — `npm run build` OK; `npm run format:check` OK; paridad ES/PT idéntica (SectionTitle 6, Subhead 6, Step 9, Callout 5, ConceptCard 3, CodeTabs 10, LivePreview 3, filas de tabla 4); 3 demos por idioma con sintaxis válida y 10 `#id` consultados, todos presentes en su HTML. Commit: `feat(conf23)` en este commit.
-- T2 (S1–S7) Conferencia 24 ES+PT: arrow functions y callbacks. Route: inline. Estado: pendiente.
+- T2 (S1–S7) Conferencia 24 ES+PT: arrow functions y callbacks. Route: inline. Estado: verificado — 6 secciones, 3 ConceptCard, 8 Step, 3 demos en vivo (arrow vs clásica, callbacks, map/filter/forEach), 2 tablas (métodos de array; `this`/`new`/`arguments`), 6 Callout, 8 CodeTabs; `npm run build` OK; `npm run format:check` OK; paridad ES/PT idéntica (SectionTitle 6, Subhead 4, Step 8, Callout 6, ConceptCard 3, CodeTabs 8, LivePreview 3, filas 8); 3 demos por idioma con sintaxis válida y 13 `#id` consultados, todos presentes en su HTML; ES sin voseo, PT sin español. Commit: `feat(conf24)` en este commit.
 - T3 (S1–S7) Conferencia 25 ES+PT: alcance y hoisting. Route: inline. Estado: pendiente.
 - T4 (S1–S7) Conferencia 26 ES+PT: `this`, objetos y clases. Route: inline. Estado: pendiente.
 - T5 (S1, S5–S7) Laboratorio del módulo 6 (ids 31–35) + cableado de ruta, sidebar e i18n. Route: inline. Estado: pendiente.
