@@ -1,0 +1,15 @@
+# Normalize line endings: store LF in the repository and check out LF on every
+# platform. Biome's formatter expects LF, and core.autocrlf=true was making
+# `npm run format:check` fail on Windows checkouts.
+* text=auto eol=lf
+
+# Binary assets: never touch them
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
