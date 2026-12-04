@@ -4050,3 +4050,474 @@ body {
 		},
 	},
 ];
+
+export const labModulo5: LabExercise[] = [
+	{
+		id: 26,
+		lectureId: 19,
+		title: {
+			es: "Tu primer script: HTML, JS y la consola",
+			pt: "O teu primeiro script: HTML, JS e a consola",
+		},
+		objective: {
+			es: "Crear index.html y main.js, cargar el script con defer y comprobar en la consola que el JavaScript se ejecuta.",
+			pt: "Criar index.html e main.js, carregar o script com defer e confirmar na consola que o JavaScript é executado.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada primer-script con dos archivos: index.html y main.js. Los dos van en la misma carpeta.",
+				pt: "Cria uma pasta chamada primeiro-script com dois ficheiros: index.html e main.js. Os dois ficam na mesma pasta.",
+			},
+			{
+				es: 'Copiá el index.html del starter. Antes de cerrar </body>, agregá <script src="main.js" defer></script>. El defer hace que el navegador espere a tener el HTML parseado antes de ejecutar.',
+				pt: 'Copia o index.html do starter. Antes de fechar </body>, acrescenta <script src="main.js" defer></script>. O defer faz com que o navegador espere pelo HTML interpretado antes de executar.',
+			},
+			{
+				es: 'En main.js descomentá el console.log("¡Hola desde main.js!"); y agregá debajo alert("Mi primer script funciona");.',
+				pt: 'Em main.js descomenta o console.log("Olá desde main.js!"); e acrescenta por baixo alert("O meu primeiro script funciona");.',
+			},
+			{
+				es: "Abrí la carpeta con Live Server y apretá F12. En la pestaña Consola tiene que aparecer el mensaje, sin errores en rojo, y el alert una sola vez.",
+				pt: "Abre a pasta com o Live Server e prime F12. No separador Consola tem de aparecer a mensagem, sem erros a vermelho, e o alert uma só vez.",
+			},
+		],
+		verify: [
+			{
+				es: "La consola muestra ¡Hola desde main.js! y ningún error en rojo.",
+				pt: "A consola mostra Olá desde main.js! e nenhum erro a vermelho.",
+			},
+			{
+				es: "El alert aparece una sola vez al cargar la página.",
+				pt: "O alert aparece uma só vez ao carregar a página.",
+			},
+			{
+				es: "La etiqueta script usa src y defer, y está antes de </body>.",
+				pt: "A etiqueta script usa src e defer, e está antes de </body>.",
+			},
+		],
+		expected: {
+			es: "Un console.log con ¡Hola desde main.js! y un alert al cargar, con todo el JavaScript en main.js.",
+			pt: "Um console.log com Olá desde main.js! e um alert ao carregar, com todo o JavaScript em main.js.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi primer script</title>
+</head>
+<body>
+  <h1>Mi primer script</h1>
+
+  <!-- Antes de cerrar el body, agregá el script con src y defer -->
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Imprimí un saludo en la consola
+// console.log("¡Hola desde main.js!");
+
+// 2) Mostrá un alert
+// alert("Mi primer script funciona");`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O meu primeiro script</title>
+</head>
+<body>
+  <h1>O meu primeiro script</h1>
+
+  <!-- Antes de fechar o body, acrescenta o script com src e defer -->
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Imprime uma saudação na consola
+// console.log("Olá desde main.js!");
+
+// 2) Mostra um alert
+// alert("O meu primeiro script funciona");`,
+				},
+			],
+		},
+	},
+	{
+		id: 27,
+		lectureId: 20,
+		title: {
+			es: "Ficha de producto: variables, tipos y operadores",
+			pt: "Ficha de produto: variáveis, tipos e operadores",
+		},
+		objective: {
+			es: "Declarar constantes, calcular con operadores y mostrar la ficha y los tipos con console.log.",
+			pt: "Declarar constantes, calcular com operadores e mostrar a ficha e os tipos com console.log.",
+		},
+		steps: [
+			{
+				es: 'En main.js borrá el contenido anterior y declará const producto = "Teclado mecánico";, const precio = 50;, const descuento = 0.15; y const stock = 12;.',
+				pt: 'Em main.js apaga o conteúdo anterior e declara const produto = "Teclado mecânico";, const preco = 50;, const desconto = 0.15; e const stock = 12;.',
+			},
+			{
+				es: "Calculá const precioFinal = precio * (1 - descuento); y const totalStock = precioFinal * stock;.",
+				pt: "Calcula const precoFinal = preco * (1 - desconto); e const totalStock = precoFinal * stock;.",
+			},
+			{
+				es: "Mostrá la ficha con plantillas literales: una línea por dato, desde Producto: hasta Stock: 12 unidades.",
+				pt: "Mostra a ficha com template literals: uma linha por dado, desde Produto: até Stock: 12 unidades.",
+			},
+			{
+				es: "Agregá console.log(`Precio con descuento: ${precioFinal}`); y console.log(`Total del stock: ${totalStock}`);.",
+				pt: "Acrescenta console.log(`Preço com desconto: ${precoFinal}`); e console.log(`Total do stock: ${totalStock}`);.",
+			},
+			{
+				es: "Mostrá los tipos: console.log(`typeof producto: ${typeof producto}`); y lo mismo con precio.",
+				pt: "Mostra os tipos: console.log(`typeof produto: ${typeof produto}`); e o mesmo com preco.",
+			},
+			{
+				es: "Cambiá stock a 3 y volvé a cargar: el total tiene que cambiar solo, sin tocar las cuentas.",
+				pt: "Muda stock para 3 e recarrega: o total tem de mudar sozinho, sem tocar nas contas.",
+			},
+		],
+		verify: [
+			{
+				es: "La consola muestra las siete líneas del resultado esperado, en el mismo orden.",
+				pt: "A consola mostra as sete linhas do resultado esperado, na mesma ordem.",
+			},
+			{
+				es: "typeof producto da string y typeof precio da number.",
+				pt: "typeof produto dá string e typeof preco dá number.",
+			},
+			{
+				es: "En las plantillas literales no aparece ningún ${...} literal.",
+				pt: "Nos template literals não aparece nenhum ${...} literal.",
+			},
+			{
+				es: "Con stock en 3, el total del stock pasa a 127.5.",
+				pt: "Com stock em 3, o total do stock passa a 127.5.",
+			},
+		],
+		expected: {
+			es: "La ficha del producto en la consola, con precio con descuento 42.5, total del stock 510 y los tipos string y number.",
+			pt: "A ficha do produto na consola, com preço com desconto 42.5, total do stock 510 e os tipos string e number.",
+		},
+		starter: {
+			es: [
+				{
+					file: "main.js",
+					code: `// 1) Declará las constantes
+// const producto = "Teclado mecánico";
+// const precio = 50;
+// const descuento = 0.15;
+// const stock = 12;
+
+// 2) Calculá el precio final y el total del stock
+
+// 3) Mostrá la ficha con plantillas literales
+
+// 4) Mostrá los tipos con typeof`,
+				},
+			],
+			pt: [
+				{
+					file: "main.js",
+					code: `// 1) Declara as constantes
+// const produto = "Teclado mecânico";
+// const preco = 50;
+// const desconto = 0.15;
+// const stock = 12;
+
+// 2) Calcula o preço final e o total do stock
+
+// 3) Mostra a ficha com template literals
+
+// 4) Mostra os tipos com typeof`,
+				},
+			],
+		},
+	},
+	{
+		id: 28,
+		lectureId: 21,
+		title: {
+			es: "Clasificador de notas y días",
+			pt: "Classificador de notas e dias",
+		},
+		objective: {
+			es: "Clasificar una nota con if...else if, decidir con el ternario y elegir un mensaje con switch.",
+			pt: "Classificar uma nota com if...else if, decidir com o ternário e escolher uma mensagem com switch.",
+		},
+		steps: [
+			{
+				es: 'En main.js declará const nota = 72; y const dia = "domingo";.',
+				pt: 'Em main.js declara const nota = 72; e const dia = "domingo";.',
+			},
+			{
+				es: "Escribí una cadena if...else if...else que guarde en let categoria el texto según la nota: 90 o más Excelente (A), 80 o más Muy bien (B), 70 o más Bien (C), si no Necesitas mejorar (F).",
+				pt: "Escreve uma cadeia if...else if...else que guarde em let categoria o texto conforme a nota: 90 ou mais Excelente (A), 80 ou mais Muito bom (B), 70 ou mais Bom (C), senão Precisas de melhorar (F).",
+			},
+			{
+				es: 'Sin usar if, guardá en const estado = nota >= 60 ? "Aprobado" : "Reprobado";.',
+				pt: 'Sem usar if, guarda em const estado = nota >= 60 ? "Aprovado" : "Reprovado";.',
+			},
+			{
+				es: "Escribí un switch sobre dia: lunes ¡Comienza la semana!, viernes ¡Casi es fin de semana!, sábado y domingo juntos con el mensaje ¡Disfruta el fin de semana! (sin break entre los dos) y default Es un día normal de trabajo.",
+				pt: "Escreve um switch sobre dia: segunda Começa a semana!, sexta Quase fim de semana!, sábado e domingo juntos com a mensagem Aproveita o fim de semana! (sem break entre os dois) e default É um dia normal de trabalho.",
+			},
+			{
+				es: "Mostrá cada resultado con console.log en el orden del resultado esperado.",
+				pt: "Mostra cada resultado com console.log na ordem do resultado esperado.",
+			},
+			{
+				es: 'Cambiá la nota a 45 y el día a "lunes": la categoría, el estado y el mensaje tienen que cambiar solos.',
+				pt: 'Muda a nota para 45 e o dia para "segunda": a categoria, o estado e a mensagem têm de mudar sozinhos.',
+			},
+		],
+		verify: [
+			{
+				es: "La consola muestra las cinco líneas del resultado esperado.",
+				pt: "A consola mostra as cinco linhas do resultado esperado.",
+			},
+			{
+				es: "Con nota 45 la categoría es Necesitas mejorar (F) y el estado es Reprobado.",
+				pt: "Com nota 45 a categoria é Precisas de melhorar (F) e o estado é Reprovado.",
+			},
+			{
+				es: "El estado se calcula con un ternario, no con un if.",
+				pt: "O estado é calculado com um ternário, não com um if.",
+			},
+			{
+				es: "Sábado y domingo comparten bloque en el switch: los dos dan el mismo mensaje.",
+				pt: "Sábado e domingo partilham bloco no switch: os dois dão a mesma mensagem.",
+			},
+		],
+		expected: {
+			es: "La nota 72 clasificada como Bien (C) y Aprobado, y el domingo con el mensaje de fin de semana.",
+			pt: "A nota 72 classificada como Bom (C) e Aprovado, e o domingo com a mensagem de fim de semana.",
+		},
+		starter: {
+			es: [
+				{
+					file: "main.js",
+					code: `// 1) Declará los datos
+// const nota = 72;
+// const dia = "domingo";
+
+// 2) Clasificá la nota con if...else if...else
+
+// 3) Calculá el estado con un ternario
+
+// 4) Elegí el mensaje del día con switch`,
+				},
+			],
+			pt: [
+				{
+					file: "main.js",
+					code: `// 1) Declara os dados
+// const nota = 72;
+// const dia = "domingo";
+
+// 2) Classifica a nota com if...else if...else
+
+// 3) Calcula o estado com um ternário
+
+// 4) Escolhe a mensagem do dia com switch`,
+				},
+			],
+		},
+	},
+	{
+		id: 29,
+		lectureId: 22,
+		title: {
+			es: "Tabla del 7, suma y saltos con continue y break",
+			pt: "Tabuada do 7, soma e saltos com continue e break",
+		},
+		objective: {
+			es: "Repetir con for y while, acumular, saltar impares con continue y cortar con break.",
+			pt: "Repetir com for e while, acumular, saltar ímpares com continue e cortar com break.",
+		},
+		steps: [
+			{
+				es: 'Mostrá el título con console.log("Tabla del 7");.',
+				pt: 'Mostra o título com console.log("Tabuada do 7");.',
+			},
+			{
+				es: "Con un for del 1 al 10, imprimí en cada vuelta una línea con la forma 7 x 1 = 7, 7 x 2 = 14, y así hasta 7 x 10 = 70.",
+				pt: "Com um for de 1 a 10, imprime em cada volta uma linha com a forma 7 x 1 = 7, 7 x 2 = 14, e assim até 7 x 10 = 70.",
+			},
+			{
+				es: "Con un while, sumá del 1 al 100 en let suma = 0 y mostrá Suma del 1 al 100: 5050.",
+				pt: "Com um while, soma de 1 a 100 em let soma = 0 e mostra Soma de 1 a 100: 5050.",
+			},
+			{
+				es: "Con otro for del 1 al 9, usá continue para saltear los pares e imprimí solo los impares, con el encabezado Impares del 1 al 9:.",
+				pt: "Com outro for de 1 a 9, usa continue para saltar os pares e imprime só os ímpares, com o cabeçalho Ímpares de 1 a 9:.",
+			},
+			{
+				es: "Con un while, buscá el primer múltiplo de 7 mayor que 50 (arrancá en 7 y sumá 7) y cortá con break cuando lo encuentres. Mostralo.",
+				pt: "Com um while, procura o primeiro múltiplo de 7 maior que 50 (começa em 7 e soma 7) e corta com break quando o encontrares. Mostra-o.",
+			},
+			{
+				es: "Comprobá que la consola tiene 19 líneas, en el orden del resultado esperado.",
+				pt: "Confirma que a consola tem 19 linhas, na ordem do resultado esperado.",
+			},
+		],
+		verify: [
+			{
+				es: "La tabla del 7 va del 1 al 10, sin saltarse ninguna fila.",
+				pt: "A tabuada do 7 vai de 1 a 10, sem saltar nenhuma linha.",
+			},
+			{
+				es: "La suma da 5050.",
+				pt: "A soma dá 5050.",
+			},
+			{
+				es: "En los impares solo aparecen 1, 3, 5, 7 y 9.",
+				pt: "Nos ímpares só aparecem 1, 3, 5, 7 e 9.",
+			},
+			{
+				es: "El primer múltiplo de 7 mayor que 50 es 56.",
+				pt: "O primeiro múltiplo de 7 maior que 50 é 56.",
+			},
+			{
+				es: "Usaste continue para los pares y break para cortar la búsqueda.",
+				pt: "Usaste continue para os pares e break para cortar a procura.",
+			},
+		],
+		expected: {
+			es: "La tabla del 7 completa, la suma 5050, los impares y el 56 como primer múltiplo de 7 mayor que 50.",
+			pt: "A tabuada do 7 completa, a soma 5050, os ímpares e o 56 como primeiro múltiplo de 7 maior que 50.",
+		},
+		starter: {
+			es: [
+				{
+					file: "main.js",
+					code: `// 1) Título
+// console.log("Tabla del 7");
+
+// 2) Tabla del 7 con un for
+
+// 3) Suma del 1 al 100 con un while
+
+// 4) Impares del 1 al 9 con continue
+
+// 5) Primer múltiplo de 7 mayor que 50, con break`,
+				},
+			],
+			pt: [
+				{
+					file: "main.js",
+					code: `// 1) Título
+// console.log("Tabuada do 7");
+
+// 2) Tabuada do 7 com um for
+
+// 3) Soma de 1 a 100 com um while
+
+// 4) Ímpares de 1 a 9 com continue
+
+// 5) Primeiro múltiplo de 7 maior que 50, com break`,
+				},
+			],
+		},
+	},
+	{
+		id: 30,
+		lectureId: 22,
+		title: {
+			es: "Integrador: simulador de ahorro",
+			pt: "Integrador: simulador de poupança",
+		},
+		objective: {
+			es: "Combinar variables, while y un ternario para mostrar mes a mes cuándo se alcanza una meta de ahorro.",
+			pt: "Combinar variáveis, while e um ternário para mostrar mês a mês quando se alcança uma meta de poupança.",
+		},
+		steps: [
+			{
+				es: "Declará const meta = 1200;, const deposito = 100;, let ahorro = 0; y let mes = 0;.",
+				pt: "Declara const meta = 1200;, const deposito = 100;, let poupanca = 0; e let mes = 0;.",
+			},
+			{
+				es: "Con un while que se repita mientras ahorro < meta, sumá el depósito, incrementá el mes e imprimí una línea como Mes 1: 100 €.",
+				pt: "Com um while que se repita enquanto poupanca < meta, soma o depósito, incrementa o mês e imprime uma linha como Mês 1: 100 €.",
+			},
+			{
+				es: 'Al salir del bucle, guardá con un ternario const mensaje = ahorro >= meta ? `Meta alcanzada en ${mes} meses` : "Meta no alcanzada"; y mostralo.',
+				pt: 'Ao sair do laço, guarda com um ternário const mensagem = poupanca >= meta ? `Meta alcançada em ${mes} meses` : "Meta não alcançada"; e mostra-a.',
+			},
+			{
+				es: "Cambiá la meta a 500 y contá cuántas líneas imprime: tienen que ser 5.",
+				pt: "Muda a meta para 500 e conta quantas linhas imprime: têm de ser 5.",
+			},
+			{
+				es: "Cambiá el depósito a 300 y comprobá en cuántos meses llega a 1200.",
+				pt: "Muda o depósito para 300 e confirma em quantos meses chega a 1200.",
+			},
+		],
+		verify: [
+			{
+				es: "Se imprimen 12 líneas de mes a mes, con el saldo acumulado.",
+				pt: "Imprimem-se 12 linhas mês a mês, com o saldo acumulado.",
+			},
+			{
+				es: "El mensaje final dice Meta alcanzada en 12 meses.",
+				pt: "A mensagem final diz Meta alcançada em 12 meses.",
+			},
+			{
+				es: "Con meta 500 el bucle imprime 5 líneas.",
+				pt: "Com meta 500 o laço imprime 5 linhas.",
+			},
+			{
+				es: "Con depósito 300 tarda 4 meses en llegar a 1200.",
+				pt: "Com depósito 300 demora 4 meses a chegar a 1200.",
+			},
+		],
+		expected: {
+			es: "Doce líneas de ahorro mes a mes y el mensaje Meta alcanzada en 12 meses.",
+			pt: "Doze linhas de poupança mês a mês e a mensagem Meta alcançada em 12 meses.",
+		},
+		starter: {
+			es: [
+				{
+					file: "main.js",
+					code: `// 1) Declará los datos
+// const meta = 1200;
+// const deposito = 100;
+// let ahorro = 0;
+// let mes = 0;
+
+// 2) Acumulá con un while hasta llegar a la meta
+
+// 3) Anunciá el resultado con un ternario`,
+				},
+			],
+			pt: [
+				{
+					file: "main.js",
+					code: `// 1) Declara os dados
+// const meta = 1200;
+// const deposito = 100;
+// let poupanca = 0;
+// let mes = 0;
+
+// 2) Acumula com um while até chegar à meta
+
+// 3) Anuncia o resultado com um ternário`,
+				},
+			],
+		},
+	},
+];

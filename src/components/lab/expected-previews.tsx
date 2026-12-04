@@ -304,6 +304,14 @@ const LabCard = ({
 	</article>
 );
 
+const ConsoleBox = ({ lines }: { lines: string[] }) => (
+	<div className="rounded-lg bg-gray-900 p-3 font-mono text-[11px] leading-relaxed text-gray-100">
+		{lines.map((line) => (
+			<p key={line}>{line}</p>
+		))}
+	</div>
+);
+
 export default function ExpectedPreview({
 	id,
 	lang,
@@ -312,6 +320,137 @@ export default function ExpectedPreview({
 	lang: Language;
 }) {
 	const t = text[lang];
+
+	const lab5 = {
+		es: {
+			scriptLines: ["¡Hola desde main.js!"],
+			scriptNote:
+				"Además del console.log, al cargar aparece un alert con «Mi primer script funciona».",
+			productLines: [
+				"Producto: Teclado mecánico",
+				"Precio: 50",
+				"Precio con descuento: 42.5",
+				"Stock: 12 unidades",
+				"Total del stock: 510",
+				"typeof producto: string",
+				"typeof precio: number",
+			],
+			productNote:
+				"Los números salen del cálculo: si cambiás el stock, el total cambia solo.",
+			gradeLines: [
+				"Nota: 72",
+				"Categoría: Bien (C)",
+				"Estado: Aprobado",
+				"Día: domingo",
+				"Mensaje: ¡Disfruta el fin de semana!",
+			],
+			gradeNote:
+				"Con nota 45, la categoría pasa a Necesitas mejorar (F) y el estado a Reprobado.",
+			loopLines: [
+				"Tabla del 7",
+				"7 x 1 = 7",
+				"7 x 2 = 14",
+				"7 x 3 = 21",
+				"7 x 4 = 28",
+				"7 x 5 = 35",
+				"7 x 6 = 42",
+				"7 x 7 = 49",
+				"7 x 8 = 56",
+				"7 x 9 = 63",
+				"7 x 10 = 70",
+				"Suma del 1 al 100: 5050",
+				"Impares del 1 al 9:",
+				"1",
+				"3",
+				"5",
+				"7",
+				"9",
+				"Primer múltiplo de 7 mayor que 50: 56",
+			],
+			loopNote:
+				"Los pares se saltean con continue y la búsqueda del múltiplo se corta con break.",
+			savingsLines: [
+				"Mes 1: 100 €",
+				"Mes 2: 200 €",
+				"Mes 3: 300 €",
+				"Mes 4: 400 €",
+				"Mes 5: 500 €",
+				"Mes 6: 600 €",
+				"Mes 7: 700 €",
+				"Mes 8: 800 €",
+				"Mes 9: 900 €",
+				"Mes 10: 1000 €",
+				"Mes 11: 1100 €",
+				"Mes 12: 1200 €",
+				"Meta alcanzada en 12 meses",
+			],
+			savingsNote: "El while imprime una línea por mes hasta alcanzar la meta.",
+		},
+		pt: {
+			scriptLines: ["Olá desde main.js!"],
+			scriptNote:
+				"Além do console.log, ao carregar aparece um alert com «O meu primeiro script funciona».",
+			productLines: [
+				"Produto: Teclado mecânico",
+				"Preço: 50",
+				"Preço com desconto: 42.5",
+				"Stock: 12 unidades",
+				"Total do stock: 510",
+				"typeof produto: string",
+				"typeof preco: number",
+			],
+			productNote:
+				"Os números saem do cálculo: se mudares o stock, o total muda sozinho.",
+			gradeLines: [
+				"Nota: 72",
+				"Categoria: Bom (C)",
+				"Estado: Aprovado",
+				"Dia: domingo",
+				"Mensagem: Aproveita o fim de semana!",
+			],
+			gradeNote:
+				"Com nota 45, a categoria passa a Precisas de melhorar (F) e o estado a Reprovado.",
+			loopLines: [
+				"Tabuada do 7",
+				"7 x 1 = 7",
+				"7 x 2 = 14",
+				"7 x 3 = 21",
+				"7 x 4 = 28",
+				"7 x 5 = 35",
+				"7 x 6 = 42",
+				"7 x 7 = 49",
+				"7 x 8 = 56",
+				"7 x 9 = 63",
+				"7 x 10 = 70",
+				"Soma de 1 a 100: 5050",
+				"Ímpares de 1 a 9:",
+				"1",
+				"3",
+				"5",
+				"7",
+				"9",
+				"Primeiro múltiplo de 7 maior que 50: 56",
+			],
+			loopNote:
+				"Os pares saltam-se com continue e a procura do múltiplo corta-se com break.",
+			savingsLines: [
+				"Mês 1: 100 €",
+				"Mês 2: 200 €",
+				"Mês 3: 300 €",
+				"Mês 4: 400 €",
+				"Mês 5: 500 €",
+				"Mês 6: 600 €",
+				"Mês 7: 700 €",
+				"Mês 8: 800 €",
+				"Mês 9: 900 €",
+				"Mês 10: 1000 €",
+				"Mês 11: 1100 €",
+				"Mês 12: 1200 €",
+				"Meta alcançada em 12 meses",
+			],
+			savingsNote: "O while imprime uma linha por mês até alcançar a meta.",
+		},
+	}[lang];
 
 	switch (id) {
 		case 1:
@@ -1440,6 +1579,41 @@ export default function ExpectedPreview({
 						</div>
 						<p className="lab25-footer">{t.labFooter}</p>
 					</div>
+				</div>
+			);
+		case 26:
+			return (
+				<div>
+					<ConsoleBox lines={lab5.scriptLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab5.scriptNote}</p>
+				</div>
+			);
+		case 27:
+			return (
+				<div>
+					<ConsoleBox lines={lab5.productLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab5.productNote}</p>
+				</div>
+			);
+		case 28:
+			return (
+				<div>
+					<ConsoleBox lines={lab5.gradeLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab5.gradeNote}</p>
+				</div>
+			);
+		case 29:
+			return (
+				<div>
+					<ConsoleBox lines={lab5.loopLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab5.loopNote}</p>
+				</div>
+			);
+		case 30:
+			return (
+				<div>
+					<ConsoleBox lines={lab5.savingsLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab5.savingsNote}</p>
 				</div>
 			);
 		default:

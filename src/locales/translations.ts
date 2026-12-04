@@ -61,10 +61,13 @@ export const translations = {
 			"Seis ejercicios para hacer en tu PC con VS Code y Live Server: uno por tema, más un integrador final.",
 		"lab.subtitle4":
 			"Seis ejercicios de maquetación responsive: mobile-first, media queries, imágenes y texto fluidos, y Bento grid, más un integrador final.",
+		"lab.subtitle5":
+			"Cinco ejercicios de JavaScript: tu primer script con el DOM, variables y tipos, condicionales, bucles y un simulador integrador final.",
 		"lab.module1": "Módulo 1 · Fundamentos de HTML",
 		"lab.module2": "Módulo 2 · Fundamentos de CSS",
 		"lab.module3": "Módulo 3 · Box Model y Posicionamiento",
 		"lab.module4": "Módulo 4 · Estilos Visuales CSS y Responsive Básico",
+		"lab.module5": "Módulo 5 · Introducción a JavaScript",
 		"lab.requirementsTitle": "Antes de empezar",
 		"lab.requirementsBody":
 			"Necesitas Visual Studio Code con las extensiones Live Server y Prettier. Cada ejercicio se hace en tu computadora: crea los archivos, ábrelos con Live Server y verifica el resultado con la lista de control.",
@@ -73,6 +76,8 @@ export const translations = {
 		"lab.starter": "Código inicial",
 		"lab.starterHint":
 			"Copiá este HTML tal cual en el archivo indicado y, a partir de ahí, escribí el CSS que pide la consigna. No necesitás el laboratorio anterior.",
+		"lab.starterHint5":
+			"Copiá los archivos del starter en una misma carpeta y abrí el HTML con Live Server (cuando el ejercicio lo traiga). Los comentarios marcan los pasos: descomentalos y completá lo que pide la consigna, después recargá la página y mirá la consola con F12.",
 		"lab.verify": "¿Cómo sé que está bien?",
 		"lab.expected": "Resultado esperado",
 		"lab.review": "Repasar conferencia {lectureId}",
@@ -139,10 +144,13 @@ export const translations = {
 			"Seis exercícios para fazer no teu PC com VS Code e Live Server: um por tema, mais um integrador final.",
 		"lab.subtitle4":
 			"Seis exercícios de maquetação responsiva: mobile-first, media queries, imagens e texto fluidos, e Bento grid, mais um integrador final.",
+		"lab.subtitle5":
+			"Cinco exercícios de JavaScript: o teu primeiro script com o DOM, variáveis e tipos, condicionais, laços e um simulador integrador final.",
 		"lab.module1": "Módulo 1 · Fundamentos de HTML",
 		"lab.module2": "Módulo 2 · Fundamentos de CSS",
 		"lab.module3": "Módulo 3 · Modelo de Caixa e Posicionamento",
 		"lab.module4": "Módulo 4 · Estilos Visuais CSS e Design Responsivo Básico",
+		"lab.module5": "Módulo 5 · Introdução ao JavaScript",
 		"lab.requirementsTitle": "Antes de começar",
 		"lab.requirementsBody":
 			"Precisas do Visual Studio Code com as extensões Live Server e Prettier. Cada exercício faz-se no teu computador: cria os ficheiros, abre-os com o Live Server e verifica o resultado com a lista de controlo.",
@@ -151,6 +159,8 @@ export const translations = {
 		"lab.starter": "Código inicial",
 		"lab.starterHint":
 			"Copia este HTML tal e qual para o ficheiro indicado e, a partir daí, escreve o CSS que o enunciado pede. Não precisas do laboratório anterior.",
+		"lab.starterHint5":
+			"Copia os ficheiros do starter para uma mesma pasta e abre o HTML com o Live Server (quando o exercício o trouxer). Os comentários marcam os passos: descomenta-os e completa o que o enunciado pede, depois recarrega a página e vê a consola com F12.",
 		"lab.verify": "Como sei que está bem?",
 		"lab.expected": "Resultado esperado",
 		"lab.review": "Rever aula {lectureId}",
