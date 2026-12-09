@@ -132,7 +132,7 @@ const demoReasignacionHtml = `<div class="fila">
   </div>
 </div>`;
 
-const demoReasignacionCss = `.fila { display: flex; flex-wrap: wrap; gap: 12px; }
+const demoPanelCss = `.fila { display: flex; flex-wrap: wrap; gap: 12px; }
 .panel {
   flex: 1 1 150px;
   border: 1px solid #d1d5db;
@@ -172,6 +172,48 @@ document.querySelector("#btn-const").addEventListener("click", () => {
     log.textContent = "Error capturado: " + error.name;
     log.classList.add("error");
   }
+});`;
+
+const demoVarHtml = `<div class="fila">
+  <div class="panel">
+    <button id="btn-var" type="button">Leer con var</button>
+    <pre id="log-var">Sin probar</pre>
+  </div>
+  <div class="panel">
+    <button id="btn-let" type="button">Leer con let</button>
+    <pre id="log-let">Sin probar</pre>
+  </div>
+  <div class="panel">
+    <button id="btn-hoisting" type="button">Usar antes de declarar</button>
+    <pre id="log-hoisting">Sin probar</pre>
+  </div>
+</div>`;
+
+const demoVarJs = `document.querySelector("#btn-var").addEventListener("click", () => {
+  const log = document.querySelector("#log-var");
+  if (true) {
+    var mensaje = "declarada dentro";
+  }
+  log.textContent = "Afuera del bloque vale: " + mensaje;
+});
+
+document.querySelector("#btn-let").addEventListener("click", () => {
+  const log = document.querySelector("#log-let");
+  try {
+    if (true) {
+      let mensaje = "declarada dentro";
+    }
+    log.textContent = "Afuera del bloque vale: " + mensaje;
+  } catch (error) {
+    log.textContent = "Error capturado: " + error.name;
+    log.classList.add("error");
+  }
+});
+
+document.querySelector("#btn-hoisting").addEventListener("click", () => {
+  const log = document.querySelector("#log-hoisting");
+  log.textContent = "Antes de declararla vale: " + apellido;
+  var apellido = "Pérez";
 });`;
 
 const demoTiposHtml = `<table class="tabla">
@@ -350,26 +392,83 @@ console.log(nombre); // Muestra "Ana"
 				label="Vista previa · reasignar con let y con const"
 				height={170}
 				html={demoReasignacionHtml}
-				css={demoReasignacionCss}
+				css={demoPanelCss}
 				js={demoReasignacionJs}
 			/>
 			<CodeTabs
 				html={demoReasignacionHtml}
-				css={demoReasignacionCss}
+				css={demoPanelCss}
 				js={demoReasignacionJs}
 				defaultTab="js"
 			/>
 
-			<Subhead>¿Y qué hay de var?</Subhead>
+			<Subhead>El problema real: var no respeta los bloques</Subhead>
 			<p className="mb-4">
-				<Code>var</Code> era la forma original de declarar variables. Tiene un
-				comportamiento confuso de alcance (<em>scope</em>) que provoca errores
-				difíciles de encontrar: se puede usar antes de declararla y no respeta
-				los bloques.
+				<Code>var</Code> era la forma original de declarar variables, y arrastra
+				dos comportamientos que provocan errores difíciles de encontrar. Uno: la
+				variable vive en toda la función, no en el bloque donde la escribiste,
+				así que lo que declarás dentro de un <Code>if</Code> o un{" "}
+				<Code>for</Code> sigue existiendo afuera. Dos: se puede leer antes de su
+				declaración y JavaScript no avisa, devuelve <Code>undefined</Code>.
 			</p>
-			<Callout variant="warning" title="Obsoleta para código nuevo">
-				En desarrollo moderno, <Code>var</Code> se considera una práctica
-				obsoleta. Usa <Code>let</Code> y <Code>const</Code> en su lugar.
+			<LivePreview
+				label="Vista previa · var escapa del bloque y se puede leer antes de declararla"
+				height={210}
+				html={demoVarHtml}
+				css={demoPanelCss}
+				js={demoVarJs}
+			/>
+			<CodeTabs
+				html={demoVarHtml}
+				css={demoPanelCss}
+				js={demoVarJs}
+				defaultTab="js"
+			/>
+			<p className="mb-4">
+				El primer botón no falla: imprime el valor que supuestamente estaba
+				encerrado en el <Code>if</Code>. El segundo intenta lo mismo con{" "}
+				<Code>let</Code> y el navegador lo detiene con un{" "}
+				<Code>ReferenceError</Code>. El tercero usa <Code>var</Code> antes de
+				declararla y obtiene <Code>undefined</Code> en lugar de un error.
+			</p>
+
+			<Subhead>Y encima se puede redeclarar sin avisar</Subhead>
+			<p className="mb-4">
+				Otra trampa: declarar dos veces la misma variable con <Code>var</Code>{" "}
+				no genera ningún error. El segundo valor pisa al primero en silencio.
+			</p>
+			<CodeTabs
+				js={`var estado = "activo";
+var estado = "inactivo"; // sin error: la segunda declaración pisa la primera
+console.log(estado); // "inactivo"
+
+// Con let o const el mismo código ni siquiera compila:
+// let otro = "activo";
+// let otro = "inactivo"; // SyntaxError: Identifier 'otro' has already been declared`}
+				defaultTab="js"
+			/>
+
+			<Callout variant="warning" title="Por qué no se debe usar var">
+				<ul className="list-disc space-y-1 pl-5">
+					<li>
+						No respeta los bloques <Code>{"{}"}</Code>: lo que declarás dentro
+						de un <Code>if</Code> o un <Code>for</Code> queda vivo afuera.
+					</li>
+					<li>
+						Se puede usar antes de declararla y devuelve <Code>undefined</Code>{" "}
+						en vez de un error.
+					</li>
+					<li>
+						Se puede redeclarar la misma variable sin aviso, y el valor anterior
+						se pierde.
+					</li>
+				</ul>
+				<p className="mt-2">
+					En código nuevo se usa <Code>const</Code> por defecto y{" "}
+					<Code>let</Code> solo cuando el valor va a cambiar. <Code>var</Code>{" "}
+					quedó como reliquia: aparece en tutoriales viejos y en código
+					heredado, y es una fuente típica de bugs.
+				</p>
 			</Callout>
 		</section>
 
