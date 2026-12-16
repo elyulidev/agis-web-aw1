@@ -405,6 +405,27 @@ const Lecture31Pt = () => (
 				quebra de linha e os espaços. Se a tua lógica conta{" "}
 				<Code>childNodes</Code> à espera de três itens, vai obter sete. Para
 				elementos, <Code>children</Code>.
+				<p className="mt-3 mb-1">
+					Esse «tipo» é o número de <Code>nodeType</Code> de cada nó. Não
+					precisas da tabela completa: bastam estes quatro valores.
+				</p>
+				<ul className="space-y-1 text-sm">
+					<li>
+						<Code>1</Code> — elemento, uma etiqueta como <Code>&lt;li&gt;</Code>{" "}
+						(<Code>Node.ELEMENT_NODE</Code>)
+					</li>
+					<li>
+						<Code>3</Code> — texto, a quebra de linha e os espaços (
+						<Code>Node.TEXT_NODE</Code>)
+					</li>
+					<li>
+						<Code>8</Code> — comentário, <Code>&lt;!-- --&gt;</Code>
+					</li>
+					<li>
+						<Code>9</Code> — o documento inteiro, quando o nó é{" "}
+						<Code>document</Code>
+					</li>
+				</ul>
 			</Callout>
 		</section>
 

@@ -373,6 +373,12 @@ const Lecture27Es = () => (
 				js={demoArbolJs}
 				defaultTab="js"
 			/>
+			<p className="mb-4">
+				La guarda <Code>if (nodo.nodeType !== Node.ELEMENT_NODE)</Code> salta
+				todo lo que no sea una etiqueta. <Code>Node.ELEMENT_NODE</Code> es el
+				número <Code>1</Code> de la tabla de tipos de nodo: la vas a ver
+				completa, con sus demos, en la conferencia 31.
+			</p>
 			<Callout variant="tip" title="El DOM no es el archivo HTML">
 				El HTML es el texto que escribiste. El DOM es el árbol de objetos que el
 				navegador construye a partir de ese texto. Si tu JavaScript cambia el

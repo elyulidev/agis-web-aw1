@@ -406,6 +406,27 @@ const Lecture31Es = () => (
 				el salto de línea y los espacios. Si tu lógica cuenta{" "}
 				<Code>childNodes</Code> esperando tres ítems, vas a obtener siete. Para
 				elementos, <Code>children</Code>.
+				<p className="mt-3 mb-1">
+					Ese «tipo» es el número de <Code>nodeType</Code> de cada nodo. No hace
+					falta la tabla completa: alcanza con estos cuatro valores.
+				</p>
+				<ul className="space-y-1 text-sm">
+					<li>
+						<Code>1</Code> — elemento, una etiqueta como <Code>&lt;li&gt;</Code>{" "}
+						(<Code>Node.ELEMENT_NODE</Code>)
+					</li>
+					<li>
+						<Code>3</Code> — texto, el salto de línea y los espacios (
+						<Code>Node.TEXT_NODE</Code>)
+					</li>
+					<li>
+						<Code>8</Code> — comentario, <Code>&lt;!-- --&gt;</Code>
+					</li>
+					<li>
+						<Code>9</Code> — el documento entero, cuando el nodo es{" "}
+						<Code>document</Code>
+					</li>
+				</ul>
 			</Callout>
 		</section>
 
