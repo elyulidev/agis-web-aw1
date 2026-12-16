@@ -4521,3 +4521,750 @@ export const labModulo5: LabExercise[] = [
 		},
 	},
 ];
+
+export const labModulo7: LabExercise[] = [
+	{
+		id: 36,
+		lectureId: 27,
+		title: {
+			es: "Mapa de la página: selectores en acción",
+			pt: "Mapa da página: seletores em ação",
+		},
+		objective: {
+			es: "Seleccionar elementos con getElementById, querySelector y querySelectorAll, y comprobar en la consola cuántos devuelve cada consulta.",
+			pt: "Selecionar elementos com getElementById, querySelector e querySelectorAll, e confirmar na consola quantos devolve cada consulta.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada mapa-selectores con los dos archivos del starter: index.html y main.js.",
+				pt: "Cria uma pasta chamada mapa-seletores com os dois ficheiros do starter: index.html e main.js.",
+			},
+			{
+				es: 'En main.js guardá en una constante el título con document.getElementById("titulo") y mostralo con console.log.',
+				pt: 'Em main.js guarda numa constante o título com document.getElementById("titulo") e mostra-o com console.log.',
+			},
+			{
+				es: 'Guardá en otra constante el pie de página con document.querySelector("footer") y mostralo.',
+				pt: 'Guarda noutra constante o rodapé com document.querySelector("footer") e mostra-o.',
+			},
+			{
+				es: 'Guardá con document.querySelectorAll(".nav-link") todos los enlaces del menú y mostrá cuántos hay con console.log(enlaces.length).',
+				pt: 'Guarda com document.querySelectorAll(".nav-link") todos os links do menu e mostra quantos há com console.log(links.length).',
+			},
+			{
+				es: 'Guardá con document.querySelectorAll("section") todas las secciones y mostrá también la cantidad.',
+				pt: 'Guarda com document.querySelectorAll("section") todas as secções e mostra também a quantidade.',
+			},
+			{
+				es: "Abrí la carpeta con Live Server, apretá F12 y mirá la pestaña Consola.",
+				pt: "Abre a pasta com o Live Server, prime F12 e vê o separador Consola.",
+			},
+		],
+		verify: [
+			{
+				es: "La consola muestra el h1 y el footer reales, no null.",
+				pt: "A consola mostra o h1 e o rodapé reais, não null.",
+			},
+			{
+				es: "La cantidad de .nav-link es 3 y la de section es 2.",
+				pt: "A quantidade de .nav-link é 3 e a de section é 2.",
+			},
+			{
+				es: "No aparece ningún error en rojo en la consola.",
+				pt: "Não aparece nenhum erro a vermelho na consola.",
+			},
+		],
+		expected: {
+			es: "El h1, el footer, 3 enlaces y 2 secciones en la consola, sin errores.",
+			pt: "O h1, o rodapé, 3 links e 2 secções na consola, sem erros.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de la página</title>
+</head>
+<body>
+  <h1 id="titulo">Mapa de la página</h1>
+
+  <nav>
+    <a class="nav-link" href="#uno">Uno</a>
+    <a class="nav-link" href="#dos">Dos</a>
+    <a class="nav-link" href="#tres">Tres</a>
+  </nav>
+
+  <section>
+    <h2>Sección uno</h2>
+    <p>Texto de la primera sección.</p>
+  </section>
+
+  <section>
+    <h2>Sección dos</h2>
+    <p>Texto de la segunda sección.</p>
+  </section>
+
+  <footer>Pie de página del ejercicio</footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) El h1 por su id
+// 2) El footer con querySelector
+// 3) Todos los .nav-link y su cantidad
+// 4) Todas las section y su cantidad`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa da página</title>
+</head>
+<body>
+  <h1 id="titulo">Mapa da página</h1>
+
+  <nav>
+    <a class="nav-link" href="#um">Um</a>
+    <a class="nav-link" href="#dois">Dois</a>
+    <a class="nav-link" href="#tres">Três</a>
+  </nav>
+
+  <section>
+    <h2>Secção um</h2>
+    <p>Texto da primeira secção.</p>
+  </section>
+
+  <section>
+    <h2>Secção dois</h2>
+    <p>Texto da segunda secção.</p>
+  </section>
+
+  <footer>Rodapé do exercício</footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) O h1 pelo seu id
+// 2) O rodapé com querySelector
+// 3) Todos os .nav-link e a sua quantidade
+// 4) Todas as section e a sua quantidade`,
+				},
+			],
+		},
+	},
+	{
+		id: 37,
+		lectureId: 28,
+		title: {
+			es: "Panel de contenido: texto, HTML y texto visible",
+			pt: "Painel de conteúdo: texto, HTML e texto visível",
+		},
+		objective: {
+			es: "Comparar textContent, innerText e innerHTML sobre el mismo elemento, y escribir texto que no se interprete como HTML.",
+			pt: "Comparar textContent, innerText e innerHTML sobre o mesmo elemento, e escrever texto que não seja interpretado como HTML.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada panel-contenido con index.html y main.js del starter.",
+				pt: "Cria uma pasta chamada painel-conteudo com index.html e main.js do starter.",
+			},
+			{
+				es: "El HTML trae una tarjeta con un párrafo y un span oculto por CSS. Guardá en constantes la tarjeta y el pre de salida.",
+				pt: "O HTML traz um cartão com um parágrafo e um span oculto por CSS. Guarda em constantes o cartão e o pre de saída.",
+			},
+			{
+				es: "Mostrá en la salida tres líneas: card.textContent, card.innerText y card.innerHTML, cada una precedida por su etiqueta.",
+				pt: "Mostra na saída três linhas: card.textContent, card.innerText e card.innerHTML, cada uma precedida pela sua etiqueta.",
+			},
+			{
+				es: "Después mostrá con console.log las mismas tres lecturas, para comparar consola y pantalla.",
+				pt: "Depois mostra com console.log as mesmas três leituras, para comparar consola e ecrã.",
+			},
+			{
+				es: 'Agregá al final una línea que escriba en un párrafo aparte, con textContent, el string "<em>Hola</em>" y comprobá que se ve tal cual, sin cursiva.',
+				pt: 'Acrescenta no fim uma linha que escreva num parágrafo à parte, com textContent, a string "<em>Olá</em>" e confirma que se vê tal como está, sem itálico.',
+			},
+		],
+		verify: [
+			{
+				es: "textContent incluye el texto del span oculto y innerText no.",
+				pt: "textContent inclui o texto do span oculto e innerText não.",
+			},
+			{
+				es: "innerHTML muestra la etiqueta <span> completa.",
+				pt: "innerHTML mostra a etiqueta <span> completa.",
+			},
+			{
+				es: "El string <em>Hola</em> aparece como texto literal, sin interpretarse.",
+				pt: "A string <em>Olá</em> aparece como texto literal, sem ser interpretada.",
+			},
+			{
+				es: "La consola tiene las tres lecturas y ningún error.",
+				pt: "A consola tem as três leituras e nenhum erro.",
+			},
+		],
+		expected: {
+			es: "Tres lecturas distintas del mismo nodo y el texto de ejemplo escapado en pantalla.",
+			pt: "Três leituras distintas do mesmo nó e o texto de exemplo escapado no ecrã.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de contenido</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    .oculto { display: none; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Panel de contenido</h1>
+
+  <div id="card">
+    <p>Texto visible <span class="oculto">y texto oculto</span></p>
+  </div>
+
+  <p id="destino">Acá va el string de prueba.</p>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #card, #destino y #salida
+// 2) Imprimí en la salida textContent, innerText e innerHTML de #card
+// 3) Repetí las tres lecturas con console.log
+// 4) Escribí "<em>Hola</em>" en #destino con textContent`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de conteúdo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    .oculto { display: none; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Painel de conteúdo</h1>
+
+  <div id="card">
+    <p>Texto visível <span class="oculto">e texto oculto</span></p>
+  </div>
+
+  <p id="destino">Aqui vai a string de teste.</p>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #card, #destino e #salida
+// 2) Imprime na saída textContent, innerText e innerHTML de #card
+// 3) Repete as três leituras com console.log
+// 4) Escreve "<em>Olá</em>" em #destino com textContent`,
+				},
+			],
+		},
+	},
+	{
+		id: 38,
+		lectureId: 29,
+		title: {
+			es: "Tarjeta con estados: atributos y clases",
+			pt: "Cartão com estados: atributos e classes",
+		},
+		objective: {
+			es: "Alternar una clase con classList y habilitar o deshabilitar un botón con atributos, comprobando cada cambio en la consola.",
+			pt: "Alternar uma classe com classList e ativar ou desativar um botão com atributos, confirmando cada mudança na consola.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada tarjeta-estados con index.html y main.js del starter.",
+				pt: "Cria uma pasta chamada cartao-estados com index.html e main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes la tarjeta, el botón de alternar, el botón de prueba y el pre de salida.",
+				pt: "Guarda em constantes o cartão, o botão de alternar, o botão de teste e o pre de saída.",
+			},
+			{
+				es: 'En el clic de #alternar usá tarjeta.classList.toggle("activo") y mostrá contains("activo"), className y classList.length.',
+				pt: 'No clique de #alternar usa cartao.classList.toggle("activo") e mostra contains("activo"), className e classList.length.',
+			},
+			{
+				es: 'En el clic de #deshabilitar usá prueba.disabled = true y mostrá getAttribute("disabled") y hasAttribute("disabled").',
+				pt: 'No clique de #deshabilitar usa teste.disabled = true e mostra getAttribute("disabled") e hasAttribute("disabled").',
+			},
+			{
+				es: "En el clic de #habilitar usá prueba.disabled = false y volvé a mostrar las dos lecturas.",
+				pt: "No clique de #habilitar usa teste.disabled = false e volta a mostrar as duas leituras.",
+			},
+			{
+				es: "Recargá y comprobá que la tarjeta arranca sin la clase activo y con el botón de prueba habilitado.",
+				pt: "Recarrega e confirma que o cartão começa sem a classe ativo e com o botão de teste ativado.",
+			},
+		],
+		verify: [
+			{
+				es: "La primera vez contains da false y después del toggle da true.",
+				pt: "Na primeira vez contains dá false e depois do toggle dá true.",
+			},
+			{
+				es: 'className pasa de "tarjeta" a "tarjeta activo" y classList.length de 1 a 2.',
+				pt: 'className passa de "cartao" a "cartao ativo" e classList.length de 1 para 2.',
+			},
+			{
+				es: 'getAttribute("disabled") pasa de null a cadena vacía y hasAttribute de false a true.',
+				pt: 'getAttribute("disabled") passa de null a string vazia e hasAttribute de false para true.',
+			},
+			{
+				es: "Al habilitar de nuevo, el atributo desaparece y hasAttribute vuelve a false.",
+				pt: "Ao ativar de novo, o atributo desaparece e hasAttribute volta a false.",
+			},
+		],
+		expected: {
+			es: "Una tarjeta que se resalta con la clase activo y un botón que se deshabilita y se habilita con sus tres lecturas.",
+			pt: "Um cartão que se destaca com a classe ativo e um botão que se desativa e se ativa com as suas três leituras.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta con estados</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    .tarjeta {
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #f9fafb;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .tarjeta.activo { background: #1d4ed8; color: #ffffff; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    button:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Tarjeta con estados</h1>
+
+  <div id="tarjeta" class="tarjeta">
+    <p>Esta tarjeta cambia con la clase activo.</p>
+  </div>
+
+  <button id="alternar" type="button">Alternar activo</button>
+  <button id="prueba" type="button">Botón de prueba</button>
+  <button id="deshabilitar" type="button">Deshabilitar</button>
+  <button id="habilitar" type="button">Habilitar</button>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #tarjeta, #alternar, #prueba, #deshabilitar, #habilitar y #salida
+// 2) toggle("activo") y mostrá contains, className y classList.length
+// 3) prueba.disabled = true y mostrá getAttribute("disabled") y hasAttribute("disabled")
+// 4) prueba.disabled = false y repetí las dos lecturas`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartão com estados</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    .cartao {
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #f9fafb;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .cartao.ativo { background: #1d4ed8; color: #ffffff; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    button:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Cartão com estados</h1>
+
+  <div id="tarjeta" class="cartao">
+    <p>Este cartão muda com a classe ativo.</p>
+  </div>
+
+  <button id="alternar" type="button">Alternar ativo</button>
+  <button id="prueba" type="button">Botão de teste</button>
+  <button id="deshabilitar" type="button">Desativar</button>
+  <button id="habilitar" type="button">Ativar</button>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #tarjeta, #alternar, #prueba, #deshabilitar, #habilitar e #salida
+// 2) toggle("ativo") e mostra contains, className e classList.length
+// 3) prueba.disabled = true e mostra getAttribute("disabled") e hasAttribute("disabled")
+// 4) prueba.disabled = false e repete as duas leituras`,
+				},
+			],
+		},
+	},
+	{
+		id: 39,
+		lectureId: 30,
+		title: {
+			es: "Lista dinámica: crear, insertar y quitar nodos",
+			pt: "Lista dinâmica: criar, inserir e remover nós",
+		},
+		objective: {
+			es: "Crear elementos con createElement, insertarlos con append, prepend e insertBefore, y quitar el último con remove.",
+			pt: "Criar elementos com createElement, inseri-los com append, prepend e insertBefore, e remover o último com remove.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada lista-dinamica con index.html y main.js del starter.",
+				pt: "Cria uma pasta chamada lista-dinamica com index.html e main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes la lista, los tres botones y el pre de salida, y llevá un contador en let.",
+				pt: "Guarda em constantes a lista, os três botões e o pre de saída, e mantém um contador em let.",
+			},
+			{
+				es: 'Al hacer clic en #agregar, creá un li con createElement, asignale textContent "Ítem N" y agregalo con lista.append.',
+				pt: 'Ao clicar em #agregar, cria um li com createElement, atribui-lhe textContent "Item N" e acrescenta-o com lista.append.',
+			},
+			{
+				es: "Al hacer clic en #al-principio, creá otro li y agregalo con lista.prepend.",
+				pt: "Ao clicar em #al-principio, cria outro li e acrescenta-o com lista.prepend.",
+			},
+			{
+				es: "Al hacer clic en #quitar-ultimo, quitá el último hijo con remove. Si la lista está vacía, no hagas nada.",
+				pt: "Ao clicar em #quitar-ultimo, remove o último filho com remove. Se a lista estiver vazia, não faças nada.",
+			},
+			{
+				es: "Después de cada acción mostrá en la salida children.length y el texto de los hijos unidos por una barra.",
+				pt: "Depois de cada ação mostra na saída children.length e o texto dos filhos unidos por uma barra.",
+			},
+		],
+		verify: [
+			{
+				es: "La lista arranca con A, B y C, y children.length es 3.",
+				pt: "A lista começa com A, B e C, e children.length é 3.",
+			},
+			{
+				es: "Agregar dos veces deja la lista con 5 ítems y el nuevo al final.",
+				pt: "Acrescentar duas vezes deixa a lista com 5 itens e o novo no fim.",
+			},
+			{
+				es: "prepend mete el ítem como primero y insertBefore lo mete antes del tercero.",
+				pt: "prepend mete o item como primeiro e insertBefore mete-o antes do terceiro.",
+			},
+			{
+				es: "Quitar el último baja el conteo de a uno y nunca deja la lista en negativo.",
+				pt: "Remover o último baixa a contagem de um em um e nunca deixa a lista em negativo.",
+			},
+		],
+		expected: {
+			es: "Una lista que crece por los extremos y se vacía desde el final, con el conteo real en cada paso.",
+			pt: "Uma lista que cresce pelos extremos e se esvazia do fim, com a contagem real em cada passo.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista dinámica</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 20px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista dinámica</h1>
+
+  <ul id="lista">
+    <li>A</li>
+    <li>B</li>
+    <li>C</li>
+  </ul>
+
+  <button id="agregar" type="button">append()</button>
+  <button id="al-principio" type="button">prepend()</button>
+  <button id="quitar-ultimo" type="button">remove()</button>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #lista, los tres botones y #salida; declará let contador = 0;
+// 2) #agregar: createElement("li") + textContent + append
+// 3) #al-principio: createElement("li") + prepend
+// 4) #quitar-ultimo: último hijo con remove()
+// 5) Mostrá children.length y el orden en cada acción`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista dinâmica</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 20px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista dinâmica</h1>
+
+  <ul id="lista">
+    <li>A</li>
+    <li>B</li>
+    <li>C</li>
+  </ul>
+
+  <button id="agregar" type="button">append()</button>
+  <button id="al-principio" type="button">prepend()</button>
+  <button id="quitar-ultimo" type="button">remove()</button>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #lista, os três botões e #salida; declara let contador = 0;
+// 2) #agregar: createElement("li") + textContent + append
+// 3) #al-principio: createElement("li") + prepend
+// 4) #quitar-ultimo: último filho com remove()
+// 5) Mostra children.length e a ordem em cada ação`,
+				},
+			],
+		},
+	},
+	{
+		id: 40,
+		lectureId: 30,
+		title: {
+			es: "Integrador: lista de tareas con eliminar",
+			pt: "Integrador: lista de tarefas com remover",
+		},
+		objective: {
+			es: "Combinar selección, creación de nodos, inserción y eliminación en una lista de tareas que agrega y borra ítems.",
+			pt: "Combinar seleção, criação de nós, inserção e remoção numa lista de tarefas que acrescenta e apaga itens.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada lista-tareas y copiá el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada lista-tarefas e copia o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes el input, el botón de agregar, la lista y el pre de salida.",
+				pt: "Guarda em constantes o input, o botão de acrescentar, a lista e o pre de saída.",
+			},
+			{
+				es: "En el clic del botón leé input.value y usá trim(). Si queda vacío, salí con return sin agregar nada.",
+				pt: "No clique do botão lê input.value e usa trim(). Se ficar vazio, sai com return sem acrescentar nada.",
+			},
+			{
+				es: "Creá un li con createElement y su textContent, y dentro del li creá un botón Eliminar con su propio listener que ejecute li.remove().",
+				pt: "Cria um li com createElement e o seu textContent, e dentro do li cria um botão Remover com o seu próprio listener que executa li.remove().",
+			},
+			{
+				es: 'Agregá el li con lista.append y limpiá el campo con input.value = "".',
+				pt: 'Acrescenta o li com lista.append e limpa o campo com input.value = "".',
+			},
+			{
+				es: "Mostrá en la salida la cantidad de tareas después de cada alta y de cada baja.",
+				pt: "Mostra na saída a quantidade de tarefas depois de cada alta e de cada baixa.",
+			},
+		],
+		verify: [
+			{
+				es: "Tres tareas escritas aparecen en la lista en el mismo orden en que las cargaste.",
+				pt: "Três tarefas escritas aparecem na lista na mesma ordem em que as carregaste.",
+			},
+			{
+				es: "El botón Eliminar de una tarea borra solo esa tarea, no la lista entera.",
+				pt: "O botão Remover de uma tarefa apaga só essa tarefa, não a lista inteira.",
+			},
+			{
+				es: "Con el campo vacío o solo con espacios no se agrega nada.",
+				pt: "Com o campo vazio ou só com espaços não se acrescenta nada.",
+			},
+			{
+				es: "La cantidad de la salida coincide con los li que se ven en la lista.",
+				pt: "A quantidade da saída coincide com os li que se veem na lista.",
+			},
+		],
+		expected: {
+			es: "Una lista de tareas que se agrega con el botón, se limpia sola y se borra ítem por ítem, con el conteo real.",
+			pt: "Uma lista de tarefas que se acrescenta com o botão, se limpa sozinha e se apaga item por item, com a contagem real.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tareas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 0; list-style: none; }
+    li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    li button { background: #dc2626; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista de tareas</h1>
+
+  <div>
+    <input id="nueva-tarea-input" type="text" placeholder="Nueva tarea" />
+    <button id="agregar-btn" type="button">Agregar</button>
+  </div>
+
+  <ul id="lista-tareas"></ul>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná input, botón, lista y salida
+// 2) En el clic, leé y validá el texto con trim()
+// 3) Creá el li y el botón Eliminar con su listener
+// 4) append + limpiar el input
+// 5) Mostrá la cantidad de tareas`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tarefas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 0; list-style: none; }
+    li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    li button { background: #dc2626; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista de tarefas</h1>
+
+  <div>
+    <input id="nueva-tarea-input" type="text" placeholder="Nova tarefa" />
+    <button id="agregar-btn" type="button">Acrescentar</button>
+  </div>
+
+  <ul id="lista-tareas"></ul>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona input, botão, lista e saída
+// 2) No clique, lê e valida o texto com trim()
+// 3) Cria o li e o botão Remover com o seu listener
+// 4) append + limpar o input
+// 5) Mostra a quantidade de tarefas`,
+				},
+			],
+		},
+	},
+];

@@ -452,6 +452,97 @@ export default function ExpectedPreview({
 		},
 	}[lang];
 
+	const lab7 = {
+		es: {
+			selectLines: [
+				"h1: Mapa de la página",
+				"footer: Pie de página del ejercicio",
+				"Enlaces .nav-link: 3",
+				"Secciones: 2",
+			],
+			selectNote:
+				"Los dos nodos se imprimen completos y ninguna consulta devuelve null.",
+			contentLines: [
+				"textContent: Texto visible y texto oculto",
+				"innerText: Texto visible",
+				'innerHTML: <p>Texto visible <span class="oculto">y texto oculto</span></p>',
+				"destino: <em>Hola</em>",
+			],
+			contentNote:
+				"El string con etiquetas se ve tal cual: textContent no interpreta HTML.",
+			attrsLines: [
+				'contains("activo"): false → true',
+				'className: "tarjeta activo"',
+				"classList.length: 2",
+				'getAttribute("disabled"): null → ""',
+				'hasAttribute("disabled"): false → true',
+			],
+			attrsNote:
+				"Al habilitar de nuevo el atributo desaparece y hasAttribute vuelve a false.",
+			createLines: [
+				"Inicio: 3 · A | B | C",
+				"append(): 4 · A | B | C | Ítem 1",
+				"prepend(): 5 · Ítem 2 | A | B | C | Ítem 1",
+				"remove(): 4 · Ítem 2 | A | B | C",
+			],
+			createNote:
+				"Cada acción imprime el conteo real y el orden de los hijos de la lista.",
+			tasksLines: [
+				"Tareas: 0",
+				"Agregar «Estudiar DOM» → Tareas: 1",
+				"Agregar «Hacer el laboratorio» → Tareas: 2",
+				"Eliminar la primera → Tareas: 1",
+				"Campo vacío → sin cambios",
+			],
+			tasksNote:
+				"Cada tarea trae su propio botón Eliminar y el conteo nunca miente.",
+		},
+		pt: {
+			selectLines: [
+				"h1: Mapa da página",
+				"footer: Rodapé do exercício",
+				"Links .nav-link: 3",
+				"Secções: 2",
+			],
+			selectNote:
+				"Os dois nós são impressos completos e nenhuma consulta devolve null.",
+			contentLines: [
+				"textContent: Texto visível e texto oculto",
+				"innerText: Texto visível",
+				'innerHTML: <p>Texto visível <span class="oculto">e texto oculto</span></p>',
+				"destino: <em>Olá</em>",
+			],
+			contentNote:
+				"A string com etiquetas vê-se tal como está: textContent não interpreta HTML.",
+			attrsLines: [
+				'contains("ativo"): false → true',
+				'className: "cartao ativo"',
+				"classList.length: 2",
+				'getAttribute("disabled"): null → ""',
+				'hasAttribute("disabled"): false → true',
+			],
+			attrsNote:
+				"Ao ativar de novo o atributo desaparece e hasAttribute volta a false.",
+			createLines: [
+				"Início: 3 · A | B | C",
+				"append(): 4 · A | B | C | Item 1",
+				"prepend(): 5 · Item 2 | A | B | C | Item 1",
+				"remove(): 4 · Item 2 | A | B | C",
+			],
+			createNote:
+				"Cada ação imprime a contagem real e a ordem dos filhos da lista.",
+			tasksLines: [
+				"Tarefas: 0",
+				"Acrescentar «Estudar o DOM» → Tarefas: 1",
+				"Acrescentar «Fazer o laboratório» → Tarefas: 2",
+				"Remover a primeira → Tarefas: 1",
+				"Campo vazio → sem alterações",
+			],
+			tasksNote:
+				"Cada tarefa traz o seu próprio botão Remover e a contagem nunca mente.",
+		},
+	}[lang];
+
 	switch (id) {
 		case 1:
 			return (
@@ -1614,6 +1705,41 @@ export default function ExpectedPreview({
 				<div>
 					<ConsoleBox lines={lab5.savingsLines} />
 					<p className="mt-1 text-[10px] text-gray-500">{lab5.savingsNote}</p>
+				</div>
+			);
+		case 36:
+			return (
+				<div>
+					<ConsoleBox lines={lab7.selectLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab7.selectNote}</p>
+				</div>
+			);
+		case 37:
+			return (
+				<div>
+					<ConsoleBox lines={lab7.contentLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab7.contentNote}</p>
+				</div>
+			);
+		case 38:
+			return (
+				<div>
+					<ConsoleBox lines={lab7.attrsLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab7.attrsNote}</p>
+				</div>
+			);
+		case 39:
+			return (
+				<div>
+					<ConsoleBox lines={lab7.createLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab7.createNote}</p>
+				</div>
+			);
+		case 40:
+			return (
+				<div>
+					<ConsoleBox lines={lab7.tasksLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab7.tasksNote}</p>
 				</div>
 			);
 		default:

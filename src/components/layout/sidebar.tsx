@@ -114,7 +114,8 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
 						module.module === 2 ||
 						module.module === 3 ||
 						module.module === 4 ||
-						module.module === 5) && (
+						module.module === 5 ||
+						module.module === 7) && (
 						<NavLink
 							to={`/laboratorio/modulo-${module.module}`}
 							onClick={() => onLinkClick()}

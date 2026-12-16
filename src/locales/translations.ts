@@ -63,11 +63,14 @@ export const translations = {
 			"Seis ejercicios de maquetación responsive: mobile-first, media queries, imágenes y texto fluidos, y Bento grid, más un integrador final.",
 		"lab.subtitle5":
 			"Cinco ejercicios de JavaScript: tu primer script con el DOM, variables y tipos, condicionales, bucles y un simulador integrador final.",
+		"lab.subtitle7":
+			"Cinco ejercicios de DOM: un mapa de selectores, un panel de contenido, una tarjeta con estados, una lista dinámica y una lista de tareas integradora.",
 		"lab.module1": "Módulo 1 · Fundamentos de HTML",
 		"lab.module2": "Módulo 2 · Fundamentos de CSS",
 		"lab.module3": "Módulo 3 · Box Model y Posicionamiento",
 		"lab.module4": "Módulo 4 · Estilos Visuales CSS y Responsive Básico",
 		"lab.module5": "Módulo 5 · Introducción a JavaScript",
+		"lab.module7": "Módulo 7 · Introducción al DOM",
 		"lab.requirementsTitle": "Antes de empezar",
 		"lab.requirementsBody":
 			"Necesitas Visual Studio Code con las extensiones Live Server y Prettier. Cada ejercicio se hace en tu computadora: crea los archivos, ábrelos con Live Server y verifica el resultado con la lista de control.",
@@ -146,11 +149,14 @@ export const translations = {
 			"Seis exercícios de maquetação responsiva: mobile-first, media queries, imagens e texto fluidos, e Bento grid, mais um integrador final.",
 		"lab.subtitle5":
 			"Cinco exercícios de JavaScript: o teu primeiro script com o DOM, variáveis e tipos, condicionais, laços e um simulador integrador final.",
+		"lab.subtitle7":
+			"Cinco exercícios de DOM: um mapa de seletores, um painel de conteúdo, um cartão com estados, uma lista dinâmica e uma lista de tarefas integradora.",
 		"lab.module1": "Módulo 1 · Fundamentos de HTML",
 		"lab.module2": "Módulo 2 · Fundamentos de CSS",
 		"lab.module3": "Módulo 3 · Modelo de Caixa e Posicionamento",
 		"lab.module4": "Módulo 4 · Estilos Visuais CSS e Design Responsivo Básico",
 		"lab.module5": "Módulo 5 · Introdução ao JavaScript",
+		"lab.module7": "Módulo 7 · Introdução ao DOM",
 		"lab.requirementsTitle": "Antes de começar",
 		"lab.requirementsBody":
 			"Precisas do Visual Studio Code com as extensões Live Server e Prettier. Cada exercício faz-se no teu computador: cria os ficheiros, abre-os com o Live Server e verifica o resultado com a lista de controlo.",

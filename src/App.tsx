@@ -60,6 +60,10 @@ export default function App() {
 							path="/laboratorio/modulo-5"
 							element={<LaboratorioPage module={5} />}
 						/>
+						<Route
+							path="/laboratorio/modulo-7"
+							element={<LaboratorioPage module={7} />}
+						/>
 						<Route path="*" element={<Navigate to="/" />} />
 					</Routes>
 				</div>
