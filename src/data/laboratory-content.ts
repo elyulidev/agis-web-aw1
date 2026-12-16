@@ -5276,3 +5276,738 @@ export const labModulo7: LabExercise[] = [
 		},
 	},
 ];
+
+export const labModulo8: LabExercise[] = [
+	{
+		id: 41,
+		lectureId: 31,
+		title: {
+			es: "Deconstruir una tarjeta: recorrido del DOM",
+			pt: "Desconstruir um cartão: percurso do DOM",
+		},
+		objective: {
+			es: "Recorrer un árbol real con parentElement, children, firstElementChild y los hermanos, e imprimir la estructura completa de una tarjeta.",
+			pt: "Percorrer uma árvore real com parentElement, children, firstElementChild e os irmãos, e imprimir a estrutura completa de um cartão.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada mapa-tarjeta con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada mapa-cartao com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes #salida, #tarjeta y #titulo.",
+				pt: "Guarda em constantes #salida, #tarjeta e #titulo.",
+			},
+			{
+				es: "Imprimí el padre de #titulo con parentElement y su tagName.",
+				pt: "Imprime o pai de #titulo com parentElement e o seu tagName.",
+			},
+			{
+				es: "Contá los hijos de #tarjeta con children.length y recorré children para imprimir el tagName de cada uno.",
+				pt: "Conta os filhos de #tarjeta com children.length e percorre children para imprimir o tagName de cada um.",
+			},
+			{
+				es: "Desde #titulo llegá al párrafo con nextElementSibling y desde el párrafo volvé al título con previousElementSibling.",
+				pt: "A partir de #titulo chega ao parágrafo com nextElementSibling e do parágrafo volta ao título com previousElementSibling.",
+			},
+			{
+				es: "Mostrá también el primer hijo de la tarjeta con firstElementChild y el último con lastElementChild.",
+				pt: "Mostra também o primeiro filho do cartão com firstElementChild e o último com lastElementChild.",
+			},
+		],
+		verify: [
+			{
+				es: "El padre del título es el article de la tarjeta.",
+				pt: "O pai do título é o article do cartão.",
+			},
+			{
+				es: "La tarjeta informa 3 hijos: H2, P y DIV, en ese orden.",
+				pt: "O cartão informa 3 filhos: H2, P e DIV, nessa ordem.",
+			},
+			{
+				es: "El nextElementSibling del título es el párrafo del precio.",
+				pt: "O nextElementSibling do título é o parágrafo do preço.",
+			},
+			{
+				es: "La salida se mantiene igual cada vez que recargás la página.",
+				pt: "A saída mantém-se igual cada vez que recarregas a página.",
+			},
+		],
+		expected: {
+			es: "Una radiografía de la tarjeta: quién es padre de quién, cuántos hijos tiene y en qué orden aparecen.",
+			pt: "Uma radiografia do cartão: quem é pai de quem, quantos filhos tem e em que ordem aparecem.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de la tarjeta</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    .tarjeta { max-width: 320px; border: 1px solid #d1d5db; border-radius: 12px; padding: 16px; }
+    .acciones { display: flex; gap: 8px; margin-top: 12px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <article id="tarjeta" class="tarjeta">
+    <h2 id="titulo">Tarjeta de producto</h2>
+    <p class="descripcion">Precio: 120 €</p>
+    <div class="acciones">
+      <button type="button">Comprar</button>
+      <button type="button">Guardar</button>
+    </div>
+  </article>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #salida, #tarjeta y #titulo
+// 2) Imprimí titulo.parentElement y su tagName
+// 3) Recorré tarjeta.children e imprimí el tagName de cada hijo
+// 4) Imprimí titulo.nextElementSibling y titulo.previousElementSibling
+// 5) Mostrá tarjeta.firstElementChild y tarjeta.lastElementChild
+// 6) Cada resultado va a #salida con textContent`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa do cartão</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    .tarjeta { max-width: 320px; border: 1px solid #d1d5db; border-radius: 12px; padding: 16px; }
+    .acciones { display: flex; gap: 8px; margin-top: 12px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <article id="tarjeta" class="tarjeta">
+    <h2 id="titulo">Cartão de produto</h2>
+    <p class="descripcion">Preço: 120 €</p>
+    <div class="acciones">
+      <button type="button">Comprar</button>
+      <button type="button">Guardar</button>
+    </div>
+  </article>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #salida, #tarjeta e #titulo
+// 2) Imprime titulo.parentElement e o seu tagName
+// 3) Percorre tarjeta.children e imprime o tagName de cada filho
+// 4) Imprime titulo.nextElementSibling e titulo.previousElementSibling
+// 5) Mostra tarjeta.firstElementChild e tarjeta.lastElementChild
+// 6) Cada resultado vai para #salida com textContent`,
+				},
+			],
+		},
+	},
+	{
+		id: 42,
+		lectureId: 32,
+		title: {
+			es: "Saludo personalizado: registrar y quitar listeners",
+			pt: "Saudação personalizada: registar e remover listeners",
+		},
+		objective: {
+			es: "Interceptar el envío de un formulario con preventDefault, leer el objeto event y desmontar el listener con removeEventListener.",
+			pt: "Intercetar o envio de um formulário com preventDefault, ler o objeto event e remover o listener com removeEventListener.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada saludo-listeners con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada saludo-listeners com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes el formulario, el campo, el botón de quitar y #salida.",
+				pt: "Guarda em constantes o formulário, o campo, o botão de remover e #salida.",
+			},
+			{
+				es: "Escribí una función saludar(event) que llame a event.preventDefault() y lea nombre.value.trim().",
+				pt: "Escreve uma função saludar(event) que chama event.preventDefault() e lê nombre.value.trim().",
+			},
+			{
+				es: "Si el nombre queda vacío, mostrá «Escribí un nombre» en la salida y salí con return.",
+				pt: "Se o nome ficar vazio, mostra «Escreve um nome» na saída e sai com return.",
+			},
+			{
+				es: "Si hay nombre, mostrá «Hola, » + nombre junto al event.type del envío.",
+				pt: "Se houver nome, mostra «Olá, » + nome junto ao event.type do envio.",
+			},
+			{
+				es: "Registrá saludar en el formulario y hacé que #quitar lo desmonte con removeEventListener y la misma función.",
+				pt: "Regista saludar no formulário e faz com que #quitar o remova com removeEventListener e a mesma função.",
+			},
+		],
+		verify: [
+			{
+				es: "Enviar con «Ana» muestra «Hola, Ana» y no recarga la página.",
+				pt: "Enviar com «Ana» mostra «Olá, Ana» e não recarrega a página.",
+			},
+			{
+				es: "Enviar con el campo vacío muestra el aviso y no saluda.",
+				pt: "Enviar com o campo vazio mostra o aviso e não saúda.",
+			},
+			{
+				es: "Después de pulsar Quitar el saludo, enviar ya no cambia la salida.",
+				pt: "Depois de premir Remover a saudação, enviar já não altera a saída.",
+			},
+			{
+				es: "La salida confirma que event.type fue submit y que defaultPrevented quedó en true.",
+				pt: "A saída confirma que event.type foi submit e que defaultPrevented ficou em true.",
+			},
+		],
+		expected: {
+			es: "Un saludo que se arma al enviar, se corta con preventDefault y se apaga del todo cuando quitás el listener.",
+			pt: "Uma saudação que se monta ao enviar, se corta com preventDefault e se apaga de vez quando removes o listener.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saludo personalizado</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    input { border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 10px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Saludo personalizado</h1>
+
+  <form id="formulario">
+    <input id="nombre" type="text" placeholder="Tu nombre" />
+    <button id="saludar" type="submit">Saludar</button>
+  </form>
+
+  <button id="quitar" type="button">Quitar el saludo</button>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #formulario, #nombre, #quitar y #salida
+// 2) Función saludar(event): preventDefault + leer nombre.value.trim()
+// 3) Si no hay nombre, avisá en #salida y salí con return
+// 4) Si hay nombre, mostrá «Hola, » + nombre y event.type
+// 5) formulario.addEventListener("submit", saludar)
+// 6) #quitar: removeEventListener("submit", saludar) y avisá en #salida`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saudação personalizada</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    input { border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 10px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Saudação personalizada</h1>
+
+  <form id="formulario">
+    <input id="nombre" type="text" placeholder="O teu nome" />
+    <button id="saludar" type="submit">Saudar</button>
+  </form>
+
+  <button id="quitar" type="button">Remover a saudação</button>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #formulario, #nombre, #quitar e #salida
+// 2) Função saludar(event): preventDefault + ler nombre.value.trim()
+// 3) Se não houver nome, avisa em #salida e sai com return
+// 4) Se houver nome, mostra «Olá, » + nome e event.type
+// 5) formulario.addEventListener("submit", saludar)
+// 6) #quitar: removeEventListener("submit", saludar) e avisa em #salida`,
+				},
+			],
+		},
+	},
+	{
+		id: 43,
+		lectureId: 33,
+		title: {
+			es: "Contador de caracteres en vivo",
+			pt: "Contador de caracteres em direto",
+		},
+		objective: {
+			es: "Escuchar input y keydown sobre un textarea con límite, y actualizar un contador en tiempo real sin recargar la página.",
+			pt: "Escutar input e keydown num textarea com limite, e atualizar um contador em tempo real sem recarregar a página.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada contador-caracteres con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada contador-caracteres com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Envolvé todo el código en un listener de DOMContentLoaded sobre document.",
+				pt: "Envolve todo o código num listener de DOMContentLoaded sobre document.",
+			},
+			{
+				es: "Dentro, guardá #mensaje, #restantes y #salida en constantes.",
+				pt: "Lá dentro, guarda #mensaje, #restantes e #salida em constantes.",
+			},
+			{
+				es: "Escuchá input en el textarea y calculá 120 - mensaje.value.length para actualizar #restantes.",
+				pt: "Escuta input no textarea e calcula 120 - mensaje.value.length para atualizar #restantes.",
+			},
+			{
+				es: "Mostrá la última tecla presionada en #salida con un listener de keydown y event.key.",
+				pt: "Mostra a última tecla premida em #salida com um listener de keydown e event.key.",
+			},
+			{
+				es: "Probá pegar un texto largo: el contador tiene que bajar de golpe y nunca pasar de 120.",
+				pt: "Testa colar um texto longo: o contador tem de baixar de golpe e nunca passar de 120.",
+			},
+		],
+		verify: [
+			{
+				es: "Cada tecla escrita baja el contador de a uno.",
+				pt: "Cada tecla escrita baixa o contador de um em um.",
+			},
+			{
+				es: "Pegar un texto largo actualiza el contador en un solo paso.",
+				pt: "Colar um texto longo atualiza o contador num só passo.",
+			},
+			{
+				es: "maxlength impide superar los 120 caracteres.",
+				pt: "maxlength impede ultrapassar os 120 caracteres.",
+			},
+			{
+				es: "La salida muestra la última tecla presionada junto al total restante.",
+				pt: "A saída mostra a última tecla premida junto ao total restante.",
+			},
+		],
+		expected: {
+			es: "Un contador que reacciona a cada tecla y a cada pegado, con la tecla concreta a la vista y el límite respetado.",
+			pt: "Um contador que reage a cada tecla e a cada colagem, com a tecla concreta à vista e o limite respeitado.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de caracteres</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    textarea { width: 100%; max-width: 360px; min-height: 90px; border: 1px solid #d1d5db; border-radius: 8px; padding: 8px; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Contador de caracteres</h1>
+
+  <textarea id="mensaje" maxlength="120" placeholder="Escribí tu mensaje"></textarea>
+  <p>Quedan <span id="restantes">120</span> caracteres</p>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) document.addEventListener("DOMContentLoaded", ...)
+// 2) Seleccioná #mensaje, #restantes y #salida
+// 3) #mensaje: listener de input que calcule 120 - largo
+// 4) Actualizá #restantes.textContent con ese número
+// 5) #mensaje: listener de keydown que muestre event.key en #salida
+// 6) Probá escribir, borrar y pegar un texto largo`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de caracteres</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    textarea { width: 100%; max-width: 360px; min-height: 90px; border: 1px solid #d1d5db; border-radius: 8px; padding: 8px; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Contador de caracteres</h1>
+
+  <textarea id="mensaje" maxlength="120" placeholder="Escreve a tua mensagem"></textarea>
+  <p>Faltam <span id="restantes">120</span> caracteres</p>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) document.addEventListener("DOMContentLoaded", ...)
+// 2) Seleciona #mensaje, #restantes e #salida
+// 3) #mensaje: listener de input que calcula 120 - tamanho
+// 4) Atualiza #restantes.textContent com esse número
+// 5) #mensaje: listener de keydown que mostra event.key em #salida
+// 6) Testa escrever, apagar e colar um texto longo`,
+				},
+			],
+		},
+	},
+	{
+		id: 44,
+		lectureId: 34,
+		title: {
+			es: "Eliminación delegada en una lista",
+			pt: "Eliminação delegada numa lista",
+		},
+		objective: {
+			es: "Quitar ítems con un solo listener en el contenedor, distinguiendo event.target de event.currentTarget y resolviendo el ítem con closest.",
+			pt: "Remover itens com um só listener no contentor, distinguindo event.target de event.currentTarget e resolvendo o item com closest.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada eliminar-delegado con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada eliminar-delegado com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes #lista y #salida.",
+				pt: "Guarda em constantes #lista e #salida.",
+			},
+			{
+				es: "Registrá un solo listener de click sobre #lista, nunca sobre cada botón.",
+				pt: "Regista um só listener de click sobre #lista, nunca sobre cada botão.",
+			},
+			{
+				es: "Dentro del handler, si event.target no tiene la clase btn-eliminar, salí con return.",
+				pt: "Dentro do handler, se event.target não tiver a classe btn-eliminar, sai com return.",
+			},
+			{
+				es: "Resolvé el ítem con event.target.closest('li') y quitá ese li con remove().",
+				pt: "Resolve o item com event.target.closest('li') e remove esse li com remove().",
+			},
+			{
+				es: "Después de cada baja mostrá el conteo de lista.children.length y si target y currentTarget son el mismo nodo.",
+				pt: "Depois de cada remoção mostra a contagem de lista.children.length e se target e currentTarget são o mesmo nó.",
+			},
+		],
+		verify: [
+			{
+				es: "Eliminar un ítem borra solo ese ítem, no la lista entera.",
+				pt: "Eliminar um item apaga só esse item, não a lista inteira.",
+			},
+			{
+				es: "La salida muestra target como el botón y currentTarget como la lista.",
+				pt: "A saída mostra target como o botão e currentTarget como a lista.",
+			},
+			{
+				es: "El listener sigue siendo uno solo aunque elimines varias veces.",
+				pt: "O listener continua a ser um só mesmo que elimines várias vezes.",
+			},
+			{
+				es: "El conteo impreso coincide con los li que quedan en la lista.",
+				pt: "A contagem impressa coincide com os li que ficam na lista.",
+			},
+		],
+		expected: {
+			es: "Una lista que pierde ítems de a uno, con un único listener en el ul y la diferencia entre target y currentTarget a la vista.",
+			pt: "Uma lista que perde itens um a um, com um único listener no ul e a diferença entre target e currentTarget à vista.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliminación delegada</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 0; list-style: none; }
+    li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    button { border: 0; border-radius: 8px; background: #dc2626; color: #fff; padding: 4px 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista de compras</h1>
+
+  <ul id="lista">
+    <li>Pan <button class="btn-eliminar" type="button">Eliminar</button></li>
+    <li>Leche <button class="btn-eliminar" type="button">Eliminar</button></li>
+    <li>Café <button class="btn-eliminar" type="button">Eliminar</button></li>
+  </ul>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #lista y #salida
+// 2) Un solo listener de click sobre #lista
+// 3) Si event.target no matchea .btn-eliminar, return
+// 4) event.target.closest("li").remove()
+// 5) Mostrá lista.children.length y la comparación target === currentTarget
+// 6) Eliminá los tres ítems y mirá cómo cambia el conteo`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliminação delegada</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 0; list-style: none; }
+    li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    button { border: 0; border-radius: 8px; background: #dc2626; color: #fff; padding: 4px 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista de compras</h1>
+
+  <ul id="lista">
+    <li>Pão <button class="btn-eliminar" type="button">Eliminar</button></li>
+    <li>Leite <button class="btn-eliminar" type="button">Eliminar</button></li>
+    <li>Café <button class="btn-eliminar" type="button">Eliminar</button></li>
+  </ul>
+
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #lista e #salida
+// 2) Um só listener de click sobre #lista
+// 3) Se event.target não corresponder a .btn-eliminar, return
+// 4) event.target.closest("li").remove()
+// 5) Mostra lista.children.length e a comparação target === currentTarget
+// 6) Elimina os três itens e vê como muda a contagem`,
+				},
+			],
+		},
+	},
+	{
+		id: 45,
+		lectureId: 34,
+		title: {
+			es: "Integrador: lista de tareas con eliminación delegada",
+			pt: "Integrador: lista de tarefas com eliminação delegada",
+		},
+		objective: {
+			es: "Combinar creación de nodos, un único listener delegado, filtro con matches y resolución con closest en una lista de tareas completa.",
+			pt: "Combinar criação de nós, um único listener delegado, filtro com matches e resolução com closest numa lista de tarefas completa.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada tareas-delegadas con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada tarefas-delegadas com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes la lista, el campo, el botón de agregar y #salida.",
+				pt: "Guarda em constantes a lista, o campo, o botão de acrescentar e #salida.",
+			},
+			{
+				es: "En el clic de #boton-agregar leé entrada.value.trim(); si queda vacío, salí con return.",
+				pt: "No clique de #boton-agregar lê entrada.value.trim(); se ficar vazio, sai com return.",
+			},
+			{
+				es: "Creá un li con createElement y adentro un botón con la clase btn-eliminar; agregá el li a la lista.",
+				pt: "Cria um li com createElement e lá dentro um botão com a classe btn-eliminar; acrescenta o li à lista.",
+			},
+			{
+				es: "Registrá un solo listener de click sobre #lista-tareas que filtre con matches y resuelva el li con closest.",
+				pt: "Regista um só listener de click sobre #lista-tareas que filtre com matches e resolva o li com closest.",
+			},
+			{
+				es: "Mostrá en #salida la cantidad de tareas y el texto de cada una después de agregar o eliminar.",
+				pt: "Mostra em #salida a quantidade de tarefas e o texto de cada uma depois de acrescentar ou eliminar.",
+			},
+		],
+		verify: [
+			{
+				es: "Tres tareas cargadas aparecen en el orden en que las escribiste.",
+				pt: "Três tarefas carregadas aparecem na ordem em que as escreveste.",
+			},
+			{
+				es: "Cada botón Eliminar borra su propia tarea y solo esa.",
+				pt: "Cada botão Eliminar apaga a sua própria tarefa e só essa.",
+			},
+			{
+				es: "Una tarea creada después de cargar la página también se elimina sola.",
+				pt: "Uma tarefa criada depois de carregar a página também se elimina sozinha.",
+			},
+			{
+				es: "Con el campo vacío no se agrega nada y la salida no cambia.",
+				pt: "Com o campo vazio não se acrescenta nada e a saída não muda.",
+			},
+		],
+		expected: {
+			es: "Una lista de tareas con un único listener en el ul que agrega, cuenta y elimina cualquier tarea, incluida la última que creaste.",
+			pt: "Uma lista de tarefas com um único listener no ul que acrescenta, conta e elimina qualquer tarefa, incluindo a última que criaste.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareas delegadas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 0; list-style: none; }
+    li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    li button { background: #dc2626; padding: 4px 8px; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista de tareas</h1>
+
+  <div>
+    <input id="entrada-tarea" type="text" placeholder="Nueva tarea" />
+    <button id="boton-agregar" type="button">Agregar</button>
+  </div>
+
+  <ul id="lista-tareas"></ul>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná lista, entrada, botón y salida
+// 2) #boton-agregar: leer y validar entrada.value.trim()
+// 3) Crear el li con su texto y su botón .btn-eliminar
+// 4) Un único listener en #lista-tareas con matches + closest
+// 5) Limpiar el campo y devolver el foco al input
+// 6) Mostrar cantidad y textos de las tareas en #salida`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarefas delegadas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    ul { padding-left: 0; list-style: none; }
+    li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 6px 10px; cursor: pointer; }
+    li button { background: #dc2626; padding: 4px 8px; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Lista de tarefas</h1>
+
+  <div>
+    <input id="entrada-tarea" type="text" placeholder="Nova tarefa" />
+    <button id="boton-agregar" type="button">Acrescentar</button>
+  </div>
+
+  <ul id="lista-tareas"></ul>
+  <pre id="salida"></pre>
+
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona lista, entrada, botão e saída
+// 2) #boton-agregar: ler e validar entrada.value.trim()
+// 3) Criar o li com o seu texto e o seu botão .btn-eliminar
+// 4) Um único listener em #lista-tareas com matches + closest
+// 5) Limpar o campo e devolver o foco ao input
+// 6) Mostrar quantidade e textos das tarefas em #salida`,
+				},
+			],
+		},
+	},
+];

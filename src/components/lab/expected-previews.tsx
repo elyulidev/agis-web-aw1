@@ -545,6 +545,106 @@ export default function ExpectedPreview({
 		},
 	}[lang];
 
+	const lab8 = {
+		es: {
+			cardLines: [
+				"padre del título: ARTICLE (tarjeta)",
+				"hijos de la tarjeta: 3",
+				"  H2 · Tarjeta de producto",
+				"  P · Precio: 120 €",
+				"  DIV · acciones",
+				"nextElementSibling del título: P",
+				"previousElementSibling del párrafo: H2",
+			],
+			cardNote:
+				"El recorrido se lee de arriba hacia abajo: padre, hijos y hermanos.",
+			greetingLines: [
+				"event.type: submit · defaultPrevented: true",
+				"nombre leído: Ana",
+				"Hola, Ana",
+				"clic en quitar → removeEventListener",
+				"submit otra vez → la salida no cambia",
+			],
+			greetingNote:
+				"El listener solo se quita con la misma función que se registró.",
+			counterLines: [
+				"inicio · quedan 120",
+				"tecla H · quedan 119",
+				"tecla o · quedan 118",
+				"pegado de «Hola mundo» · quedan 108",
+				"límite de 120 respetado",
+			],
+			counterNote: "input corre en cada cambio; keydown dice qué tecla llegó.",
+			deleteLines: [
+				"target: button · currentTarget: lista",
+				"¿el mismo nodo? false",
+				"tareas restantes: 2",
+				"target: button · currentTarget: lista",
+				"tareas restantes: 1",
+			],
+			deleteNote:
+				"Un único listener en el ul: el target cambia, el currentTarget no.",
+			tasksLines: [
+				"Tareas: 0",
+				"Agregar «Estudiar eventos» → Tareas: 1",
+				"Agregar «Practicar delegación» → Tareas: 2",
+				"Eliminar la primera → Tareas: 1",
+				"Eliminar «Practicar delegación» → Tareas: 0",
+				"Campo vacío → sin cambios",
+			],
+			tasksNote:
+				"La tarea creada después de cargar la página también responde al listener del ul.",
+		},
+		pt: {
+			cardLines: [
+				"pai do título: ARTICLE (tarjeta)",
+				"filhos do cartão: 3",
+				"  H2 · Cartão de produto",
+				"  P · Preço: 120 €",
+				"  DIV · acciones",
+				"nextElementSibling do título: P",
+				"previousElementSibling do parágrafo: H2",
+			],
+			cardNote: "O percurso lê-se de cima para baixo: pai, filhos e irmãos.",
+			greetingLines: [
+				"event.type: submit · defaultPrevented: true",
+				"nome lido: Ana",
+				"Olá, Ana",
+				"clique em remover → removeEventListener",
+				"submit outra vez → a saída não muda",
+			],
+			greetingNote:
+				"O listener só se remove com a mesma função com que foi registado.",
+			counterLines: [
+				"início · faltam 120",
+				"tecla H · faltam 119",
+				"tecla o · faltam 118",
+				"colagem de «Olá mundo» · faltam 109",
+				"limite de 120 respeitado",
+			],
+			counterNote: "input corre em cada mudança; keydown diz que tecla chegou.",
+			deleteLines: [
+				"target: button · currentTarget: lista",
+				"é o mesmo nó? false",
+				"tarefas restantes: 2",
+				"target: button · currentTarget: lista",
+				"tarefas restantes: 1",
+			],
+			deleteNote:
+				"Um único listener no ul: o target muda, o currentTarget não.",
+			tasksLines: [
+				"Tarefas: 0",
+				"Acrescentar «Estudar eventos» → Tarefas: 1",
+				"Acrescentar «Praticar delegação» → Tarefas: 2",
+				"Eliminar a primeira → Tarefas: 1",
+				"Eliminar «Praticar delegação» → Tarefas: 0",
+				"Campo vazio → sem alterações",
+			],
+			tasksNote:
+				"A tarefa criada depois de carregar a página também responde ao listener do ul.",
+		},
+	}[lang];
+
 	switch (id) {
 		case 1:
 			return (
@@ -1742,6 +1842,41 @@ export default function ExpectedPreview({
 				<div>
 					<ConsoleBox lines={lab7.tasksLines} />
 					<p className="mt-1 text-[10px] text-gray-500">{lab7.tasksNote}</p>
+				</div>
+			);
+		case 41:
+			return (
+				<div>
+					<ConsoleBox lines={lab8.cardLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab8.cardNote}</p>
+				</div>
+			);
+		case 42:
+			return (
+				<div>
+					<ConsoleBox lines={lab8.greetingLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab8.greetingNote}</p>
+				</div>
+			);
+		case 43:
+			return (
+				<div>
+					<ConsoleBox lines={lab8.counterLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab8.counterNote}</p>
+				</div>
+			);
+		case 44:
+			return (
+				<div>
+					<ConsoleBox lines={lab8.deleteLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab8.deleteNote}</p>
+				</div>
+			);
+		case 45:
+			return (
+				<div>
+					<ConsoleBox lines={lab8.tasksLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab8.tasksNote}</p>
 				</div>
 			);
 		default:
