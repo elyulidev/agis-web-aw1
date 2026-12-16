@@ -6011,3 +6011,764 @@ export const labModulo8: LabExercise[] = [
 		},
 	},
 ];
+
+export const labModulo9: LabExercise[] = [
+	{
+		id: 46,
+		lectureId: 35,
+		title: {
+			es: "Capturar un registro con FormData",
+			pt: "Capturar um registo com FormData",
+		},
+		objective: {
+			es: "Escuchar el envío de un formulario, evitar la recarga y capturar todos sus campos con FormData.",
+			pt: "Escutar o envio de um formulário, evitar a recarga e capturar todos os campos com FormData.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada registro-formdata con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada registo-formdata com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá en constantes el formulario #registro y el bloque #salida.",
+				pt: "Guarda em constantes o formulário #registro e o bloco #salida.",
+			},
+			{
+				es: "Registrá un listener submit que llame a event.preventDefault().",
+				pt: "Regista um listener submit que chame event.preventDefault().",
+			},
+			{
+				es: "Creá el objeto FormData a partir del formulario dentro del listener.",
+				pt: "Cria o objeto FormData a partir do formulário dentro do listener.",
+			},
+			{
+				es: "Mostrá en #salida los pares nombre/valor con Object.fromEntries(formData).",
+				pt: "Mostra em #salida os pares nome/valor com Object.fromEntries(formData).",
+			},
+			{
+				es: "Leé además formulario.get('email') y formulario.has('taller'), y confirmá que la página no se recarga.",
+				pt: "Lê também formulario.get('email') e formulario.has('taller') e confirma que a página não recarrega.",
+			},
+		],
+		verify: [
+			{
+				es: "Después de enviar, la URL no cambia y la página no se recarga.",
+				pt: "Depois de enviar, o URL não muda e a página não recarrega.",
+			},
+			{
+				es: "La salida muestra nombre, email y taller con los valores escritos.",
+				pt: "A saída mostra nome, email e taller com os valores escritos.",
+			},
+			{
+				es: "formData.get('email') devuelve exactamente el valor del campo.",
+				pt: "formData.get('email') devolve exatamente o valor do campo.",
+			},
+			{
+				es: "formData.has('taller') es true aunque el campo esté vacío.",
+				pt: "formData.has('taller') é true mesmo que o campo esteja vazio.",
+			},
+		],
+		expected: {
+			es: "Un bloque con los tres campos capturados y la comprobación de que submit fue interceptado.",
+			pt: "Um bloco com os três campos capturados e a confirmação de que submit foi intercetado.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro con FormData</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 340px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input, select { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="registro">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" type="text">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email">
+    <label for="taller">Taller</label>
+    <select id="taller" name="taller">
+      <option value="dom">DOM</option>
+      <option value="eventos">Eventos</option>
+    </select>
+    <button type="submit">Capturar datos</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #registro y #salida
+// 2) Registrá el listener submit con event.preventDefault()
+// 3) Creá const datos = new FormData(registro)
+// 4) Mostrá Object.fromEntries(datos) en #salida
+// 5) Mostrá datos.get('email') y datos.has('taller')
+// 6) Recargá la página y comprobá que la salida vuelve a estar vacía`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registo com FormData</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 340px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input, select { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="registro">
+    <label for="nombre">Nome</label>
+    <input id="nombre" name="nombre" type="text">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email">
+    <label for="taller">Oficina</label>
+    <select id="taller" name="taller">
+      <option value="dom">DOM</option>
+      <option value="eventos">Eventos</option>
+    </select>
+    <button type="submit">Capturar dados</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #registro e #salida
+// 2) Regista o listener submit com event.preventDefault()
+// 3) Cria const dados = new FormData(registro)
+// 4) Mostra Object.fromEntries(dados) em #salida
+// 5) Mostra dados.get('email') e dados.has('taller')
+// 6) Recarrega a página e confirma que a saída volta a estar vazia`,
+				},
+			],
+		},
+	},
+	{
+		id: 47,
+		lectureId: 36,
+		title: {
+			es: "Validar el registro antes de enviarlo",
+			pt: "Validar o registo antes de enviar",
+		},
+		objective: {
+			es: "Combinar atributos HTML5 con validación JavaScript y mostrar errores legibles por campo.",
+			pt: "Combinar atributos HTML5 com validação JavaScript e mostrar erros legíveis por campo.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada registro-validado con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada registo-validado com o index.html e o main.js do starter.",
+			},
+			{
+				es: 'Agregá required y type="email" a los campos y minlength="8" a la contraseña.',
+				pt: 'Acrescenta required e type="email" aos campos e minlength="8" à palavra-passe.',
+			},
+			{
+				es: "Guardá las referencias a los tres inputs y a sus elementos de error.",
+				pt: "Guarda as referências aos três inputs e aos seus elementos de erro.",
+			},
+			{
+				es: "Escribí una función validar() que compruebe nombre no vacío, email con @ y contraseña de 8 caracteres.",
+				pt: "Escreve uma função validar() que verifique nome não vazio, email com @ e palavra-passe de 8 caracteres.",
+			},
+			{
+				es: "En cada input, actualizá el mensaje de error y la clase is-invalid.",
+				pt: "Em cada input, atualiza a mensagem de erro e a classe is-invalid.",
+			},
+			{
+				es: "En submit, evitá el envío si hay errores y mostrá «Registro válido» si todo pasa.",
+				pt: "Em submit, evita o envio se houver erros e mostra «Registo válido» se tudo passar.",
+			},
+		],
+		verify: [
+			{
+				es: "El campo email sin @ muestra un error y no permite el envío.",
+				pt: "O campo email sem @ mostra um erro e não permite o envio.",
+			},
+			{
+				es: "Una contraseña de 8 caracteres o más pasa la validación.",
+				pt: "Uma palavra-passe com 8 ou mais caracteres passa a validação.",
+			},
+			{
+				es: "Los mensajes desaparecen cuando el campo se corrige.",
+				pt: "As mensagens desaparecem quando o campo é corrigido.",
+			},
+			{
+				es: "El submit con errores no recarga la página.",
+				pt: "O submit com erros não recarrega a página.",
+			},
+		],
+		expected: {
+			es: "Un formulario que señala el campo inválido y solo confirma el registro cuando los tres pasan.",
+			pt: "Um formulário que assinala o campo inválido e só confirma o registo quando os três passam.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro validado</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 340px; display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+    input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .is-invalid { border-color: #dc2626; background: #fef2f2; }
+    .error { color: #dc2626; font-size: 0.75rem; min-height: 1em; }
+    button { margin-top: 10px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="registro">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" type="text" required>
+    <span id="error-nombre" class="error"></span>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required>
+    <span id="error-email" class="error"></span>
+    <label for="clave">Contraseña</label>
+    <input id="clave" name="clave" type="password" minlength="8" required>
+    <span id="error-clave" class="error"></span>
+    <button type="submit">Validar registro</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná formulario, los tres inputs y sus errores
+// 2) Escribí validar(campo) con reglas por nombre de campo
+// 3) En input: aplicá o quitá .is-invalid y actualizá el mensaje
+// 4) Guardá los resultados en un objeto errores
+// 5) En submit: preventDefault siempre
+// 6) Si no hay errores, mostrá «Registro válido» en #salida`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registo validado</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 340px; display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+    input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .is-invalid { border-color: #dc2626; background: #fef2f2; }
+    .error { color: #dc2626; font-size: 0.75rem; min-height: 1em; }
+    button { margin-top: 10px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="registro">
+    <label for="nombre">Nome</label>
+    <input id="nombre" name="nombre" type="text" required>
+    <span id="error-nombre" class="error"></span>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required>
+    <span id="error-email" class="error"></span>
+    <label for="clave">Palavra-passe</label>
+    <input id="clave" name="clave" type="password" minlength="8" required>
+    <span id="error-clave" class="error"></span>
+    <button type="submit">Validar registo</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona formulário, os três inputs e os seus erros
+// 2) Escreve validar(campo) com regras por nome de campo
+// 3) Em input: aplica ou retira .is-invalid e atualiza a mensagem
+// 4) Guarda os resultados num objeto erros
+// 5) Em submit: preventDefault sempre
+// 6) Se não houver erros, mostra «Registo válido» em #salida`,
+				},
+			],
+		},
+	},
+	{
+		id: 48,
+		lectureId: 37,
+		title: {
+			es: "Enviar el contacto a un servicio",
+			pt: "Enviar o contacto a um serviço",
+		},
+		objective: {
+			es: "Preparar el cuerpo de la petición con FormData y mostrar el resultado de éxito o error de un servicio simulado.",
+			pt: "Preparar o corpo do pedido com FormData e mostrar o resultado de sucesso ou erro de um serviço simulado.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada contacto-servicio con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada contacto-servico com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Guardá las referencias al formulario, al textarea y a #salida.",
+				pt: "Guarda as referências ao formulário, ao textarea e a #salida.",
+			},
+			{
+				es: "En submit, evitá la recarga y creá el cuerpo con new FormData(formulario).",
+				pt: "Em submit, evita a recarga e cria o corpo com new FormData(formulario).",
+			},
+			{
+				es: "Definí una función enviar() que simule una respuesta con ok true o false según el mensaje.",
+				pt: "Define uma função enviar() que simule uma resposta com ok true ou false conforme a mensagem.",
+			},
+			{
+				es: "Usá enviar().then(respuesta => ...) para mostrar «Enviado» o «No se pudo enviar».",
+				pt: "Usa enviar().then(resposta => ...) para mostrar «Enviado» ou «Não foi possível enviar».",
+			},
+			{
+				es: "Marcá en un comentario qué parte se reemplazaría por fetch a un endpoint real.",
+				pt: "Marca num comentário que parte seria substituída por fetch para um endpoint real.",
+			},
+		],
+		verify: [
+			{
+				es: "El formulario no recarga la página al enviarse.",
+				pt: "O formulário não recarrega a página ao ser enviado.",
+			},
+			{
+				es: "Un mensaje normal muestra «Enviado» y el texto recibido.",
+				pt: "Uma mensagem normal mostra «Enviado» e o texto recebido.",
+			},
+			{
+				es: "Un mensaje que contenga «fallo» muestra el error.",
+				pt: "Uma mensagem que contenha «falha» mostra o erro.",
+			},
+			{
+				es: "El cuerpo enviado incluye nombre, email y mensaje.",
+				pt: "O corpo enviado inclui nome, email e mensagem.",
+			},
+		],
+		expected: {
+			es: "Un estado «Enviado» o «No se pudo enviar» coherente con el mensaje, sin recargar la página.",
+			pt: "Um estado «Enviado» ou «Não foi possível enviar» coerente com a mensagem, sem recarregar a página.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto con servicio</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 360px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input, textarea { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    textarea { min-height: 70px; resize: vertical; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="contacto">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" type="text">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email">
+    <label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" name="mensaje"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #contacto, #mensaje y #salida
+// 2) En submit: preventDefault y const cuerpo = new FormData(contacto)
+// 3) Definí enviar(cuerpo) con una respuesta simulada (ok true/false)
+// 4) Usá enviar(cuerpo).then(respuesta => ...) para escribir en #salida
+// 5) Mostrá también cuerpo.get('mensaje')
+// 6) Acá iría fetch(endpoint, { method: 'POST', body: cuerpo }) con un endpoint real`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto com serviço</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 360px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input, textarea { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    textarea { min-height: 70px; resize: vertical; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="contacto">
+    <label for="nombre">Nome</label>
+    <input id="nombre" name="nombre" type="text">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email">
+    <label for="mensaje">Mensagem</label>
+    <textarea id="mensaje" name="mensaje"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #contacto, #mensagem e #salida
+// 2) Em submit: preventDefault e const corpo = new FormData(contacto)
+// 3) Define enviar(corpo) com uma resposta simulada (ok true/false)
+// 4) Usa enviar(corpo).then(resposta => ...) para escrever em #salida
+// 5) Mostra também corpo.get('mensagem')
+// 6) Aqui iria fetch(endpoint, { method: 'POST', body: corpo }) com um endpoint real`,
+				},
+			],
+		},
+	},
+	{
+		id: 49,
+		lectureId: 38,
+		title: {
+			es: "Guardar preferencias con JSON",
+			pt: "Guardar preferências com JSON",
+		},
+		objective: {
+			es: "Serializar un objeto con JSON.stringify y recuperarlo con JSON.parse usando un almacén equivalente a localStorage.",
+			pt: "Serializar um objeto com JSON.stringify e recuperá-lo com JSON.parse usando um armazém equivalente a localStorage.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada preferencias-json con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada preferencias-json com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Definí un objeto tema, idioma y notificaciones a partir del formulario.",
+				pt: "Define um objeto tema, idioma e notificações a partir do formulário.",
+			},
+			{
+				es: "Convertí el objeto a cadena con JSON.stringify y guardalo bajo configUsuario.",
+				pt: "Converte o objeto em cadeia com JSON.stringify e guarda-o sob configUsuario.",
+			},
+			{
+				es: "Leé la cadena y reconstruí el objeto con JSON.parse.",
+				pt: "Lê a cadeia e reconstrói o objeto com JSON.parse.",
+			},
+			{
+				es: "Mostrá en #salida la cadena guardada y el objeto recuperado.",
+				pt: "Mostra em #salida a cadeia guardada e o objeto recuperado.",
+			},
+			{
+				es: "Probá removeItem('configUsuario') y confirmá que la lectura devuelve null.",
+				pt: "Testa removeItem('configUsuario') e confirma que a leitura devolve null.",
+			},
+		],
+		verify: [
+			{
+				es: "La cadena guardada empieza con { y termina con }.",
+				pt: "A cadeia guardada começa com { e termina com }.",
+			},
+			{
+				es: "El objeto recuperado conserva los tres campos con sus tipos.",
+				pt: "O objeto recuperado conserva os três campos com os seus tipos.",
+			},
+			{
+				es: "Después de removeItem, getItem devuelve null.",
+				pt: "Depois de removeItem, getItem devolve null.",
+			},
+			{
+				es: "El código usa JSON.stringify y JSON.parse, no concatenación manual.",
+				pt: "O código usa JSON.stringify e JSON.parse, não concatenação manual.",
+			},
+		],
+		expected: {
+			es: "La cadena JSON y, debajo, el objeto leído y restaurado, con la prueba de borrado.",
+			pt: "A cadeia JSON e, abaixo, o objeto lido e restaurado, com a prova de eliminação.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preferencias con JSON</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    select, input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="config">
+    <label for="tema">Tema</label>
+    <select id="tema"><option value="claro">claro</option><option value="oscuro">oscuro</option></select>
+    <label for="idioma">Idioma</label>
+    <select id="idioma"><option value="es">es</option><option value="pt">pt</option></select>
+    <label><input id="notificaciones" type="checkbox" checked> Notificaciones</label>
+    <button type="submit">Guardar preferencias</button>
+    <button id="borrar" type="button">Borrar</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #config, los campos, #borrar y #salida
+// 2) Definí almacen = new Map() con getItem, setItem y removeItem
+// 3) En submit: preventDefault y armá el objeto preferencias
+// 4) Guardá JSON.stringify(preferencias) bajo configUsuario
+// 5) Leé la cadena y mostrá JSON.parse(cadena)
+// 6) En #borrar: removeItem y mostrá el getItem resultante`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preferências com JSON</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    select, input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="config">
+    <label for="tema">Tema</label>
+    <select id="tema"><option value="claro">claro</option><option value="escuro">escuro</option></select>
+    <label for="idioma">Idioma</label>
+    <select id="idioma"><option value="pt">pt</option><option value="es">es</option></select>
+    <label><input id="notificaciones" type="checkbox" checked> Notificações</label>
+    <button type="submit">Guardar preferências</button>
+    <button id="borrar" type="button">Eliminar</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #config, os campos, #borrar e #salida
+// 2) Define armazem = new Map() com getItem, setItem e removeItem
+// 3) Em submit: preventDefault e monta o objeto preferencias
+// 4) Guarda JSON.stringify(preferencias) sob configUsuario
+// 5) Lê a cadeia e mostra JSON.parse(cadeia)
+// 6) Em #borrar: removeItem e mostra o getItem resultante`,
+				},
+			],
+		},
+	},
+	{
+		id: 50,
+		lectureId: 38,
+		title: {
+			es: "Integrador: registro que persiste",
+			pt: "Integrador: registo que persiste",
+		},
+		objective: {
+			es: "Validar un formulario, capturarlo con FormData, guardarlo como JSON y volver a cargarlo al abrir la página.",
+			pt: "Validar um formulário, capturá-lo com FormData, guardá-lo como JSON e voltar a carregá-lo ao abrir a página.",
+		},
+		steps: [
+			{
+				es: "Creá una carpeta llamada registro-persistente con el index.html y el main.js del starter.",
+				pt: "Cria uma pasta chamada registo-persistente com o index.html e o main.js do starter.",
+			},
+			{
+				es: "Definí el almacén en memoria con getItem y setItem, y una clave registroGuardado.",
+				pt: "Define o armazém em memória com getItem e setItem, e uma chave registoGuardado.",
+			},
+			{
+				es: "Al cargar, leé la clave y rellená los campos si existe.",
+				pt: "Ao carregar, lê a chave e preenche os campos se existir.",
+			},
+			{
+				es: "En submit: preventDefault, validá nombre y email, y mostrá el error si falla.",
+				pt: "Em submit: preventDefault, valida nome e email e mostra o erro se falhar.",
+			},
+			{
+				es: "Si pasa, capturá con FormData, convirtiendo el objeto con Object.fromEntries.",
+				pt: "Se passar, captura com FormData, convertendo o objeto com Object.fromEntries.",
+			},
+			{
+				es: "Guardá JSON.stringify del objeto y mostrá «Registro guardado y recuperado».",
+				pt: "Guarda JSON.stringify do objeto e mostra «Registo guardado e recuperado».",
+			},
+		],
+		verify: [
+			{
+				es: "Los campos se rellenan solos si ya hay un registro guardado.",
+				pt: "Os campos preenchem-se sozinhos se já houver um registo guardado.",
+			},
+			{
+				es: "Un email sin @ impide el guardado.",
+				pt: "Um email sem @ impede o guardado.",
+			},
+			{
+				es: "El objeto guardado tiene las claves nombre y email.",
+				pt: "O objeto guardado tem as chaves nome e email.",
+			},
+			{
+				es: "La salida informa el guardado y la recuperación en ese orden.",
+				pt: "A saída informa o guardado e a recuperação nessa ordem.",
+			},
+		],
+		expected: {
+			es: "Un registro válido que sobrevive a una recarga y vuelve a aparecer en el formulario.",
+			pt: "Um registo válido que sobrevive a um recarregamento e volta a aparecer no formulário.",
+		},
+		starter: {
+			es: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro persistente</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    .error { color: #dc2626; font-size: 0.75rem; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="registro">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" type="text">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email">
+    <span id="error" class="error"></span>
+    <button type="submit">Guardar registro</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleccioná #registro, #nombre, #email, #error y #salida
+// 2) Definí almacen con getItem/setItem y la clave registroGuardado
+// 3) Al cargar: si hay cadena, JSON.parse y rellená los campos
+// 4) En submit: preventDefault y validá nombre y email
+// 5) Capturá con FormData y pasalo a Object.fromEntries
+// 6) Guardá JSON.stringify y mostrá guardado + recuperado en #salida`,
+				},
+			],
+			pt: [
+				{
+					file: "index.html",
+					code: `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registo persistente</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    form { max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { border: 0; border-radius: 8px; background: #2563eb; color: #fff; padding: 8px; cursor: pointer; }
+    .error { color: #dc2626; font-size: 0.75rem; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <form id="registro">
+    <label for="nombre">Nome</label>
+    <input id="nombre" name="nombre" type="text">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email">
+    <span id="error" class="error"></span>
+    <button type="submit">Guardar registo</button>
+  </form>
+  <pre id="salida"></pre>
+  <script src="main.js" defer></script>
+</body>
+</html>`,
+				},
+				{
+					file: "main.js",
+					code: `// 1) Seleciona #registro, #nombre, #email, #error e #salida
+// 2) Define armazem com getItem/setItem e a chave registoGuardado
+// 3) Ao carregar: se houver cadeia, JSON.parse e preenche os campos
+// 4) Em submit: preventDefault e valida nome e email
+// 5) Captura com FormData e passa a Object.fromEntries
+// 6) Guarda JSON.stringify e mostra guardado + recuperado em #salida`,
+				},
+			],
+		},
+	},
+];

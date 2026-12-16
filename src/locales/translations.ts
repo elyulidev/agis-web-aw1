@@ -67,6 +67,8 @@ export const translations = {
 			"Cinco ejercicios de DOM: un mapa de selectores, un panel de contenido, una tarjeta con estados, una lista dinámica y una lista de tareas integradora.",
 		"lab.subtitle8":
 			"Cinco ejercicios de eventos: recorrer una tarjeta, registrar y quitar listeners, un contador de caracteres en vivo, eliminación delegada y una lista de tareas integradora.",
+		"lab.subtitle9":
+			"Cinco ejercicios de formularios: capturar datos con FormData, validar un registro, enviar un contacto a un servicio, guardar preferencias con JSON y un integrador persistente.",
 		"lab.module1": "Módulo 1 · Fundamentos de HTML",
 		"lab.module2": "Módulo 2 · Fundamentos de CSS",
 		"lab.module3": "Módulo 3 · Box Model y Posicionamiento",
@@ -74,6 +76,7 @@ export const translations = {
 		"lab.module5": "Módulo 5 · Introducción a JavaScript",
 		"lab.module7": "Módulo 7 · Introducción al DOM",
 		"lab.module8": "Módulo 8 · Recorrido del DOM y Eventos de Usuario",
+		"lab.module9": "Módulo 9 · Formularios Avanzados con JavaScript",
 		"lab.requirementsTitle": "Antes de empezar",
 		"lab.requirementsBody":
 			"Necesitas Visual Studio Code con las extensiones Live Server y Prettier. Cada ejercicio se hace en tu computadora: crea los archivos, ábrelos con Live Server y verifica el resultado con la lista de control.",
@@ -156,6 +159,8 @@ export const translations = {
 			"Cinco exercícios de DOM: um mapa de seletores, um painel de conteúdo, um cartão com estados, uma lista dinâmica e uma lista de tarefas integradora.",
 		"lab.subtitle8":
 			"Cinco exercícios de eventos: percorrer um cartão, registar e remover listeners, um contador de caracteres em direto, eliminação delegada e uma lista de tarefas integradora.",
+		"lab.subtitle9":
+			"Cinco exercícios de formulários: capturar dados com FormData, validar um registo, enviar um contacto a um serviço, guardar preferências com JSON e um integrador persistente.",
 		"lab.module1": "Módulo 1 · Fundamentos de HTML",
 		"lab.module2": "Módulo 2 · Fundamentos de CSS",
 		"lab.module3": "Módulo 3 · Modelo de Caixa e Posicionamento",
@@ -163,6 +168,7 @@ export const translations = {
 		"lab.module5": "Módulo 5 · Introdução ao JavaScript",
 		"lab.module7": "Módulo 7 · Introdução ao DOM",
 		"lab.module8": "Módulo 8 · Percorrendo o DOM e Eventos de Usuário",
+		"lab.module9": "Módulo 9 · Formulários Avançados com JavaScript",
 		"lab.requirementsTitle": "Antes de começar",
 		"lab.requirementsBody":
 			"Precisas do Visual Studio Code com as extensões Live Server e Prettier. Cada exercício faz-se no teu computador: cria os ficheiros, abre-os com o Live Server e verifica o resultado com a lista de controlo.",

@@ -13,6 +13,7 @@ import {
 	labModulo5,
 	labModulo7,
 	labModulo8,
+	labModulo9,
 } from "@/data/laboratory-content";
 import { useI18n } from "@/hooks/use-I18n";
 
@@ -48,6 +49,7 @@ const MODULE_TITLE_KEY = {
 	5: "lab.module5",
 	7: "lab.module7",
 	8: "lab.module8",
+	9: "lab.module9",
 } as const;
 
 const MODULE_SUBTITLE_KEY = {
@@ -58,6 +60,7 @@ const MODULE_SUBTITLE_KEY = {
 	5: "lab.subtitle5",
 	7: "lab.subtitle7",
 	8: "lab.subtitle8",
+	9: "lab.subtitle9",
 } as const;
 
 function starterLanguage(fileName: string): string {
@@ -109,7 +112,7 @@ const StartTabs = ({ files }: { files: LabStarterFile[] }) => {
 export default function LaboratorioPage({
 	module,
 }: {
-	module: 1 | 2 | 3 | 4 | 5 | 7 | 8;
+	module: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 9;
 }) {
 	const { language, t } = useI18n();
 	const exercises =
@@ -125,7 +128,9 @@ export default function LaboratorioPage({
 							? labModulo5
 							: module === 7
 								? labModulo7
-								: labModulo8;
+								: module === 8
+									? labModulo8
+									: labModulo9;
 
 	const renderExercise = (exercise: LabExercise, index: number) => (
 		<section
@@ -164,7 +169,7 @@ export default function LaboratorioPage({
 					<div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/40">
 						<p className="mb-3 text-xs leading-relaxed text-gray-600 dark:text-gray-300">
 							{t(
-								module === 5 || module === 7 || module === 8
+								module === 5 || module === 7 || module === 8 || module === 9
 									? "lab.starterHint5"
 									: "lab.starterHint",
 							)}

@@ -645,6 +645,93 @@ export default function ExpectedPreview({
 		},
 	}[lang];
 
+	const lab9 = {
+		es: {
+			formLines: [
+				"evento: submit · defaultPrevented: true",
+				'Object.fromEntries: {"nombre":"Ana","email":"ana@mail.com","taller":"dom"}',
+				"datos.get('email'): ana@mail.com",
+				"datos.has('taller'): true",
+			],
+			formNote:
+				"FormData convierte el formulario en pares nombre/valor sin recargar la página.",
+			validationLines: [
+				"email sin @ → error",
+				"clave de 8 caracteres → válida",
+				"campos corregidos → errores borrados",
+				"submit con errores → sin recarga",
+			],
+			validationNote:
+				"Cada campo muestra su propio mensaje y solo se confirma el registro si todos pasan.",
+			serviceLines: [
+				"cuerpo: nombre · email · mensaje",
+				"respuesta ok: true · status: 200",
+				"mensaje normal → Enviado",
+				"mensaje con «fallo» → No se pudo enviar",
+			],
+			serviceNote:
+				"El servicio está simulado: en una página real se sustituye por fetch a un endpoint.",
+			jsonLines: [
+				'cadena: {"tema":"oscuro","idioma":"es","notificaciones":true}',
+				"recuperado: tema oscuro · idioma es · notificaciones true",
+				"removeItem('configUsuario') → getItem: null",
+			],
+			jsonNote:
+				"JSON conserva los tipos: los booleanos vuelven como booleanos, no como texto.",
+			persistLines: [
+				"inicio: sin registro guardado",
+				"email sin @ → guarde bloqueado",
+				"guardado: nombre · email",
+				"recuperado: nombre · email",
+				"Registro guardado y recuperado",
+			],
+			persistNote:
+				"Los datos sobreviven a la recarga y vuelven a aparecer en el formulario.",
+		},
+		pt: {
+			formLines: [
+				"evento: submit · defaultPrevented: true",
+				'Object.fromEntries: {"nombre":"Ana","email":"ana@mail.com","taller":"dom"}',
+				"dados.get('email'): ana@mail.com",
+				"dados.has('taller'): true",
+			],
+			formNote:
+				"FormData transforma o formulário em pares nome/valor sem recarregar a página.",
+			validationLines: [
+				"email sem @ → erro",
+				"palavra-passe de 8 caracteres → válida",
+				"campos corrigidos → erros apagados",
+				"submit com erros → sem recarga",
+			],
+			validationNote:
+				"Cada campo mostra a sua própria mensagem e só confirma o registo se todos passarem.",
+			serviceLines: [
+				"corpo: nome · email · mensagem",
+				"resposta ok: true · status: 200",
+				"mensagem normal → Enviado",
+				"mensagem com «falha» → Não foi possível enviar",
+			],
+			serviceNote:
+				"O serviço está simulado: numa página real substitui-se por fetch para um endpoint.",
+			jsonLines: [
+				'cadeia: {"tema":"escuro","idioma":"pt","notificacoes":true}',
+				"recuperado: tema escuro · idioma pt · notificações true",
+				"removeItem('configUsuario') → getItem: null",
+			],
+			jsonNote:
+				"JSON conserva os tipos: os booleanos voltam como booleanos, não como texto.",
+			persistLines: [
+				"início: sem registo guardado",
+				"email sem @ → guardado bloqueado",
+				"guardado: nome · email",
+				"recuperado: nome · email",
+				"Registo guardado e recuperado",
+			],
+			persistNote:
+				"Os dados sobrevivem ao recarregamento e voltam a aparecer no formulário.",
+		},
+	}[lang];
+
 	switch (id) {
 		case 1:
 			return (
@@ -1877,6 +1964,43 @@ export default function ExpectedPreview({
 				<div>
 					<ConsoleBox lines={lab8.tasksLines} />
 					<p className="mt-1 text-[10px] text-gray-500">{lab8.tasksNote}</p>
+				</div>
+			);
+		case 46:
+			return (
+				<div>
+					<ConsoleBox lines={lab9.formLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab9.formNote}</p>
+				</div>
+			);
+		case 47:
+			return (
+				<div>
+					<ConsoleBox lines={lab9.validationLines} />
+					<p className="mt-1 text-[10px] text-gray-500">
+						{lab9.validationNote}
+					</p>
+				</div>
+			);
+		case 48:
+			return (
+				<div>
+					<ConsoleBox lines={lab9.serviceLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab9.serviceNote}</p>
+				</div>
+			);
+		case 49:
+			return (
+				<div>
+					<ConsoleBox lines={lab9.jsonLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab9.jsonNote}</p>
+				</div>
+			);
+		case 50:
+			return (
+				<div>
+					<ConsoleBox lines={lab9.persistLines} />
+					<p className="mt-1 text-[10px] text-gray-500">{lab9.persistNote}</p>
 				</div>
 			);
 		default:
