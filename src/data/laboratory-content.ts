@@ -4984,8 +4984,8 @@ export const labModulo7: LabExercise[] = [
 				pt: "Cria uma pasta chamada lista-dinamica com index.html e main.js do starter.",
 			},
 			{
-				es: "Guardá en constantes la lista, los tres botones y el pre de salida, y llevá un contador en let.",
-				pt: "Guarda em constantes a lista, os três botões e o pre de saída, e mantém um contador em let.",
+				es: "Guardá en constantes la lista, los cuatro botones y el pre de salida, y llevá un contador en let.",
+				pt: "Guarda em constantes a lista, os quatro botões e o pre de saída, e mantém um contador em let.",
 			},
 			{
 				es: 'Al hacer clic en #agregar, creá un li con createElement, asignale textContent "Ítem N" y agregalo con lista.append.',
@@ -4994,6 +4994,10 @@ export const labModulo7: LabExercise[] = [
 			{
 				es: "Al hacer clic en #al-principio, creá otro li y agregalo con lista.prepend.",
 				pt: "Ao clicar em #al-principio, cria outro li e acrescenta-o com lista.prepend.",
+			},
+			{
+				es: "Al hacer clic en #insertar-antes, creá otro li y agregalo con lista.insertBefore(nuevo, lista.children[2]), para que quede antes del tercer hijo.",
+				pt: "Ao clicar em #insertar-antes, cria outro li e acrescenta-o com lista.insertBefore(novo, lista.children[2]), para que fique antes do terceiro filho.",
 			},
 			{
 				es: "Al hacer clic en #quitar-ultimo, quitá el último hijo con remove. Si la lista está vacía, no hagas nada.",
@@ -5055,6 +5059,7 @@ export const labModulo7: LabExercise[] = [
 
   <button id="agregar" type="button">append()</button>
   <button id="al-principio" type="button">prepend()</button>
+  <button id="insertar-antes" type="button">insertBefore()</button>
   <button id="quitar-ultimo" type="button">remove()</button>
 
   <pre id="salida"></pre>
@@ -5065,11 +5070,12 @@ export const labModulo7: LabExercise[] = [
 				},
 				{
 					file: "main.js",
-					code: `// 1) Seleccioná #lista, los tres botones y #salida; declará let contador = 0;
+					code: `// 1) Seleccioná #lista, los cuatro botones y #salida; declará let contador = 0;
 // 2) #agregar: createElement("li") + textContent + append
 // 3) #al-principio: createElement("li") + prepend
-// 4) #quitar-ultimo: último hijo con remove()
-// 5) Mostrá children.length y el orden en cada acción`,
+// 4) #insertar-antes: insertBefore(nuevo, lista.children[2])
+// 5) #quitar-ultimo: último hijo con remove()
+// 6) Mostrá children.length y el orden en cada acción`,
 				},
 			],
 			pt: [
@@ -5100,6 +5106,7 @@ export const labModulo7: LabExercise[] = [
 
   <button id="agregar" type="button">append()</button>
   <button id="al-principio" type="button">prepend()</button>
+  <button id="insertar-antes" type="button">insertBefore()</button>
   <button id="quitar-ultimo" type="button">remove()</button>
 
   <pre id="salida"></pre>
@@ -5110,11 +5117,12 @@ export const labModulo7: LabExercise[] = [
 				},
 				{
 					file: "main.js",
-					code: `// 1) Seleciona #lista, os três botões e #salida; declara let contador = 0;
+					code: `// 1) Seleciona #lista, os quatro botões e #salida; declara let contador = 0;
 // 2) #agregar: createElement("li") + textContent + append
 // 3) #al-principio: createElement("li") + prepend
-// 4) #quitar-ultimo: último filho com remove()
-// 5) Mostra children.length e a ordem em cada ação`,
+// 4) #insertar-antes: insertBefore(novo, lista.children[2])
+// 5) #quitar-ultimo: último filho com remove()
+// 6) Mostra children.length e a ordem em cada ação`,
 				},
 			],
 		},

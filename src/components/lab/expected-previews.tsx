@@ -483,7 +483,8 @@ export default function ExpectedPreview({
 				"Inicio: 3 · A | B | C",
 				"append(): 4 · A | B | C | Ítem 1",
 				"prepend(): 5 · Ítem 2 | A | B | C | Ítem 1",
-				"remove(): 4 · Ítem 2 | A | B | C",
+				"insertBefore(): 6 · Ítem 2 | A | Ítem 3 | B | C | Ítem 1",
+				"remove(): 5 · Ítem 2 | A | Ítem 3 | B | C",
 			],
 			createNote:
 				"Cada acción imprime el conteo real y el orden de los hijos de la lista.",
@@ -527,7 +528,8 @@ export default function ExpectedPreview({
 				"Início: 3 · A | B | C",
 				"append(): 4 · A | B | C | Item 1",
 				"prepend(): 5 · Item 2 | A | B | C | Item 1",
-				"remove(): 4 · Item 2 | A | B | C",
+				"insertBefore(): 6 · Item 2 | A | Item 3 | B | C | Item 1",
+				"remove(): 5 · Item 2 | A | Item 3 | B | C",
 			],
 			createNote:
 				"Cada ação imprime a contagem real e a ordem dos filhos da lista.",
